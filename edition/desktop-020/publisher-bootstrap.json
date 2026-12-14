@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "updates": {
     "provider": "static",
-    "manifestURL": "https://replace-with-cppu.example.org/development/latest-windows-amd64.json"
+    "manifestURL": "https://ecnunic-data-cdn.oss-cn-shanghai.aliyuncs.com/chatecnu-work/releases-bridge/stable/latest-windows-amd64.json"
   },
   "contentUpdates": {
-    "publisher": "cppu",
-    "baseURL": "https://replace-with-cppu.example.org/content",
-    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA6yGTMtJPNGi+MSfOoZFa7Bt8CyZRMIJPbK2E/R3a690=\n-----END PUBLIC KEY-----\n",
+    "publisher": "eduwork-ecnu",
+    "baseURL": "https://ecnunic-data-cdn.oss-cn-shanghai.aliyuncs.com/chatecnu-work/content-updates/core-021-remote/windows",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAPgLiUb1AKe1MifCo+QV4Z+828bOFRtflDRmmsDaVbRk=\n-----END PUBLIC KEY-----\n",
     "configuration": true,
     "skills": false,
     "bundled": {
@@ -15,6 +15,14 @@
       "skills": 0
     }
   },
-  "migrateFrom": [],
-  "configurationOnlySources": []
+  "migrateFrom": [
+    "https://ecnunic-data-cdn.oss-cn-shanghai.aliyuncs.com/chatecnu-work/content-updates/core-020/windows",
+    "https://ecnunic-data-cdn.oss-cn-shanghai.aliyuncs.com/chatecnu-work/content-updates/rc2-alpha-20260927/windows",
+    "https://ecnunic-data-cdn.oss-cn-shanghai.aliyuncs.com/chatecnu-work/content-updates/token-v1/windows",
+    "https://ecnunic-data-cdn.oss-cn-shanghai.aliyuncs.com/chatecnu-work/content-updates"
+  ],
+  "configurationOnlySources": [
+    "https://ecnunic-data-cdn.oss-cn-shanghai.aliyuncs.com/chatecnu-work/content-updates/core-020/windows",
+    "https://ecnunic-data-cdn.oss-cn-shanghai.aliyuncs.com/chatecnu-work/content-updates/rc2-alpha-20260927/windows"
+  ]
 }

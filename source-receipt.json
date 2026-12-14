@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-14T12:19:00.574Z",
-  "fileSetSHA256": "9a252f2e15a53d7755e27db496bcac391cba90df6ba0b9e1da7e6273775a1037",
+  "createdAt": "2026-12-14T12:32:29.585Z",
+  "fileSetSHA256": "dc976f66b4f07a3cd9044b632ae3f26d7959f3aba89938bff9fc706c612cc3cb",
   "files": [
     {
       "path": ".gitattributes",
@@ -385,7 +385,7 @@
     },
     {
       "path": "edition/desktop-020/publisher-bootstrap.json",
-      "sha256": "ace49e34a343356c9cfea567f7714c18693fa51bc5c809f2d5c10b68010ab268"
+      "sha256": "58c64a77e538f589a23b13b84ab6fbe4ac0b86d86bf1985c44665fadab8e0dfa"
     },
     {
       "path": "edition/desktop-alpha/publisher-bootstrap.darwin.json",
@@ -397,7 +397,7 @@
     },
     {
       "path": "edition/desktop-build.json",
-      "sha256": "d789d8df9a66c130299dc18498e07786e7da6b89b680086a2df6e74424cb3f2b"
+      "sha256": "2bede4132e6a25d86ac5e5eabfdc5b9c20c6824470b51a732f7e68ee9cd6d18e"
     },
     {
       "path": "edition/desktop-examples/cppu.jsonc",
@@ -437,11 +437,11 @@
     },
     {
       "path": "edition/desktop/publisher-bootstrap.darwin.json",
-      "sha256": "ace49e34a343356c9cfea567f7714c18693fa51bc5c809f2d5c10b68010ab268"
+      "sha256": "4d26add2bbb9a282fe22a960e566032d920733575d8c989839b1cb33a3046845"
     },
     {
       "path": "edition/desktop/publisher-bootstrap.json",
-      "sha256": "ace49e34a343356c9cfea567f7714c18693fa51bc5c809f2d5c10b68010ab268"
+      "sha256": "841c4bcfc4bfcd3cca622cfb58d334bf9154cd8a06f6a67495de947462613ef8"
     },
     {
       "path": "edition/distribution.json",
