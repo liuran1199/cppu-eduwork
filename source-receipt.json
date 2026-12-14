@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-14T11:54:39.841Z",
-  "fileSetSHA256": "4e478925e3c611bbc3e378740d456114e3280e51aaf1fc085efa4bd32436c6e7",
+  "createdAt": "2026-12-14T12:17:41.048Z",
+  "fileSetSHA256": "290e51bc6d360fd26bd7181fbe1c95ffbf269f38fe081c0429cb3843aef5ed16",
   "files": [
     {
       "path": ".gitattributes",
@@ -425,7 +425,7 @@
     },
     {
       "path": "edition/desktop/eduwork.jsonc",
-      "sha256": "1382698d61087c962a40dcddc21f8323e8ec042fcb34ff1f55b7c41e6f2b9633"
+      "sha256": "11293172ec42f1008b2169c2daa79918d59de6fcb456b7456accfd79f3c91f2b"
     },
     {
       "path": "edition/desktop/mac-updates.json",
