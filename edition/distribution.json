@@ -4,9 +4,9 @@
   "coreBase": "config/distributions/generic.json",
   "brand": {
     "product": {
-      "name": "JDwork AI"
+      "name": "EduWork@ECNU"
     },
-    "visualStyle": "dsh",
+    "visualStyle": "ecnu-liwa",
     "manageOptionalPresets": true,
     "upstreamWelcomeNoticeVersion": "2026-08-13.1"
   },
