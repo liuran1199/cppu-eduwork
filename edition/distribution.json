@@ -168,25 +168,6 @@
         "headless": true,
         "toolCallTimeoutMs": 120000
       }
-    },
-    {
-      "root": "edition",
-      "source": "edition/plugins/tool-cppu-policy-search",
-      "id": "cppu-policy-search",
-      "name": "@cppu/dsh-tool-policy-search",
-      "config": {
-        "baseURL": ""
-      }
-    },
-    {
-      "root": "edition",
-      "source": "edition/plugins/tool-cppu-data-query",
-      "id": "cppu-data-query",
-      "name": "@cppu/dsh-tool-data-query",
-      "config": {
-        "oidcProfileId": "police-ai",
-        "gatewayUrl": ""
-      }
     }
   ],
   "skills": [
@@ -227,12 +208,6 @@
       "root": "edition",
       "name": "ecnu-aiconsole",
       "source": "edition/skills/ecnu-aiconsole"
-    },
-    {
-      "root": "edition",
-      "name": "policy-search",
-      "source": "edition/skills/cppu-policy-search",
-      "defaultEnabled": true
     }
   ],
   "resources": [

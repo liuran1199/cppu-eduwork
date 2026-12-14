@@ -1,4 +1,4 @@
-// JDwork AI 的公开发行默认配置。不含实际机构 Client ID 或个人凭据。
+// EduWork@ECNU 的公开发行默认配置。不含实际机构 Client ID 或个人凭据。
 // CI 原包只携带 publisher-bootstrap.json 中的更新源和验签公钥。
 // 首次启动下载签名的学校配置；已有配置可离线启动，后续通过内容更新维护。
 // 下载后写入唯一生效的 config/eduwork.jsonc；Mac 配置位于用户目录。
@@ -10,7 +10,7 @@
   // [eduwork] 产品展示信息；不改变安装包图标和应用身份。
   "product": {
     // [eduwork] 窗口及界面标题。
-    "name": "JDwork AI"
+    "name": "EduWork@ECNU"
   },
   // [eduwork] 企业配置数组；空数组关闭企业登录，个人 API Key 仍可在模型设置中使用。[] 表示数组中的一项。
   "organizations": [],
@@ -76,7 +76,7 @@
     },
     "eduwork-brand-settings": {
       // [eduwork] 默认配色：ecnu-liwa 红色、dsh 蓝色；设置中保存的个人偏好优先。
-      "visualStyle": "dsh",
+      "visualStyle": "ecnu-liwa",
       // [eduwork] 右侧面板默认宽度，300–1600 像素；个人偏好优先。
       "detailsPanelWidth": 360,
       // [eduwork] 默认启用的可选 Agent 预设：minimal、cordis；个人偏好优先。
@@ -84,8 +84,6 @@
       // [eduwork] 同步可选 Agent 预设；发行默认 true。
       "manageOptionalPresets": true
     },
-    "cppu-policy-search": { "baseURL": "" },
-    "cppu-data-query": { "oidcProfileId": "police-ai", "gatewayUrl": "" },
     "eduwork-skill-settings": {
       // [eduwork] 默认禁用的 Skill 名称数组；个人设置优先。
       "disabled": [],
@@ -169,8 +167,8 @@
       "baseURL": "https://chat.ecnu.edu.cn",
       // [eduwork] 心跳路径，默认 /user/active；必须与 baseURL 同源。
       "endpoint": "/user/active",
-      // [eduwork] 上报的产品名称，默认 JDwork AI。
-      "productName": "JDwork AI"
+      // [eduwork] 上报的产品名称，默认 EduWork@ECNU。
+      "productName": "EduWork@ECNU"
     },
     "enterprise-oidc": {
       // [eduwork] standard 标准面板、external 外部入口、models-only 仅模型入口。
@@ -618,7 +616,7 @@
 // plugins.tool-literature.subagentProvider：寻找出版商 PDF 链接时使用的子代理执行器；须支持结构化输出和工具过滤。
 //   "subagentProvider": "spawn"
 // plugins.eduwork-brand-settings.visualStyle：默认配色：ecnu-liwa 红色、dsh 蓝色；设置中保存的个人偏好优先。
-//   "visualStyle": "dsh"
+//   "visualStyle": "ecnu-liwa"
 // plugins.eduwork-brand-settings.detailsPanelWidth：右侧面板默认宽度，300–1600 像素；个人偏好优先。
 //   "detailsPanelWidth": 360
 // plugins.eduwork-brand-settings.enabledOptionalPresets：默认启用的可选 Agent 预设：minimal、cordis；个人偏好优先。
@@ -628,7 +626,7 @@
 // plugins.eduwork-brand-settings.upstreamWelcomeNoticeVersion：已阅读的上游说明版本，由发行包提供；通常不修改。
 //   "upstreamWelcomeNoticeVersion": "2026-08-13.1"
 // plugins.eduwork-brand-settings.product.styleLabels：可选配色名称；产品名称和 Logo 请修改顶层 product。
-//   "styleLabels": {"dsh":"蓝色","dsh":"红色"}
+//   "styleLabels": {"dsh":"蓝色","ecnu-liwa":"红色"}
 // plugins.eduwork-skill-settings.disabled：默认禁用的 Skill 名称数组；个人设置优先。
 //   "disabled": []
 // plugins.eduwork-skill-settings.enabled：默认启用的 Skill 名称数组；个人设置优先。
@@ -801,8 +799,8 @@
 //   "baseURL": "https://models.example.org"
 // plugins.chatecnu-active-heartbeat.endpoint：心跳路径，默认 /user/active；必须与 baseURL 同源。
 //   "endpoint": "/user/active"
-// plugins.chatecnu-active-heartbeat.productName：上报的产品名称，默认 JDwork AI。
-//   "productName": "JDwork AI"
+// plugins.chatecnu-active-heartbeat.productName：上报的产品名称，默认 EduWork@ECNU。
+//   "productName": "EduWork@ECNU"
 // plugins.chatecnu-active-heartbeat.version：自动从安装包读取，通常不要填写；示例仅用于独立插件验证。
 //   "version": "0.0.0"
 // plugins.chatecnu-active-heartbeat.platform：自动识别 desktop/web；通常不要填写。
