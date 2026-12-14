@@ -17,6 +17,160 @@
   "plugins": [
     {
       "root": "edition",
+      "source": "edition/plugins/tool-ecnu-music",
+      "id": "chatecnu-music",
+      "name": "@chatecnu-work/dsh-tool-ecnu-music",
+      "config": {
+        "baseURL": "https://chat.ecnu.edu.cn/open/api/v1",
+        "oidcProfileId": "ecnu",
+        "credentialRef": "EDUWORK_API_KEY",
+        "requestTimeoutMs": 120000,
+        "downloadIdleTimeoutMs": 60000
+      }
+    },
+    {
+      "root": "edition",
+      "source": "edition/plugins/ecnu-account-resources",
+      "id": "ecnu-account-resources",
+      "name": "@chatecnu-work/dsh-ecnu-account-resources",
+      "config": {
+        "profileIDs": [
+          "ecnu"
+        ],
+        "points": {
+          "profileID": "ecnu",
+          "modelBaseURL": "https://chat.ecnu.edu.cn/open/api/v1",
+          "workerBaseURL": "https://chat.ecnu.edu.cn/api/worker/v1"
+        }
+      }
+    },
+    {
+      "root": "edition",
+      "source": "edition/plugins/tool-ecnu-campus-search",
+      "id": "chatecnu-campus-search",
+      "name": "@chatecnu-work/dsh-tool-ecnu-campus-search",
+      "config": {
+        "baseURLEnv": "CHATECNU_SERVICE_BASE_URL",
+        "credentialRef": "EDUWORK_API_KEY",
+        "oidcProfileId": "ecnu",
+        "baseURL": "https://chat.ecnu.edu.cn/open/api/v1",
+        "requestTimeoutMs": 65000
+      }
+    },
+    {
+      "root": "edition",
+      "source": "edition/plugins/provider-vision-fallback",
+      "id": "chatecnu-vision",
+      "name": "@chatecnu-work/dsh-provider-vision-fallback",
+      "config": {
+        "enabled": true,
+        "baseURLEnv": "CHATECNU_SERVICE_BASE_URL",
+        "credentialRef": "EDUWORK_API_KEY",
+        "oidcProfileId": "ecnu",
+        "baseURL": "https://chat.ecnu.edu.cn/open/api/v1",
+        "provider": "chatecnu",
+        "model": "ecnu-plus",
+        "maxConcurrentRequests": 1,
+        "maxRetries": 2,
+        "maxAnalysisTokens": 2048,
+        "maxEvidenceChars": 12000,
+        "maxRequestEvidenceChars": 64000
+      }
+    },
+    {
+      "root": "edition",
+      "source": "edition/plugins/chatecnu-active-heartbeat",
+      "id": "chatecnu-active-heartbeat",
+      "name": "@chatecnu-work/dsh-chatecnu-active-heartbeat",
+      "config": {
+        "backend": "web",
+        "allowInsecureDevelopment": false,
+        "enabled": true,
+        "profileID": "ecnu",
+        "baseURL": "https://chat.ecnu.edu.cn",
+        "endpoint": "/user/active",
+        "productName": "EduWork@ECNU"
+      }
+    },
+    {
+      "root": "edition",
+      "source": "edition/plugins/ecnu-calendar",
+      "id": "ecnu-calendar",
+      "name": "@chatecnu-work/dsh-ecnu-calendar",
+      "config": {}
+    },
+    {
+      "root": "edition",
+      "source": "edition/plugins/ecnu-ui-layout",
+      "id": "ecnu-ui-layout",
+      "name": "@chatecnu-work/dsh-ecnu-ui-layout",
+      "config": {}
+    },
+    {
+      "root": "edition",
+      "source": "edition/plugins/ecnu-ui-workspace",
+      "id": "ecnu-ui-workspace",
+      "name": "@chatecnu-work/dsh-ecnu-ui-workspace",
+      "config": {}
+    },
+    {
+      "root": "edition",
+      "source": "edition/plugins/ecnu-aiconsole",
+      "id": "ecnu-aiconsole",
+      "name": "@chatecnu-work/dsh-ecnu-aiconsole",
+      "config": {
+        "oidcProfileId": "ecnu",
+        "baseURL": "https://chat.ecnu.edu.cn/open/api/v1",
+        "requestTimeoutMs": 20000
+      }
+    },
+    {
+      "root": "edition",
+      "source": "edition/plugins/ecnu-feedback",
+      "id": "ecnu-feedback",
+      "name": "@chatecnu-work/dsh-ecnu-feedback",
+      "config": {
+        "profileID": "ecnu",
+        "providerID": "chatecnu",
+        "modelBaseURL": "https://chat.ecnu.edu.cn/open/api/v1",
+        "workerBaseURL": "https://chat.ecnu.edu.cn/api/worker/v1"
+      }
+    },
+    {
+      "root": "edition",
+      "source": "edition/plugins/ecnu-cloud",
+      "id": "ecnu-cloud",
+      "name": "@chatecnu-work/dsh-ecnu-cloud",
+      "config": {
+        "profileID": "ecnu",
+        "modelBaseURL": "https://chat.ecnu.edu.cn/open/api/v1",
+        "workerBaseURL": "https://chat.ecnu.edu.cn/api/worker/v1"
+      }
+    },
+    {
+      "root": "edition",
+      "source": "edition/plugins/ecnu-platform",
+      "id": "ecnu-platform",
+      "name": "@chatecnu-work/dsh-ecnu-platform",
+      "config": {
+        "profileID": "ecnu",
+        "origin": "https://chat.ecnu.edu.cn",
+        "announcements": true,
+        "applications": true
+      }
+    },
+    {
+      "root": "edition",
+      "source": "edition/adapters/browser/overlay",
+      "id": "ecnu-browser",
+      "name": "@eduwork/dsh-browser-upstream",
+      "config": {
+        "headless": true,
+        "toolCallTimeoutMs": 120000
+      }
+    },
+    {
+      "root": "edition",
       "source": "edition/plugins/tool-cppu-policy-search",
       "id": "cppu-policy-search",
       "name": "@cppu/dsh-tool-policy-search",
@@ -38,6 +192,44 @@
   "skills": [
     {
       "root": "edition",
+      "name": "ecnu-campus-search",
+      "source": "edition/skills/ecnu-campus-search",
+      "defaultEnabled": true
+    },
+    {
+      "root": "edition",
+      "name": "browser",
+      "source": "edition/skills/browser",
+      "defaultEnabled": true,
+      "replace": true
+    },
+    {
+      "root": "edition",
+      "name": "artifact-images",
+      "source": "edition/skills/artifact-images",
+      "defaultEnabled": true,
+      "replace": true
+    },
+    {
+      "name": "calendar-management",
+      "sourcePackage": "@eduwork/dsh-calendar",
+      "sourcePath": "skills/calendar-management",
+      "defaultEnabled": true,
+      "references": [
+        {
+          "title": "ECNU 校历使用说明",
+          "path": "../../resources/calendar/guide.md"
+        }
+      ],
+      "replace": true
+    },
+    {
+      "root": "edition",
+      "name": "ecnu-aiconsole",
+      "source": "edition/skills/ecnu-aiconsole"
+    },
+    {
+      "root": "edition",
       "name": "policy-search",
       "source": "edition/skills/cppu-policy-search",
       "defaultEnabled": true
@@ -46,18 +238,23 @@
   "resources": [
     {
       "root": "edition",
-      "source": "edition/desktop/eduwork.jsonc",
-      "target": "desktop/eduwork.jsonc"
-    },
-    {
-      "root": "edition",
       "source": "edition/desktop/configuration-policy.json",
       "target": "desktop/configuration-policy.json"
     },
     {
       "root": "edition",
-      "source": "edition/desktop/publisher-bootstrap.json",
-      "target": "desktop/publisher-bootstrap.json"
+      "source": "edition/desktop/ecnu-model-updates.json",
+      "target": "desktop/enterprise-model-updates.json"
+    },
+    {
+      "root": "edition",
+      "source": "edition/desktop/eduwork.jsonc",
+      "target": "desktop/eduwork.jsonc"
+    },
+    {
+      "root": "edition",
+      "source": "edition/desktop-examples",
+      "target": "desktop/examples"
     },
     {
       "root": "edition",
@@ -66,8 +263,8 @@
     },
     {
       "root": "edition",
-      "source": "edition/desktop/ecnu-model-updates.json",
-      "target": "desktop/enterprise-model-updates.json"
+      "source": "edition/desktop/publisher-bootstrap.json",
+      "target": "desktop/publisher-bootstrap.json"
     },
     {
       "root": "edition",
@@ -81,11 +278,144 @@
     },
     {
       "root": "edition",
-      "source": "edition/desktop-examples",
-      "target": "desktop/examples"
+      "source": "edition/desktop/configuration-options.json",
+      "target": "desktop/configuration-options.json"
+    },
+    {
+      "root": "edition",
+      "source": "edition/calendar/guide.md",
+      "target": "calendar/guide.md"
+    },
+    {
+      "root": "edition",
+      "source": "LICENSE",
+      "target": "licenses/EduWork-ECNU/LICENSE"
+    },
+    {
+      "root": "edition",
+      "source": "LICENSE-MIT",
+      "target": "licenses/EduWork-ECNU/LICENSE-MIT"
+    },
+    {
+      "root": "edition",
+      "source": "LICENSING.md",
+      "target": "licenses/EduWork-ECNU/LICENSING.md"
     }
   ],
-  "patches": [],
-  "retiredPluginIds": [],
-  "extensionDefaults": {}
+  "patches": [
+    {
+      "id": "eduwork-user-guide",
+      "name": "@eduwork/dsh-user-guide",
+      "config": {
+        "guideUrl": "https://developer.ecnu.edu.cn/eduwork/guide.html",
+        "productName": "EduWork@ECNU",
+        "copy": {
+          "zh-CN": {
+            "steps": {
+              "guide": {
+                "body": "从「应用」菜单打开《使用教程》，可以查看学校账号登录、配额和校园服务的说明，也可以切换到通用教程。"
+              }
+            }
+          },
+          "en": {
+            "steps": {
+              "guide": {
+                "body": "Open User Guide in the application menu for help with your university account, quota and campus services. You can also switch to the common EduWork guide."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "eduwork-browser",
+      "disabled": true
+    },
+    {
+      "id": "eduwork-search",
+      "disabled": true
+    },
+    {
+      "id": "eduwork-browser-use",
+      "disabled": true
+    },
+    {
+      "id": "web",
+      "config": {
+        "searchProvider": "ecnu-worker"
+      }
+    },
+    {
+      "insert": [
+        {
+          "id": "ecnu-browser-use",
+          "name": "@deepseek-ai/dsh-browser-use"
+        }
+      ]
+    },
+    {
+      "id": "ui-layout",
+      "disabled": true
+    },
+    {
+      "id": "ui-workspace",
+      "disabled": true
+    },
+    {
+      "id": "eduwork-skill-settings",
+      "config": {
+        "defaultDisabled": [
+          "ecnu-aiconsole"
+        ]
+      }
+    },
+    {
+      "id": "auto-approval",
+      "config": {
+        "enabled": true,
+        "preset": "auto-approval",
+        "baseURL": "https://chat.ecnu.edu.cn/open/api/v1",
+        "model": "ecnu-decision",
+        "authMode": "oidc",
+        "oidcProfileId": "ecnu",
+        "credentialRef": "EDUWORK_API_KEY",
+        "timeoutMs": 10000
+      }
+    },
+    {
+      "id": "permission",
+      "config": {
+        "presets": {
+          "read-only": {
+            "sandbox": "read-only",
+            "approval": "ask"
+          },
+          "workspace-write": {
+            "sandbox": "workspace-write",
+            "approval": "ask"
+          },
+          "auto-approval": {
+            "sandbox": "workspace-write",
+            "approval": "ask",
+            "name": "自动审批",
+            "description": "越出沙箱的申请由决策模型审查，拿不准时再由你确认"
+          },
+          "danger-full-access": {
+            "sandbox": "danger-full-access",
+            "approval": "never"
+          }
+        }
+      }
+    }
+  ],
+  "retiredPluginIds": [
+    "eduwork-browser",
+    "eduwork-search",
+    "eduwork-browser-use",
+    "ui-layout",
+    "ui-workspace"
+  ],
+  "extensionDefaults": {
+    "@eduwork/dsh-auto-approval": true
+  }
 }
