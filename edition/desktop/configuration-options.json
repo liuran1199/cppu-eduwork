@@ -1,0 +1,321 @@
+{
+  "plugins.chatecnu-music.baseURL": [
+    "音乐服务的模型 API 根地址，不带 /music；学校模式须与登录发现的模型地址一致。",
+    "https://models.example.org/v1"
+  ],
+  "plugins.chatecnu-music.oidcProfileId": [
+    "复用学校登录的 organizations[].id；显式置空才使用独立 Key，不自动回退。",
+    "ecnu"
+  ],
+  "plugins.chatecnu-music.credentialRef": [
+    "独立 Key 模式的凭据引用，不填写明文 Key；学校模式不读取此凭据。",
+    "EDUWORK_API_KEY"
+  ],
+  "plugins.chatecnu-music.requestTimeoutMs": [
+    "普通 HTTP 请求及下载响应头等待上限 1000–180000 毫秒；不限制持续传输的总时长，也不取消服务端推理。修改后重启客户端生效。",
+    120000,
+    true
+  ],
+  "plugins.chatecnu-music.downloadIdleTimeoutMs": [
+    "下载连续无数据等待上限 1000–600000 毫秒，默认 60 秒；持续传输会继续，用户可随时取消。修改后重启客户端生效。",
+    60000,
+    true
+  ],
+  "plugins.decision.enabled": ["启用已安装的公共决策插件；不改变聊天模型。", true, true],
+  "plugins.decision.baseURL": ["SystemOne API 基地址，须匹配机构授权资源。", "https://chat.ecnu.edu.cn/open/api/v1", true],
+  "plugins.decision.model": ["决策模型公开名称。", "ecnu-decision", true],
+  "plugins.decision.authMode": ["oidc 使用机构登录；api-key 使用独立 Key；none 明确免鉴权。", "oidc", true],
+  "plugins.decision.oidcProfileId": ["OIDC 模式的机构账号 ID。", "ecnu", true],
+  "plugins.decision.credentialRef": ["API Key 模式的凭据引用，不填写 Key 本身。", "EDUWORK_API_KEY", true],
+  "plugins.decision.imageInput": ["学校服务支持 Data URI 图片扩展；设为 none 关闭。", "data-uri", true],
+  "plugins.decision.maxQuestions": ["单次问题数客户端上限，学校 D3 配置为 64。", 64, true],
+  "plugins.decision.maxRequestBytes": ["完整请求字节上限；服务端可能有更小限制。", 12582912, true],
+  "plugins.decision.requestTimeoutMs": ["超时毫秒，1–195000，默认 190000；失败不自动重试。", 190000, true],
+  "plugins.ecnu-account-resources.profileIDs": [
+    "提供配额展示的企业 ID 列表。",
+    [
+      "ecnu"
+    ]
+  ],
+  "plugins.chatecnu-campus-search.baseURL": [
+    "学校服务 API 基地址；学校账号模式按其同源地址调用 Worker 搜索，切换环境时与账户授权资源一起改。",
+    "https://models.example.org/v1"
+  ],
+  "plugins.chatecnu-campus-search.baseURLEnv": [
+    "可选环境变量名称；该变量有值时优先于 baseURL，置空关闭环境覆盖。",
+    ""
+  ],
+  "plugins.chatecnu-campus-search.credentialRef": [
+    "独立 Key 模式的凭据引用；不填写 Key 本身。",
+    "EDUWORK_API_KEY"
+  ],
+  "plugins.chatecnu-campus-search.oidcProfileId": [
+    "企业 Token 授权所用 organizations[].id；填写后使用 Worker 搜索，不读取独立 Key。",
+    "ecnu"
+  ],
+  "plugins.chatecnu-campus-search.webSearch": [
+    "学校账号模式下是否为 DSH 官方 web_search 提供学校联网搜索，默认 true；需要账号具有 search.web 授权。",
+    true
+  ],
+  "plugins.chatecnu-campus-search.requestTimeoutMs": [
+    "搜索超时毫秒，1–120000，默认 65000。",
+    65000,
+    true
+  ],
+  "plugins.chatecnu-vision.enabled": [
+    "辅助读图的默认开关；features.visionFallback 若填写则优先，原生多模态不经过辅助读图。",
+    true
+  ],
+  "plugins.chatecnu-vision.baseURL": [
+    "读图模型 API 基地址；与关联账户授权资源一致。",
+    "https://models.example.org/v1"
+  ],
+  "plugins.chatecnu-vision.baseURLEnv": [
+    "可选环境变量名称；变量有值时覆盖 baseURL，置空关闭环境覆盖。",
+    ""
+  ],
+  "plugins.chatecnu-vision.credentialRef": [
+    "独立 Key 模式的凭据引用名；不填写 Key 本身。",
+    "EDUWORK_API_KEY"
+  ],
+  "plugins.chatecnu-vision.oidcProfileId": [
+    "企业 Token 授权所用 organizations[].id。",
+    "ecnu"
+  ],
+  "plugins.chatecnu-vision.provider": [
+    "需要此辅助能力的本地模型提供方 ID。",
+    "chatecnu",
+    true
+  ],
+  "plugins.chatecnu-vision.model": [
+    "用于读图的模型 ID，须支持图片输入。",
+    "ecnu-plus",
+    true
+  ],
+  "plugins.chatecnu-vision.maxConcurrentRequests": [
+    "辅助模型的并发请求上限，1–64，默认 1；跨会话共享，不包含直接聊天或其他客户端。",
+    1,
+    true
+  ],
+  "plugins.chatecnu-vision.maxRetries": [
+    "辅助模型遇到 HTTP 429 的最大重试次数，0–5，默认 2；不重试其他错误。",
+    2,
+    true
+  ],
+  "plugins.chatecnu-vision.maxAnalysisTokens": [
+    "一次读图分析最大输出 token 数，默认 2048。",
+    2048,
+    true
+  ],
+  "plugins.chatecnu-vision.maxEvidenceChars": [
+    "单份读图证据最大字符数，默认 12000。",
+    12000,
+    true
+  ],
+  "plugins.chatecnu-vision.maxRequestEvidenceChars": [
+    "一次请求的读图证据总字符预算，默认 64000。",
+    64000,
+    true
+  ],
+  "plugins.chatecnu-vision.dshHome": [
+    "可选：证据缓存所属 DSH 数据根目录；通常留空由程序自动选择。",
+    "/path/to/dsh-home"
+  ],
+  "plugins.chatecnu-active-heartbeat.backend": [
+    "当前 Electron 使用 web，通过账户服务发送；native 仅供旧桥接。",
+    "web"
+  ],
+  "plugins.chatecnu-active-heartbeat.enabled": [
+    "启用活跃心跳；web 后端默认 false，学校发行默认 true。",
+    true
+  ],
+  "plugins.chatecnu-active-heartbeat.allowInsecureDevelopment": [
+    "默认 false 仅接受 HTTPS；true 也接受 HTTP，不需要额外地址字段。",
+    false,
+    true
+  ],
+  "plugins.chatecnu-active-heartbeat.profileID": [
+    "发送心跳所用 organizations[].id；未登录时不发送。",
+    "ecnu"
+  ],
+  "plugins.chatecnu-active-heartbeat.baseURL": [
+    "心跳服务基地址；不会随 auth.discoveryUrl 自动切换，切环境时一并修改。",
+    "https://models.example.org"
+  ],
+  "plugins.chatecnu-active-heartbeat.endpoint": [
+    "心跳路径，默认 /user/active；必须与 baseURL 同源。",
+    "/user/active"
+  ],
+  "plugins.chatecnu-active-heartbeat.productName": [
+    "上报的产品名称，默认 EduWork@ECNU。",
+    "EduWork@ECNU"
+  ],
+  "plugins.chatecnu-active-heartbeat.version": [
+    "自动从安装包读取，通常不要填写；示例仅用于独立插件验证。",
+    "0.0.0"
+  ],
+  "plugins.chatecnu-active-heartbeat.platform": [
+    "自动识别 desktop/web；通常不要填写。",
+    "desktop"
+  ],
+  "plugins.chatecnu-active-heartbeat.stateDirectory": [
+    "可选绝对目录；不填使用 DSH_HOME/state/chatecnu-active。",
+    "/path/to/heartbeat-state"
+  ],
+  "plugins.chatecnu-active-heartbeat.installationID": [
+    "安装标识，默认本地生成并持久保存；不要给多台机器配置相同值。",
+    "inst-synthetic-example"
+  ],
+  "plugins.ecnu-browser.headless": [
+    "官方浏览器后台运行；false 显示独立窗口，重启生效。",
+    true
+  ],
+  "plugins.ecnu-browser.executablePath": [
+    "可选 Chromium 可执行文件；默认使用发行包自带的浏览器。",
+    ""
+  ],
+  "plugins.ecnu-browser.toolCallTimeoutMs": [
+    "官方浏览器单次调用超时，1000–300000 毫秒。",
+    120000
+  ],
+  "plugins.ecnu-aiconsole.oidcProfileId": [
+    "复用学校登录的 organizations[].id；只查询当前账户。",
+    "ecnu"
+  ],
+  "plugins.ecnu-aiconsole.baseURL": [
+    "账户查询所用模型服务根地址，须匹配学校登录授权资源。",
+    "https://models.example.org/open/api/v1"
+  ],
+  "plugins.ecnu-aiconsole.requestTimeoutMs": [
+    "只读请求超时，默认 20000 毫秒。",
+    20000
+  ],
+  "plugins.ecnu-feedback.profileID": [
+    "回答反馈所用学校登录 ID。",
+    "ecnu"
+  ],
+  "plugins.ecnu-feedback.providerID": [
+    "允许反馈的本地模型提供方 ID；以原回答使用的提供方为准。",
+    "chatecnu"
+  ],
+  "plugins.ecnu-feedback.modelBaseURL": [
+    "反馈所用账户的模型服务根地址。",
+    "https://models.example.org/open/api/v1"
+  ],
+  "plugins.ecnu-feedback.workerBaseURL": [
+    "反馈 Worker 根地址，必须与模型地址同源。",
+    "https://models.example.org/api/worker/v1"
+  ],
+  "plugins.ecnu-feedback.reasons": [
+    "可选的反馈原因选项；为空时仍可提交文字反馈。",
+    []
+  ],
+  "plugins.ecnu-cloud.profileID": [
+    "云端会话和项目所用学校登录 ID。",
+    "ecnu"
+  ],
+  "plugins.ecnu-cloud.modelBaseURL": [
+    "云端服务所用账户的模型服务根地址。",
+    "https://models.example.org/open/api/v1"
+  ],
+  "plugins.ecnu-cloud.workerBaseURL": [
+    "与模型地址同源的 Worker 根地址，项目查询由此派生。",
+    "https://models.example.org/api/worker/v1"
+  ],
+  "plugins.ecnu-platform.profileID": [
+    "公告和 Studio 所用学校登录 ID。",
+    "ecnu"
+  ],
+  "plugins.ecnu-platform.origin": [
+    "服务来源，只填写 HTTPS 协议和主机；Studio 列表由此服务返回。",
+    "https://models.example.org"
+  ],
+  "plugins.ecnu-platform.announcements": [
+    "是否读取有效期内的公告；插件启用后生效。",
+    true
+  ],
+  "plugins.ecnu-platform.applications": [
+    "是否读取服务端返回的 Studio 目录；插件启用后生效。",
+    true
+  ],
+  "plugins.ecnu-platform.downloadOrigins": [
+    "可选的 Studio 下载来源白名单，只填写明确允许的 HTTPS 来源。",
+    []
+  ],
+  "plugins.ecnu-account-resources.quotaProviderIDs": [
+    "本地学校账号 ID 到服务端配额 provider_id 的可选明确映射。",
+    {}
+  ],
+  "plugins.ecnu-account-resources.points": [
+    "积分及邀请的完整可选配置；省略即关闭。须同时启用同账户的 ecnu-aiconsole 插件。",
+    {
+      "profileID": "ecnu",
+      "modelBaseURL": "https://models.example.org/open/api/v1",
+      "workerBaseURL": "https://models.example.org/api/worker/v1"
+    }
+  ],
+  "plugins.permission.presets": [
+    "会话可选择的权限模式。保留原有模式，自动审批仍使用 workspace-write + ask；不改变现有会话的选择。",
+    {
+      "read-only": {
+        "sandbox": "read-only",
+        "approval": "ask"
+      },
+      "workspace-write": {
+        "sandbox": "workspace-write",
+        "approval": "ask"
+      },
+      "auto-approval": {
+        "sandbox": "workspace-write",
+        "approval": "ask",
+        "name": "自动审批",
+        "description": "越出沙箱的申请由决策模型审查，拿不准时再由你确认"
+      },
+      "danger-full-access": {
+        "sandbox": "danger-full-access",
+        "approval": "never"
+      }
+    },
+    true
+  ],
+  "plugins.auto-approval.enabled": [
+    "启用自动审批服务；只有会话选择对应权限模式时才审查。",
+    true,
+    true
+  ],
+  "plugins.auto-approval.preset": [
+    "自动审批对应的权限模式 ID。",
+    "auto-approval",
+    true
+  ],
+  "plugins.auto-approval.baseURL": [
+    "决策服务 API 基地址，与学校登录授权资源一致。",
+    "https://chat.ecnu.edu.cn/open/api/v1",
+    true
+  ],
+  "plugins.auto-approval.model": [
+    "自动审批使用的决策模型名，不改变聊天模型。",
+    "ecnu-decision",
+    true
+  ],
+  "plugins.auto-approval.authMode": [
+    "学校模式使用 oidc；独立 Key 使用 api-key。",
+    "oidc",
+    true
+  ],
+  "plugins.auto-approval.oidcProfileId": [
+    "复用学校登录的账号 ID。",
+    "ecnu",
+    true
+  ],
+  "plugins.auto-approval.credentialRef": [
+    "独立 Key 模式的凭据引用，不填写 Key 本身。",
+    "EDUWORK_API_KEY",
+    true
+  ],
+  "plugins.auto-approval.timeoutMs": [
+    "一次审查的总超时毫秒；失败或超时继续交给用户确认。",
+    10000,
+    true
+  ]
+}
