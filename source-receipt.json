@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-14T10:28:46.044Z",
-  "fileSetSHA256": "83eff880daadd97cb832813a7ba5921470fe6b62b250dbb658eaaf993ecfc038",
+  "createdAt": "2026-12-14T10:36:32.250Z",
+  "fileSetSHA256": "8c73f3d5a9fb48305af35201674e6e34ffc0566072c5a029412cdb769eabd436",
   "files": [
     {
       "path": ".gitattributes",
@@ -405,11 +405,11 @@
     },
     {
       "path": "edition/desktop-examples/README_EN.md",
-      "sha256": "989a5d0945b6c2c9a4077e7371ba657addbcff51648cb1061a0480463729fd84"
+      "sha256": "aa849420fcfb8c1ad7285af8bde2fb1ac139572e768060949331191a609ad213"
     },
     {
       "path": "edition/desktop-examples/README.md",
-      "sha256": "c928127aca13943a97bbe9cdfa8eb2d45f66a6f85f2ebbabead168408122914a"
+      "sha256": "11b45b7f5e70e36fc9a60c9941f0455d2d8c67add735cbc8296ee70846603dc2"
     },
     {
       "path": "edition/desktop/configuration-options.json",
@@ -1208,24 +1208,40 @@
       "sha256": "7d34f960fb4803725cb71c3d69215b772815516de791c85badc5240c0e1b3a52"
     },
     {
+      "path": "edition/plugins/tool-cppu-data-query/LICENSE",
+      "sha256": "a9a51e62b799386da570c0d4b07f3b4941b3efbe74f8eb3deae31ab4a9c3f51b"
+    },
+    {
       "path": "edition/plugins/tool-cppu-data-query/package.json",
       "sha256": "1e6c1c6b0c54adda178d10efc144f65b8f838e9ea0dfc785f73038a70febee04"
     },
     {
+      "path": "edition/plugins/tool-cppu-data-query/README_EN.md",
+      "sha256": "fff79bc76438119fb2e88179bd019d1121325033097f975b7cb6dff289ce62d7"
+    },
+    {
       "path": "edition/plugins/tool-cppu-data-query/README.md",
-      "sha256": "62551167c6b3a62bba002e20974be97f4573260ab80d065db7d3e64bbc596e3d"
+      "sha256": "f9af622163812c57594ca08ebda93edf99fd7ccad10bf6aaf104e486d1286df2"
     },
     {
       "path": "edition/plugins/tool-cppu-policy-search/lib/index.js",
       "sha256": "dde1bf28d664d6326993f155014987c917763670fed622049e344726e2d2f48c"
     },
     {
+      "path": "edition/plugins/tool-cppu-policy-search/LICENSE",
+      "sha256": "a9a51e62b799386da570c0d4b07f3b4941b3efbe74f8eb3deae31ab4a9c3f51b"
+    },
+    {
       "path": "edition/plugins/tool-cppu-policy-search/package.json",
       "sha256": "19a4c776705b41517c4113e903ecc46d62d8e066da6e373952c7d8402404d56f"
     },
     {
+      "path": "edition/plugins/tool-cppu-policy-search/README_EN.md",
+      "sha256": "3f53f8a1595affc26d8ccc284283c27ed4fc951172aa69a32f47d8e3aff12143"
+    },
+    {
       "path": "edition/plugins/tool-cppu-policy-search/README.md",
-      "sha256": "e3bf5060fe9848fc91192258cb6bc93f398ec32390f9f066ad8f781c47835d89"
+      "sha256": "d91d6a25808cf41b16a9e871ab588d0af0e5d09ec835b8f385b8a279a8455d52"
     },
     {
       "path": "edition/plugins/tool-ecnu-campus-search/lib/core.js",
