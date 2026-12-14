@@ -1,0 +1,31 @@
+// CPPU JDwork AI 企业接入示例模板。占位符需替换为学校实际值，导入后重启生效。
+{
+  "schemaVersion": 1,
+  "product": { "name": "JDwork AI" },
+  "organizations": [
+    {
+      "schemaVersion": "dsh-oidc/v1alpha1",
+      "id": "police-ai",
+      "displayName": "警察大学统一认证",
+      "organization": "CPPU",
+      "allowInsecureDevelopment": false,
+      "brand": {
+        "productName": "JDwork AI",
+        "organizationName": "CPPU",
+        "mark": "JD",
+        "primaryColor": "#0B2A5B",
+        "loginTitle": "使用学校统一身份认证登录"
+      },
+      "auth": {
+        "discoveryUrl": "https://replace-with-cppu.example.org/.well-known/openid-configuration",
+        "experimentalOidcLlm": true,
+        "clientId": "replace-with-cppu-public-client-id",
+        "identityMode": "oidc"
+      }
+    }
+  ],
+  "plugins": {
+    "cppu-policy-search": { "baseURL": "https://replace-with-cppu.example.org/policy" },
+    "cppu-data-query": { "oidcProfileId": "police-ai", "gatewayUrl": "https://replace-with-cppu.example.org" }
+  }
+}

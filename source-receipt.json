@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-14T03:43:43.568Z",
-  "fileSetSHA256": "319e34897922f59bc7ab9c32c7a89dd27573ad5fddf6798f748eef8ac83f4926",
+  "createdAt": "2026-12-14T10:28:46.044Z",
+  "fileSetSHA256": "83eff880daadd97cb832813a7ba5921470fe6b62b250dbb658eaaf993ecfc038",
   "files": [
     {
       "path": ".gitattributes",
@@ -13,7 +13,7 @@
     },
     {
       "path": ".github/workflows/development-windows.yml",
-      "sha256": "6ee63d9fc3854d12ce8f527e6c02945d9247fc827953ccdf56c6d68656bfb7f8"
+      "sha256": "d00bd4d09c75baba661f61529812e3d6e7a3bce0183b208e6979b31137c0d0ef"
     },
     {
       "path": ".github/workflows/macos-signing-preflight.yml",
@@ -400,12 +400,8 @@
       "sha256": "0802a5bdbbff5dac97932cab7e29f0ba1e874c75bafc4d64d02715e9af10fc70"
     },
     {
-      "path": "edition/desktop-examples/cernet.jsonc",
-      "sha256": "f48fd6d6bca4c296feb31e2b07e2d9ed9b557b665ec30427c44f0631e99f3ef2"
-    },
-    {
-      "path": "edition/desktop-examples/ecnu.jsonc",
-      "sha256": "a6dc783590f139c3309696f9d7da0a431f562e8dbba583c1e41b3ecd04bbd26b"
+      "path": "edition/desktop-examples/cppu.jsonc",
+      "sha256": "98a2ad4b916f3638b80caa41a2d43f1790e5444718d827b59ebbb6beb3b81cb0"
     },
     {
       "path": "edition/desktop-examples/README_EN.md",
@@ -429,7 +425,7 @@
     },
     {
       "path": "edition/desktop/eduwork.jsonc",
-      "sha256": "254f41859cd4e9e916df19b9e07ed03ee06b647c5bd2918c08bb2f526e4cdf93"
+      "sha256": "0352a358ea1408fcb63db8c230c9dba71a823987453e244e30551b9a8fb670e8"
     },
     {
       "path": "edition/desktop/mac-updates.json",
@@ -449,7 +445,7 @@
     },
     {
       "path": "edition/distribution.json",
-      "sha256": "b88cec131dc20e75ed3c23a5a31e48c3a8487a1fff5496f559aed4ca8856e16c"
+      "sha256": "9c7bfa6a91003c316edd0e1458bc7a3eca6322bdd3b562c71e8eddb7c2f78194"
     },
     {
       "path": "edition/macos-signing.json",
@@ -1208,6 +1204,30 @@
       "sha256": "49986a4374b79648e52bb76dd8d3cc107e1d7dfe2419f026ccd93da4932acdfe"
     },
     {
+      "path": "edition/plugins/tool-cppu-data-query/lib/index.js",
+      "sha256": "7d34f960fb4803725cb71c3d69215b772815516de791c85badc5240c0e1b3a52"
+    },
+    {
+      "path": "edition/plugins/tool-cppu-data-query/package.json",
+      "sha256": "1e6c1c6b0c54adda178d10efc144f65b8f838e9ea0dfc785f73038a70febee04"
+    },
+    {
+      "path": "edition/plugins/tool-cppu-data-query/README.md",
+      "sha256": "62551167c6b3a62bba002e20974be97f4573260ab80d065db7d3e64bbc596e3d"
+    },
+    {
+      "path": "edition/plugins/tool-cppu-policy-search/lib/index.js",
+      "sha256": "dde1bf28d664d6326993f155014987c917763670fed622049e344726e2d2f48c"
+    },
+    {
+      "path": "edition/plugins/tool-cppu-policy-search/package.json",
+      "sha256": "19a4c776705b41517c4113e903ecc46d62d8e066da6e373952c7d8402404d56f"
+    },
+    {
+      "path": "edition/plugins/tool-cppu-policy-search/README.md",
+      "sha256": "e3bf5060fe9848fc91192258cb6bc93f398ec32390f9f066ad8f781c47835d89"
+    },
+    {
       "path": "edition/plugins/tool-ecnu-campus-search/lib/core.js",
       "sha256": "0a1d661c78c2f97db389debc553bacda443ecc60b95c465f64f3c9b3082a9076"
     },
@@ -1962,6 +1982,10 @@
     {
       "path": "edition/skills/browser/SKILL.md",
       "sha256": "368f1efbe06b66461029d3fd7330a31102a55ef403d2bd8c698ed90647f6465d"
+    },
+    {
+      "path": "edition/skills/cppu-policy-search/SKILL.md",
+      "sha256": "b2fa20a8c801184095218abf81f14ee72b18aa62261a42e400e28b1e66c8ca7a"
     },
     {
       "path": "edition/skills/ecnu-aiconsole/SKILL.md",
