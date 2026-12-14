@@ -115,6 +115,14 @@ jobs:
             args+=(--development)
           fi
           node core/scripts/ci-eduwork-${{ matrix.script }}-release.mjs "${args[@]}"
+      - name: Retain desktop ZIP even if acceptance fails
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-unsigned-zip
+          path: ${{ runner.temp }}/ew-candidate/desktop/*.zip
+          retention-days: 14
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.platform == 'windows' && 'windows-unsigned' || format('{0}-release', matrix.platform) }}

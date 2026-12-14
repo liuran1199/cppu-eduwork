@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-14T10:51:03.357Z",
-  "fileSetSHA256": "bb6f87b5e6ebd4ce83c27252e7c1069ace9f7cc3ec1850e4ed67fffe78dde872",
+  "createdAt": "2026-12-14T11:20:05.076Z",
+  "fileSetSHA256": "103547517440e6a1e980fa32cfc48d9c63e41239cb33d38c0f720362419115a6",
   "files": [
     {
       "path": ".gitattributes",
@@ -13,7 +13,7 @@
     },
     {
       "path": ".github/workflows/development-windows.yml",
-      "sha256": "d00bd4d09c75baba661f61529812e3d6e7a3bce0183b208e6979b31137c0d0ef"
+      "sha256": "1f90771c83f60f5919bf50b50fded436b1908c5baa4471cb13604913522fc101"
     },
     {
       "path": ".github/workflows/macos-signing-preflight.yml",
@@ -425,7 +425,7 @@
     },
     {
       "path": "edition/desktop/eduwork.jsonc",
-      "sha256": "0352a358ea1408fcb63db8c230c9dba71a823987453e244e30551b9a8fb670e8"
+      "sha256": "1382698d61087c962a40dcddc21f8323e8ec042fcb34ff1f55b7c41e6f2b9633"
     },
     {
       "path": "edition/desktop/mac-updates.json",
