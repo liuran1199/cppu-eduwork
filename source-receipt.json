@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-14T11:20:05.076Z",
-  "fileSetSHA256": "103547517440e6a1e980fa32cfc48d9c63e41239cb33d38c0f720362419115a6",
+  "createdAt": "2026-12-14T11:54:39.841Z",
+  "fileSetSHA256": "4e478925e3c611bbc3e378740d456114e3280e51aaf1fc085efa4bd32436c6e7",
   "files": [
     {
       "path": ".gitattributes",
@@ -385,7 +385,7 @@
     },
     {
       "path": "edition/desktop-020/publisher-bootstrap.json",
-      "sha256": "58c64a77e538f589a23b13b84ab6fbe4ac0b86d86bf1985c44665fadab8e0dfa"
+      "sha256": "ace49e34a343356c9cfea567f7714c18693fa51bc5c809f2d5c10b68010ab268"
     },
     {
       "path": "edition/desktop-alpha/publisher-bootstrap.darwin.json",
@@ -437,15 +437,15 @@
     },
     {
       "path": "edition/desktop/publisher-bootstrap.darwin.json",
-      "sha256": "4d26add2bbb9a282fe22a960e566032d920733575d8c989839b1cb33a3046845"
+      "sha256": "ace49e34a343356c9cfea567f7714c18693fa51bc5c809f2d5c10b68010ab268"
     },
     {
       "path": "edition/desktop/publisher-bootstrap.json",
-      "sha256": "841c4bcfc4bfcd3cca622cfb58d334bf9154cd8a06f6a67495de947462613ef8"
+      "sha256": "ace49e34a343356c9cfea567f7714c18693fa51bc5c809f2d5c10b68010ab268"
     },
     {
       "path": "edition/distribution.json",
-      "sha256": "5d3501028e334d880316c7e482c5cdeb108a67f4c372db0ce97894e713b42221"
+      "sha256": "0c5acbd2fe5d06311ade29dcf2acf085515b36ce941a589c1a04edf5cfb80978"
     },
     {
       "path": "edition/macos-signing.json",

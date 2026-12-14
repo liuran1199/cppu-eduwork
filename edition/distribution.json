@@ -56,6 +56,31 @@
     },
     {
       "root": "edition",
+      "source": "edition/desktop/publisher-bootstrap.json",
+      "target": "desktop/publisher-bootstrap.json"
+    },
+    {
+      "root": "edition",
+      "source": "edition/desktop/media-defaults.json",
+      "target": "desktop/media-defaults.json"
+    },
+    {
+      "root": "edition",
+      "source": "edition/desktop/ecnu-model-updates.json",
+      "target": "desktop/enterprise-model-updates.json"
+    },
+    {
+      "root": "edition",
+      "source": "edition/desktop/mac-updates.json",
+      "target": "desktop/mac-updates.json"
+    },
+    {
+      "root": "edition",
+      "source": "edition/desktop/publisher-bootstrap.darwin.json",
+      "target": "desktop/publisher-bootstrap.darwin.json"
+    },
+    {
+      "root": "edition",
       "source": "edition/desktop-examples",
       "target": "desktop/examples"
     }
