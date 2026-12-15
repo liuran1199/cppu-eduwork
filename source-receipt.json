@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-15T08:15:52.142Z",
-  "fileSetSHA256": "fc396aac8ed1cbb13577b7490bb672f71ce20cba89e2024b7c0cc5deae6117ae",
+  "createdAt": "2026-12-15T08:37:59.738Z",
+  "fileSetSHA256": "edc25269caeffb253d5e3989e5d5be0b3a477888d74e6f6eeac7415be5ed6c14",
   "files": [
     {
       "path": ".gitattributes",
@@ -14,42 +14,6 @@
     {
       "path": ".github/workflows/development-windows.yml",
       "sha256": "9489dfbc95012d1e2780fadc1dacec59966916d873b8f1e8bcac7ad19b24fa3b"
-    },
-    {
-      "path": ".github/workflows/macos-signing-preflight.yml",
-      "sha256": "51936c8de1b434de47404e010c2ec35a42eae4738be532c0000a80a4ec1e6af1"
-    },
-    {
-      "path": ".github/workflows/macos-signing-release.yml",
-      "sha256": "76d8847842d323a6f07b7cd35c17af0e5c1f12684b1c9789f478d24e4f65cd4a"
-    },
-    {
-      "path": ".github/workflows/oss-deltas.yml",
-      "sha256": "7303517c1f8e95ebaceb9661ec330a4a4fe260025bb40de4e129658568957d43"
-    },
-    {
-      "path": ".github/workflows/publish-desktop-candidate.yml",
-      "sha256": "e849ce009a91905d218bc4a70d58515fa20e6bd0f4d618c91b2e479ed26d38c9"
-    },
-    {
-      "path": ".github/workflows/publish-macos-signing.yml",
-      "sha256": "e90caedecdbca43a957092fc17b4b72564cf8ed1dda0b7bd6fe9a1f337d8457d"
-    },
-    {
-      "path": ".github/workflows/validate-local-web.yml",
-      "sha256": "074a7b368eeadd4a30d6c320fad9636339f93243a8663d73e29f661e1643a94f"
-    },
-    {
-      "path": ".github/workflows/validate-macos-signing.yml",
-      "sha256": "c49c2eaab3f82c7310c67f1d082622d3de4334d0f2731056cabbefadadbddbc0"
-    },
-    {
-      "path": ".github/workflows/validate-windows-signing.yml",
-      "sha256": "b9c2186cf503e4be677beb52b907376a6685668d02ee1bdc7b00619b09905f2b"
-    },
-    {
-      "path": ".github/workflows/windows-signing.yml",
-      "sha256": "d865ad2e8754550107e683834a984371e72b4bda5cdcb3b3d60058ecd2258e09"
     },
     {
       "path": ".gitignore",
