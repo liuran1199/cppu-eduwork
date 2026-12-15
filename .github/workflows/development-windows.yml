@@ -45,7 +45,7 @@ jobs:
           node --input-type=module -e "import fs from 'node:fs';const x=JSON.parse(fs.readFileSync('institution/core.lock.json'));if(!/^[a-f0-9]{40}$/.test(x.commit))throw Error('bad lock');fs.appendFileSync(process.env.GITHUB_OUTPUT,'commit='+x.commit+'\n')"
       - uses: actions/checkout@v7
         with:
-          repository: ECNU/EduWork
+          repository: liuran1199/EduWork
           ref: ${{ steps.core.outputs.commit }}
           path: core
           persist-credentials: false
@@ -87,7 +87,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v7
         with:
-          repository: ECNU/EduWork
+          repository: liuran1199/EduWork
           ref: ${{ needs.policy.outputs.core_commit }}
           path: core
           persist-credentials: false

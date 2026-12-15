@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-15T05:46:28.410Z",
-  "fileSetSHA256": "ccce3f5b98be2582e993f8eb6b9b0ec92a6eaf23e91b43a086536fd19d724be5",
+  "createdAt": "2026-12-15T08:11:08.345Z",
+  "fileSetSHA256": "4a36b38b83df96ab036c72184e35ea8bd5a6828235a6009b7aafa822a5b234af",
   "files": [
     {
       "path": ".gitattributes",
@@ -13,7 +13,7 @@
     },
     {
       "path": ".github/workflows/development-windows.yml",
-      "sha256": "1f90771c83f60f5919bf50b50fded436b1908c5baa4471cb13604913522fc101"
+      "sha256": "9489dfbc95012d1e2780fadc1dacec59966916d873b8f1e8bcac7ad19b24fa3b"
     },
     {
       "path": ".github/workflows/macos-signing-preflight.yml",
@@ -65,7 +65,7 @@
     },
     {
       "path": "core.lock.json",
-      "sha256": "75fc0a200c2cd9d0fb098d5beaae11a951b5d7339c0def304e79e79ee6322b07"
+      "sha256": "292a9df5e332fe22703f9fd7aba4126f4020b3594bd885a3487bbfe1469abeb1"
     },
     {
       "path": "docs/BUILD.md",
@@ -445,7 +445,7 @@
     },
     {
       "path": "edition/distribution.json",
-      "sha256": "4370be06e473cf07e5170897fd0acd339af5ee8bbb9d5843da97dc828e4bd2c7"
+      "sha256": "07f45fc8fe7c4cccd7844d012b5cf8d869ea1e6668e115b215e55d3cf87c6f0d"
     },
     {
       "path": "edition/macos-signing.json",
@@ -2185,11 +2185,11 @@
     },
     {
       "path": "README_EN.md",
-      "sha256": "b4c9c6ba19175d1446aaa885741820d7050485ddb40e35d77c3daf709d40bc4c"
+      "sha256": "a023ad68cea8f14bfad2d671e9a05078e7ec5a970bc60729b3b4cc43a2b9c46a"
     },
     {
       "path": "README.md",
-      "sha256": "7b4eb10e5d7e9755f51be2dc376f800bf1cd84a004f4a2ce88148385d90b302b"
+      "sha256": "b6584fee37b489faed6ea40b949fb8351d317e2631f06397fd271f4f91647159"
     }
   ],
   "artifacts": [],
