@@ -6,7 +6,7 @@
   },
   "contentUpdates": {
     "publisher": "cppu",
-    "baseURL": "https://replace-with-cppu.example.org/content",
+    "baseURL": "https://raw.githubusercontent.com/liuran1199/cppu-content/main",
     "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA6yGTMtJPNGi+MSfOoZFa7Bt8CyZRMIJPbK2E/R3a690=\n-----END PUBLIC KEY-----\n",
     "configuration": true,
     "skills": false,
