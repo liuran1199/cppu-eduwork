@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-14T13:39:14.046Z",
-  "fileSetSHA256": "76f79d93a40ecb95680de7d2cb151d5538d64df6bf54a3ff2a850ff4e7dff793",
+  "createdAt": "2026-12-15T04:48:34.991Z",
+  "fileSetSHA256": "e90ef7d9f3662532a10d950e790ddbd38cd77212d5919b58c4ddb7b2bd2fb158",
   "files": [
     {
       "path": ".gitattributes",
@@ -13,7 +13,7 @@
     },
     {
       "path": ".github/workflows/development-windows.yml",
-      "sha256": "e69216c0707d875081daa38293dab9d230a038d602c20998a4c89479282cbc62"
+      "sha256": "1f90771c83f60f5919bf50b50fded436b1908c5baa4471cb13604913522fc101"
     },
     {
       "path": ".github/workflows/macos-signing-preflight.yml",
@@ -385,7 +385,7 @@
     },
     {
       "path": "edition/desktop-020/publisher-bootstrap.json",
-      "sha256": "58c64a77e538f589a23b13b84ab6fbe4ac0b86d86bf1985c44665fadab8e0dfa"
+      "sha256": "ace49e34a343356c9cfea567f7714c18693fa51bc5c809f2d5c10b68010ab268"
     },
     {
       "path": "edition/desktop-alpha/publisher-bootstrap.darwin.json",
@@ -425,7 +425,7 @@
     },
     {
       "path": "edition/desktop/eduwork.jsonc",
-      "sha256": "254f41859cd4e9e916df19b9e07ed03ee06b647c5bd2918c08bb2f526e4cdf93"
+      "sha256": "0a1a329dbb0d2d398ac31f55826867963225d567caf9a5276f72c3cd9c56adf7"
     },
     {
       "path": "edition/desktop/mac-updates.json",
@@ -445,7 +445,7 @@
     },
     {
       "path": "edition/distribution.json",
-      "sha256": "b88cec131dc20e75ed3c23a5a31e48c3a8487a1fff5496f559aed4ca8856e16c"
+      "sha256": "4370be06e473cf07e5170897fd0acd339af5ee8bbb9d5843da97dc828e4bd2c7"
     },
     {
       "path": "edition/macos-signing.json",
