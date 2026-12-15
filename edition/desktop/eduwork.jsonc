@@ -3,7 +3,55 @@
   "product": {
     "name": "JDwork AI"
   },
-  "organizations": [],
+  "organizations": [
+    {
+      "schemaVersion": "dsh-oidc/v1alpha1",
+      "id": "police-ai",
+      "displayName": "警察大学统一认证",
+      "organization": "警察大学",
+      "allowInsecureDevelopment": false,
+      "brand": {
+        "productName": "警察大学 AI",
+        "organizationName": "警察大学",
+        "mark": "JD",
+        "primaryColor": "#1F4E9C",
+        "loginTitle": "使用学校统一身份认证登录",
+        "loginButtonLabel": "统一认证登录",
+        "loginDescription": "用校园网账号登录，授权后使用学校提供的模型。"
+      },
+      "auth": {
+        "discoveryUrl": "https://replace-with-cppu.example.org/.well-known/openid-configuration",
+        "expectedIssuer": "https://replace-with-cppu.example.org",
+        "experimentalOidcLlm": true,
+        "clientId": "replace-with-cppu-public-client-id",
+        "identityMode": "oidc"
+      },
+      "provider": {
+        "id": "police-gateway",
+        "adapter": "openai-compatible",
+        "modelSource": "discovery",
+        "defaultContextWindow": 131072,
+        "defaultMaxTokens": 65536,
+        "compat": {
+          "maxTokensField": "max_tokens",
+          "supportsDeveloperRole": false,
+          "thinkingFormat": "deepseek"
+        },
+        "models": [
+          {
+            "id": "deepseek-v4-pro",
+            "type": "llm",
+            "reasoning": true
+          },
+          {
+            "id": "deepseek-flash",
+            "type": "llm",
+            "reasoning": true
+          }
+        ]
+      }
+    }
+  ],
   "updates": {},
   "features": {
     "maxConcurrentRequests": 3
