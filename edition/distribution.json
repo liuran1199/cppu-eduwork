@@ -4,7 +4,7 @@
   "coreBase": "config/distributions/generic.json",
   "brand": {
     "product": {
-      "name": "JDwork AI"
+      "name": "JDwork"
     },
     "visualStyle": "dsh",
     "manageOptionalPresets": true,
