@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
   "product": {
-    "name": "JDwork"
+    "name": "JDwork AI 工作台",
+    "logoFile": "examples/logo.png"
   },
   "organizations": [],
   "updates": {},
@@ -35,7 +36,7 @@
       }
     },
     "eduwork-brand-settings": {
-      "visualStyle": "dsh",
+      "visualStyle": "cppu-navy",
       "detailsPanelWidth": 360,
       "enabledOptionalPresets": [],
       "manageOptionalPresets": true

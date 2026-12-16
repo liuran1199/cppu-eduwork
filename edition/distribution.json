@@ -4,9 +4,9 @@
   "coreBase": "config/distributions/generic.json",
   "brand": {
     "product": {
-      "name": "JDwork"
+      "name": "JDwork AI 工作台"
     },
-    "visualStyle": "dsh",
+    "visualStyle": "cppu-navy",
     "manageOptionalPresets": true,
     "upstreamWelcomeNoticeVersion": "2026-08-13.1"
   },
