@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-16T10:56:12.354Z",
-  "fileSetSHA256": "80c4159d409f20a57e62cf27aa64fb71ecbb913cc54fcc050743a3f058e172a8",
+  "createdAt": "2026-12-16T11:08:26.743Z",
+  "fileSetSHA256": "791ce8bb89ede10309fe2bf517bea7602c146bb41f8e0ba6c2648471055be539",
   "files": [
     {
       "path": ".gitattributes",
@@ -37,7 +37,7 @@
     },
     {
       "path": "core.lock.json",
-      "sha256": "d8b8834114dbb13e83a9bc7d9573eef355e90a96a58a85b578482f78da87f76d"
+      "sha256": "a475f67bb7d9f5a7f9a88f0157be7c1057ff62a9a28f376ce09db6af5cbb773b"
     },
     {
       "path": "docs/BUILD.md",
@@ -1181,7 +1181,7 @@
     },
     {
       "path": "edition/plugins/tool-cppu-data-query/lib/index.js",
-      "sha256": "ab6119c65a8d17ef74a6bbdd45c619872e22d844e70269df6a1aa4b1716b6a02"
+      "sha256": "87b350609140bb1993c2a6143d141ad439f0853f073dd13aaf21d1639fd834f0"
     },
     {
       "path": "edition/plugins/tool-cppu-data-query/LICENSE",

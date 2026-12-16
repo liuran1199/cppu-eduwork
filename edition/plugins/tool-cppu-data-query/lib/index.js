@@ -1,7 +1,24 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import z from '@deepseek-ai/schemastery'
 
 export const name = 'tool-cppu-data-query'
 export const inject = ['tools', 'settings']
+
+
+// volatile settings 表单字段：dsh-settings 会为 profile entry 的 volatile Config 生成命名空间
+// （entry id = cppu-data-query），客户端用 configForms.get('cppu-data-query') 读取。
+export const Config = z.object({
+  oidcProfileId: z.string().default('cppu-ai'),
+  gatewayUrl: z.string().default(''),
+  ready: z.boolean().default(false).volatile(),
+  usedPoints: z.number().default(0).volatile(),
+  effectiveLimit: z.number().default(0).volatile(),
+  remainingPoints: z.number().default(0).volatile(),
+  usedTokens: z.number().default(0).volatile(),
+  period: z.string().default('').volatile(),
+  resetAt: z.string().default('').volatile(),
+  updatedAt: z.string().default('').volatile(),
+})
 
 export async function apply(ctx, config = {}) {
   const oidcProfileId = config.oidcProfileId || 'cppu-ai'
@@ -71,7 +88,7 @@ export async function apply(ctx, config = {}) {
 // ---------------- 今日积分 / 用量 ----------------
 // host 用当前登录身份调桥 /open/api/v1/usage → 写进 cppu-quota settings 命名空间，
 // 客户端（client-ui-branding）在账号菜单与通用设置里显示。
-const QUOTA_NAMESPACE = 'cppu-quota'
+const QUOTA_NAMESPACE = 'cppu-data-query'
 const QUOTA_REFRESH_MS = 90_000
 
 function quotaSummaryText(u) {
@@ -96,25 +113,11 @@ async function installQuota(ctx, { oidcProfileId, gatewayUrl }) {
     return await res.json()
   }
 
-  if (typeof ctx.settings?.register !== 'function') return { fetchUsage }
-
-  const { default: z } = await import('@deepseek-ai/schemastery')
-  const schema = z.object({
-    ready: z.boolean().default(false).hidden(),
-    usedPoints: z.number().default(0).hidden(),
-    effectiveLimit: z.number().default(0).hidden(),
-    remainingPoints: z.number().default(0).hidden(),
-    usedTokens: z.number().default(0).hidden(),
-    period: z.string().default('').hidden(),
-    resetAt: z.string().default('').hidden(),
-    updatedAt: z.string().default('').hidden(),
-  })
-  const scope = ctx.settings.register(QUOTA_NAMESPACE, schema, {
-    base: { ready: false, usedPoints: 0, effectiveLimit: 0, remainingPoints: 0, usedTokens: 0, period: '', resetAt: '', updatedAt: '' },
-    applies: 'live',
-  })
-
   async function publish(u) {
+    const entries = typeof ctx.settings.describe === 'function' ? (ctx.settings.describe() || []) : []
+    const entry = entries.find((e) => e && e.ns === QUOTA_NAMESPACE)
+    if (!entry) return
+    const cur = entry.value || {}
     const next = {
       ready: true,
       usedPoints: Number(u.usedPoints) || 0,
@@ -125,30 +128,32 @@ async function installQuota(ctx, { oidcProfileId, gatewayUrl }) {
       resetAt: String(u.resetAt || ''),
       updatedAt: new Date().toISOString(),
     }
-    const cur = scope.get() || {}
     const changed = Object.keys(next).some((k) => k !== 'updatedAt' && cur[k] !== next[k])
-    if (!changed && cur.ready) return
-    const entries = typeof ctx.settings.describe === 'function' ? ctx.settings.describe() : []
-    const entry = entries.find((e) => e && (e.ns === QUOTA_NAMESPACE || e.namespace === QUOTA_NAMESPACE))
+    if (!changed && cur.ready === true) return
     const ops = Object.entries(next).map(([key, value]) => ({ op: 'set', path: [key], value }))
-    await ctx.settings.mutate(QUOTA_NAMESPACE, ops, entry?.revision)
+    await ctx.settings.mutate(QUOTA_NAMESPACE, ops, entry.revision)
   }
 
-  let busy = false
-  async function refresh() {
-    if (busy) return
-    busy = true
+  let timer = null
+  let stopped = false
+  let failures = 0
+  const schedule = (ms) => {
+    if (stopped) return
+    if (timer) clearTimeout(timer)
+    timer = setTimeout(() => { void step() }, ms)
+  }
+  async function step() {
     try {
       await publish(await fetchUsage())
+      failures = 0
+      schedule(QUOTA_REFRESH_MS)
     } catch (err) {
-      ctx.logger?.warn?.(`cppu-quota: ${err && err.message ? err.message : err}`)
-    } finally {
-      busy = false
+      failures += 1
+      if (failures === 1) ctx.logger?.warn?.(`cppu-quota: ${err && err.message ? err.message : err}`)
+      schedule(Math.min(QUOTA_REFRESH_MS, 3000 * Math.max(1, failures)))
     }
   }
-
-  const timer = setInterval(() => { void refresh() }, QUOTA_REFRESH_MS)
-  if (typeof ctx.effect === 'function') ctx.effect(() => () => clearInterval(timer))
-  void refresh()
+  if (typeof ctx.effect === 'function') ctx.effect(() => () => { stopped = true; if (timer) clearTimeout(timer) })
+  schedule(300)
   return { fetchUsage }
 }
