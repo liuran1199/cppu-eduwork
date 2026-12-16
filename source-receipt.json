@@ -4,16 +4,24 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-16T05:53:12.566Z",
-  "fileSetSHA256": "9bda6d6f4dd58e3fee49566a010c59c2518817cbc80787ee983a96dbbe451b11",
+  "createdAt": "2026-12-16T05:54:57.868Z",
+  "fileSetSHA256": "44a6ee9b38c4fabcb830792bcb8d58a5bdb272072ef6e8224a4159f36c9eaf46",
   "files": [
     {
       "path": ".gitattributes",
       "sha256": "d6a4cdab5a97ba3f0e301a3e3ea69588ad572544f9c435ad86ac8fe2cfa80953"
     },
     {
+      "path": ".github/scripts/__pycache__/extract-delta-base.cpython-312.pyc",
+      "sha256": "3ee652842e0850264b0ee2f557c78fea7a7fc2ae69574b9140f551d834760e02"
+    },
+    {
+      "path": ".github/scripts/extract-delta-base.py",
+      "sha256": "162b7e0ebb62947b363abd17cb6a7e223b41113f8fcdfe026df6564d052e5f8b"
+    },
+    {
       "path": ".github/workflows/development-windows.yml",
-      "sha256": "f449e7959bcc521ffea9c9bebb1ee8a3e12011f7b796f6bde084e1e5c7c705e9"
+      "sha256": "975d5f21bae66b6873f2daa8a5dc0fb394d69c67586891ca21158722720ed077"
     },
     {
       "path": ".gitignore",

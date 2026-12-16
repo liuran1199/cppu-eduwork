@@ -21,8 +21,13 @@ on:
         description: 'Optional: previous version to generate a delta update from (e.g. 0.1.0-dev.20261216.4)'
         required: false
         type: string
+      delta_run_id:
+        description: 'Optional: run id whose windows-unsigned-zip artifact is the delta base (e.g. 49709843803)'
+        required: false
+        type: string
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: cppu-desktop-${{ github.sha }}-${{ inputs.platform || 'windows' }}
   cancel-in-progress: false
@@ -103,16 +108,21 @@ jobs:
         with:
           go-version: '1.26.6'
           cache: false
-      - name: Fetch the previous release as delta base
+      - name: Fetch the previous release artifact (delta base)
+        if: ${{ inputs.delta_from != '' }}
+        uses: actions/download-artifact@v7
+        with:
+          name: windows-unsigned-zip
+          run-id: ${{ inputs.delta_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/delta-dl
+      - name: Extract the previous release ZIP
         if: ${{ inputs.delta_from != '' }}
         shell: bash
-        env:
-          DELTA_FROM: ${{ inputs.delta_from }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/delta-bases"
-          base="https://jdwork.cppu.edu.cn/updates/development/${DELTA_FROM}/JDwork-${DELTA_FROM}-windows-x64-electron.zip"
-          curl -fsSL --retry 3 --retry-delay 5 -o "$RUNNER_TEMP/delta-bases/JDwork-${DELTA_FROM}-windows-x64-electron.zip" "$base"
+          python institution/.github/scripts/extract-delta-base.py "$RUNNER_TEMP/delta-dl" "$RUNNER_TEMP/delta-bases"
           ls -la "$RUNNER_TEMP/delta-bases"
       - name: Build the desktop archive
         shell: bash
