@@ -104,6 +104,7 @@ jobs:
         env:
           DEVELOPMENT_BUILD: ${{ inputs.development }}
           RELEASE_VERSION: ${{ needs.policy.outputs.version }}
+          JDWORK_CI_OFFLINE_CONTENT: '1'
         run: |
           set -euo pipefail
           args=(--core-root ./core --edition-root ./institution
