@@ -113,7 +113,7 @@
       "baseURL": ""
     },
     "cppu-data-query": {
-      "oidcProfileId": "police-ai",
+      "oidcProfileId": "cppu-ai",
       "gatewayUrl": ""
     }
   }

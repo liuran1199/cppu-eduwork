@@ -21,7 +21,7 @@ To support our own distribution identity (`JDwork`), a minimal change was made i
 - Brand: JDwork AI (blue `dsh` theme)
 - CPPU plugins (`edition/plugins/`): `cppu-policy-search` (policy search tools), `cppu-data-query` (data query)
 - CPPU skill: `policy-search`
-- School SSO: organization `police-ai` (oidc-llm protocol with campus CAS bridge)
+- School SSO: organization `cppu-ai` (oidc-llm protocol with campus CAS bridge)
 - Public capabilities: chat, Knowledge Studio, artifacts, permission modes, memory, mail assistant, etc.
 
 School connection parameters are not embedded in the source: they are delivered on first launch from a **signed content source** (`edition/desktop-020/publisher-bootstrap.json`, published at [cppu-content](https://github.com/liuran1199/cppu-content)).

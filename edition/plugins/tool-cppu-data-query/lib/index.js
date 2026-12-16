@@ -4,7 +4,7 @@ export const name = 'tool-cppu-data-query'
 export const inject = ['tools']
 
 export function apply(ctx, config = {}) {
-  const oidcProfileId = config.oidcProfileId || 'police-ai'
+  const oidcProfileId = config.oidcProfileId || 'cppu-ai'
   const gatewayUrl = (config.gatewayUrl || '').replace(/\/+$/, '')
 
   ctx.tools.register(defineTool({

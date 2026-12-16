@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-15T08:37:59.738Z",
-  "fileSetSHA256": "edc25269caeffb253d5e3989e5d5be0b3a477888d74e6f6eeac7415be5ed6c14",
+  "createdAt": "2026-12-16T01:05:25.652Z",
+  "fileSetSHA256": "1094080a9adbb2fce83e12645a537d66334a53532ae643fedc281f779bfc4636",
   "files": [
     {
       "path": ".gitattributes",
@@ -365,7 +365,7 @@
     },
     {
       "path": "edition/desktop-examples/cppu.jsonc",
-      "sha256": "98a2ad4b916f3638b80caa41a2d43f1790e5444718d827b59ebbb6beb3b81cb0"
+      "sha256": "444f6c182be39ef754e76235912ddbf7107fad70990787ac72f089eaf3b6a564"
     },
     {
       "path": "edition/desktop-examples/README_EN.md",
@@ -389,7 +389,7 @@
     },
     {
       "path": "edition/desktop/eduwork.jsonc",
-      "sha256": "93a82f44fd59c133740d02f77e05817b84a72459b1e8d7896febf749ae6cfeea"
+      "sha256": "60799158435116042ef546ab6e2e81d1522911d6cf0cdca0e5dc590205483cdd"
     },
     {
       "path": "edition/desktop/mac-updates.json",
@@ -409,7 +409,7 @@
     },
     {
       "path": "edition/distribution.json",
-      "sha256": "9686d5cd6f8512c394c1382e667f7b252b52c34552af885f7d4355994e77d0cb"
+      "sha256": "23e96c53b501afbda9146ad91586236c9ed88d0e7731526a4eefc5db7217506f"
     },
     {
       "path": "edition/macos-signing.json",
@@ -1169,11 +1169,11 @@
     },
     {
       "path": "edition/plugins/tool-cppu-data-query/lib/index.js",
-      "sha256": "7d34f960fb4803725cb71c3d69215b772815516de791c85badc5240c0e1b3a52"
+      "sha256": "ab8364dbd05edc8c98afbda1521710d09dd8978bdbf3e8b75a04731ea4a74f78"
     },
     {
       "path": "edition/plugins/tool-cppu-data-query/LICENSE",
-      "sha256": "a9a51e62b799386da570c0d4b07f3b4941b3efbe74f8eb3deae31ab4a9c3f51b"
+      "sha256": "6b562b11d982c9a961b35a81e04c95215384c603538d16059f3dcd206e8c397d"
     },
     {
       "path": "edition/plugins/tool-cppu-data-query/package.json",
@@ -1181,11 +1181,11 @@
     },
     {
       "path": "edition/plugins/tool-cppu-data-query/README_EN.md",
-      "sha256": "fff79bc76438119fb2e88179bd019d1121325033097f975b7cb6dff289ce62d7"
+      "sha256": "444fd0e8c8882a3e3ab033ca96e8caebbd2a848f24ab1a709b2015da725b838a"
     },
     {
       "path": "edition/plugins/tool-cppu-data-query/README.md",
-      "sha256": "f9af622163812c57594ca08ebda93edf99fd7ccad10bf6aaf104e486d1286df2"
+      "sha256": "30ddc2b3afb32b3d077b6c34e6d97e4686dc357b3fb1656ec3703705d2897f0f"
     },
     {
       "path": "edition/plugins/tool-cppu-policy-search/lib/index.js",
@@ -1193,7 +1193,7 @@
     },
     {
       "path": "edition/plugins/tool-cppu-policy-search/LICENSE",
-      "sha256": "a9a51e62b799386da570c0d4b07f3b4941b3efbe74f8eb3deae31ab4a9c3f51b"
+      "sha256": "6b562b11d982c9a961b35a81e04c95215384c603538d16059f3dcd206e8c397d"
     },
     {
       "path": "edition/plugins/tool-cppu-policy-search/package.json",
@@ -1201,7 +1201,7 @@
     },
     {
       "path": "edition/plugins/tool-cppu-policy-search/README_EN.md",
-      "sha256": "3f53f8a1595affc26d8ccc284283c27ed4fc951172aa69a32f47d8e3aff12143"
+      "sha256": "792efc80e9e96b111f5315b95e97f289f87fb032d57890a89303f5941ce40e9b"
     },
     {
       "path": "edition/plugins/tool-cppu-policy-search/README.md",
@@ -2149,11 +2149,11 @@
     },
     {
       "path": "README_EN.md",
-      "sha256": "a023ad68cea8f14bfad2d671e9a05078e7ec5a970bc60729b3b4cc43a2b9c46a"
+      "sha256": "029a68f220def95523df9734b08490b0822e71e6c43e06b71b942f89fc7de4ca"
     },
     {
       "path": "README.md",
-      "sha256": "b6584fee37b489faed6ea40b949fb8351d317e2631f06397fd271f4f91647159"
+      "sha256": "d0ad613a3a318f076876b4f29c1737760ad5bf466d29a55cc1b8f547c1bcdf5c"
     }
   ],
   "artifacts": [],

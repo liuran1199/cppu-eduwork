@@ -25,7 +25,7 @@
   - `cppu-policy-search` — 制度检索（工具 `cppu_policy_search` / `cppu_policy_read`）
   - `cppu-data-query` — 数据查询
 - **CPPU 技能**（`edition/skills/`）：`policy-search`
-- **学校统一身份认证**：`police-ai`（oidc-llm 协议 + 校内 CAS 桥接；登录后使用学校模型）
+- **学校统一身份认证**：`cppu-ai`（oidc-llm 协议 + 校内 CAS 桥接；登录后使用学校模型）
 - **公版通用能力**：对话、Knowledge Studio、文件/产物、权限模式、本地记忆、邮件助手等
 
 学校接入参数（机构地址、Client ID、模型目录）不打在源码里：首次启动时由**签名内容源**下发（见 `edition/desktop-020/publisher-bootstrap.json`，内容发布在 [cppu-content](https://github.com/liuran1199/cppu-content)）。

@@ -30,7 +30,7 @@
       "id": "cppu-data-query",
       "name": "@cppu/dsh-tool-data-query",
       "config": {
-        "oidcProfileId": "police-ai",
+        "oidcProfileId": "cppu-ai",
         "gatewayUrl": ""
       }
     }
