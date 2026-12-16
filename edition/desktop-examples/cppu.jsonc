@@ -17,7 +17,7 @@
         "loginTitle": "使用学校统一身份认证登录"
       },
       "auth": {
-        "discoveryUrl": "https://replace-with-cppu.example.org/.well-known/openid-configuration",
+        "discoveryUrl": "https://jdwork.cppu.edu.cn/.well-known/openid-configuration",
         "experimentalOidcLlm": true,
         "clientId": "replace-with-cppu-public-client-id",
         "identityMode": "oidc"
@@ -25,7 +25,7 @@
     }
   ],
   "plugins": {
-    "cppu-policy-search": { "baseURL": "https://replace-with-cppu.example.org/policy" },
-    "cppu-data-query": { "oidcProfileId": "cppu-ai", "gatewayUrl": "https://replace-with-cppu.example.org" }
+    "cppu-policy-search": { "baseURL": "https://jdwork.cppu.edu.cn/policy" },
+    "cppu-data-query": { "oidcProfileId": "cppu-ai", "gatewayUrl": "https://jdwork.cppu.edu.cn" }
   }
 }

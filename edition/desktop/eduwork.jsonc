@@ -110,11 +110,11 @@
       "max_records": 400
     },
     "cppu-policy-search": {
-      "baseURL": ""
+      "baseURL": "https://jdwork.cppu.edu.cn/policy"
     },
     "cppu-data-query": {
       "oidcProfileId": "cppu-ai",
-      "gatewayUrl": ""
+      "gatewayUrl": "https://jdwork.cppu.edu.cn"
     }
   }
 }

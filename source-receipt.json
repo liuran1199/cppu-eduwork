@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-16T01:05:25.652Z",
-  "fileSetSHA256": "1094080a9adbb2fce83e12645a537d66334a53532ae643fedc281f779bfc4636",
+  "createdAt": "2026-12-16T02:08:50.639Z",
+  "fileSetSHA256": "3ebf28157f2f5ab66891ce87e18d69b8cc258f4edda2f288c43a99d6c3c290ab",
   "files": [
     {
       "path": ".gitattributes",
@@ -349,7 +349,7 @@
     },
     {
       "path": "edition/desktop-020/publisher-bootstrap.json",
-      "sha256": "9dc1de149cfc7606e0b121a6c5a3be0b8b01ba7ffa4b2744638b723314db4025"
+      "sha256": "914ba8bcf23b5d54ffd3e67d70aa4a5ad87532405dcb5002519a8440516cc13d"
     },
     {
       "path": "edition/desktop-alpha/publisher-bootstrap.darwin.json",
@@ -365,7 +365,7 @@
     },
     {
       "path": "edition/desktop-examples/cppu.jsonc",
-      "sha256": "444f6c182be39ef754e76235912ddbf7107fad70990787ac72f089eaf3b6a564"
+      "sha256": "470decf753d761fa883241fcd3539a03d5e81738c305ae60c2573f4530c26a9b"
     },
     {
       "path": "edition/desktop-examples/README_EN.md",
@@ -389,7 +389,7 @@
     },
     {
       "path": "edition/desktop/eduwork.jsonc",
-      "sha256": "60799158435116042ef546ab6e2e81d1522911d6cf0cdca0e5dc590205483cdd"
+      "sha256": "0d02b8de911c60634997ea6e7cf8ab75ee5767d6c37218c6e09072e77bda5b33"
     },
     {
       "path": "edition/desktop/mac-updates.json",
@@ -409,7 +409,7 @@
     },
     {
       "path": "edition/distribution.json",
-      "sha256": "23e96c53b501afbda9146ad91586236c9ed88d0e7731526a4eefc5db7217506f"
+      "sha256": "5979dc990f89708c17c453a7dafffc842c3847ddec8d0394d6c38b15352a5ad5"
     },
     {
       "path": "edition/macos-signing.json",

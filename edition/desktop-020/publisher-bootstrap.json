@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "updates": {
     "provider": "static",
-    "manifestURL": "https://replace-with-cppu.example.org/development/latest-windows-amd64.json"
+    "manifestURL": "https://jdwork.cppu.edu.cn/updates/development/latest-windows-amd64.json"
   },
   "contentUpdates": {
     "publisher": "cppu",
-    "baseURL": "https://raw.githubusercontent.com/liuran1199/cppu-content/main",
+    "baseURL": "https://jdwork.cppu.edu.cn/content",
     "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA6yGTMtJPNGi+MSfOoZFa7Bt8CyZRMIJPbK2E/R3a690=\n-----END PUBLIC KEY-----\n",
     "configuration": true,
     "skills": false,

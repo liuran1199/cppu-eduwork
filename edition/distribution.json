@@ -21,7 +21,7 @@
       "id": "cppu-policy-search",
       "name": "@cppu/dsh-tool-policy-search",
       "config": {
-        "baseURL": ""
+        "baseURL": "https://jdwork.cppu.edu.cn/policy"
       }
     },
     {
@@ -31,7 +31,7 @@
       "name": "@cppu/dsh-tool-data-query",
       "config": {
         "oidcProfileId": "cppu-ai",
-        "gatewayUrl": ""
+        "gatewayUrl": "https://jdwork.cppu.edu.cn"
       }
     }
   ],
