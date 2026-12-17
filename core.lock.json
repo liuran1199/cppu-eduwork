@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "repository": "https://github.com/liuran1199/EduWork.git",
   "version": "0.4.16",
-  "commit": "5a311762f6032d823631760f2ed2d23ff830eae8",
-  "sourceFileSetSHA256": "20339b9c81bb99719968f174ddc0012dbc37fd246a6fa0db60bd1cb1be179368",
+  "commit": "0dffc58f0ef714fea0159ed87ca0c3bd41523531",
+  "sourceFileSetSHA256": "52a5ae302bb26250952636a7ad37c949cf50fce4c6206ecb11276ed4a5160d7f",
   "distributionConfig": "edition/distribution.json",
   "readiness": "source-candidate"
 }
