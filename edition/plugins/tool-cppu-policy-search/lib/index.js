@@ -25,7 +25,7 @@ export function apply(ctx, config = {}) {
   ctx.tools.register(defineTool({
     name: 'cppu_policy_search',
     description:
-      '检索 CPPU（CPPU）校内规章制度与办事指南库，返回相关文件的标题、文号、发布日期、分册和命中片段。回答学校制度、政策、办事流程、规定等问题时先调用本工具，不要凭记忆编造条款。',
+      '检索 CPPU 校内规章制度与办事指南库，返回相关文件的标题、文号、发布日期、分册和命中片段。回答学校制度、政策、办事流程、规定等问题时先调用本工具，不要凭记忆编造条款。',
     parameters: {
       query: { type: 'string', required: true, description: '检索关键词，尽量具体，如「本科生请假流程」「科研经费报销」「教室借用」' },
       category: { type: 'string', description: `可选分册编号。${CATEGORY_HINT}` },

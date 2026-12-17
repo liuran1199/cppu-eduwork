@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README_EN.md)
 
-**CPPU的 DSH 教育发行版** —— 由学校自主开发的校内 AI 工作台。基于 [EduWork](https://github.com/ECNU/EduWork) 教育发行版与 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek-harness) 构建，接入学校统一身份认证，模型调用经校内网关。
+**CPPU 的 DSH 教育发行版** —— 由学校自主开发的校内 AI 工作台。基于 [EduWork](https://github.com/ECNU/EduWork) 教育发行版与 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek-harness) 构建，接入学校统一身份认证，模型调用经校内网关。
 
 > **当前为测试版（Alpha）**：仅面向申请通过并列入名单的师生开放，每人每天 100 积分。
 > 测试版使用的是 **DeepSeek 官网模型**（deepseek-flash、deepseek-v4-pro），**仅供功能测试**。请注意数据安全：请勿上传涉密信息、敏感文件或他人个人信息，也不要输入账号密码等敏感凭据。
@@ -87,7 +87,7 @@
 
 - 欢迎提交 Issue 与 Pull Request：功能建议、缺陷修复、文档完善、新的插件与技能，都欢迎。提交前请先读 [CONTRIBUTING.md](CONTRIBUTING.md)。
 - 反馈问题时请附：学工号、电脑系统、什么情况下出的问题、截图；**不要**在 Issue / PR 里提交账号密码、令牌、密钥或真实个人数据。
-- 联系邮箱：<itservice@cppu.edu.cn>（学校）
+- 联系邮箱：<itservice@cppu.edu.cn>
 - 测试期功能会持续调整，相关数据亦可能重置；请以门户公告与页面说明为准。
 
 ## 许可

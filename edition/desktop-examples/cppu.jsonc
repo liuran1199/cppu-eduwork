@@ -6,7 +6,7 @@
     {
       "schemaVersion": "dsh-oidc/v1alpha1",
       "id": "cppu-ai",
-      "displayName": "警察大学统一认证",
+      "displayName": "CPPU 统一认证",
       "organization": "CPPU",
       "allowInsecureDevelopment": false,
       "brand": {

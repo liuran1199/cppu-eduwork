@@ -83,7 +83,7 @@ School connection parameters (organization endpoint, Client ID, model catalogue)
 
 - Issues and Pull Requests are welcome: feature ideas, bug fixes, documentation, new plugins and skills. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 - When reporting a problem, include: staff/student ID, OS, what you did, a screenshot; do **not** post passwords, tokens, keys or real personal data in issues or PRs.
-- Contact: <itservice@cppu.edu.cn> (the University)
+- Contact: <itservice@cppu.edu.cn>
 - Features may change during the test period and test data may be reset; refer to the portal announcements and page notes.
 
 ## Licence
