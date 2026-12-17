@@ -28,6 +28,7 @@
 - **CPPU plugins** (`edition/plugins/`):
   - `cppu-policy-search` — policy search (`cppu_policy_search` / `cppu_policy_read`)
   - `cppu-data-query` — data query (`cppu_data_query`, `cppu_my_quota` daily points / usage display)
+  - `cppu-default-calendar` — default academic-calendar feed: auto-subscribes the 2026-2027 calendar on first launch
 - **CPPU skill** (`edition/skills/`): `policy-search`
 - **Academic calendar**: 2026-2027 calendar JSON published at <https://ai.cppu.edu.cn/calendar/> (`academic-calendar` schemaVersion 2); subscribe via Calendar → Calendar sources → Select academic calendar
 - **Public capabilities**: chat, file reading, skills & plugins, knowledge base, scheduled tasks, calendar, Knowledge Studio, artifacts, permission modes, local memory, mail assistant, etc.

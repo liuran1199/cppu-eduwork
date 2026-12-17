@@ -28,6 +28,7 @@
 - **CPPU 插件**（`edition/plugins/`）：
   - `cppu-policy-search` — 制度检索（`cppu_policy_search` / `cppu_policy_read`）
   - `cppu-data-query` — 数据查询（`cppu_data_query`、`cppu_my_quota` 每日积分 / 用量显示）
+  - `cppu-default-calendar` — 默认校历：首次启动自动订阅 2026-2027 校历（`/calendar/2026-2027.json`）
 - **CPPU 技能**（`edition/skills/`）：`policy-search`
 - **校历**：2026-2027 学年校历 JSON 已发布（<https://ai.cppu.edu.cn/calendar/>，`academic-calendar` schemaVersion 2），可在「日历 → 日历来源 → 选择校历」订阅
 - **公版通用能力**：对话、文件阅读、技能与插件、知识库、自动化任务、日历、Knowledge Studio、文件 / 产物、权限模式、本地记忆、邮件助手等
