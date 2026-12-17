@@ -2,50 +2,90 @@
 
 [简体中文](README.md) | **English**
 
-**CPPU (CPPU) edition of the DSH educational distribution**, built on [EduWork](https://github.com/ECNU/EduWork) and [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).
+**CPPU edition of the DSH educational distribution** — a campus AI workbench developed by the University, built on the open-source [EduWork](https://github.com/ECNU/EduWork) educational distribution and [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness). It signs in with the university's unified identity authentication and calls models through the campus gateway.
 
-- Product name (UI / window title): **JDwork AI 工作台** (`product.name`; since 0.1.0-dev.20261216.6)
-- Distribution identity (build / folder name): **JDwork** (`"id": "jdwork"` in `edition/distribution.json`)
-- Colour theme: **navy `cppu-navy`** (default; blue `dsh` / red `ecnu-liwa` remain selectable in Settings → Personalisation)
-- Public baseline: EduWork 0.4.16
+> **Currently in Alpha**: open only to teachers and students whose test application has been approved and who are on the test list; 100 points per person per day.
+> The test build uses the **official DeepSeek models** (deepseek-flash, deepseek-v4-pro) and is **for functional testing only**. Keep your data safe: do not upload classified information, sensitive files, or other people's personal information, and do not enter passwords or other credentials.
 
-## Relationship with EduWork
+## Try it
 
-This repository is one of the school editions of [EduWork](https://github.com/ECNU/EduWork), which is open-sourced by East China Normal University for education. This edition follows the public edition mechanism: the core comes from EduWork and is pinned by `core.lock.json`; school-specific capabilities are added under `edition/` (plugins, skills, config).
+| Entry | URL |
+| --- | --- |
+| Portal home | <https://ai.cppu.edu.cn/> |
+| Download test build · Apply for testing | <https://ai.cppu.edu.cn/download> |
+| User guide | <https://ai.cppu.edu.cn/guide> |
+| FAQ | <https://ai.cppu.edu.cn/faq> |
+| Points & usage | <https://ai.cppu.edu.cn/quota> |
+| Campus data (coming soon) | <https://ai.cppu.edu.cn/data> |
+| Research tools & agent platform | <https://ai.cppu.edu.cn/tools> |
 
-For our own distribution identity (`JDwork`) and branding we made a small set of changes in our fork [liuran1199/EduWork](https://github.com/liuran1199/EduWork): the `jdwork → JDwork` name mapping, the navy theme `cppu-navy`, a time-of-day hero greeting with the CAS name, a CI offline acceptance switch, and a development delta-update switch; `core.lock.json` pins that fork commit.
-
-**Acknowledgements**: EduWork (East China Normal University) and DeepSeek Harness (DeepSeek). EduWork is licensed under MulanPSL-2.0; see [LICENSE](LICENSE), [LICENSING.md](LICENSING.md) and the bundled `licenses/`.
+**Apply for testing**: fill in your name, unit (school/department) and university email on the download page. Once approved, sign in with the university's unified identity authentication (the email prefix is your staff/student ID).
 
 ## What this edition contains
 
-- Brand: JDwork AI 工作台; navy theme `cppu-navy` (`#1c3f70` primary on a warm ivory/grey base, plus dark mode); school emblem (`product.logoFile` = `examples/logo.png`)
-- CPPU plugins (`edition/plugins/`): `cppu-policy-search` (policy search tools), `cppu-data-query` (data query)
-- CPPU skill: `policy-search`
-- School SSO: organization `cppu-ai` (oidc-llm protocol with campus CAS bridge)
-- Public capabilities: chat, calendar, Knowledge Studio, artifacts, permission modes, memory, mail assistant, etc.
+- **Brand**: JDwork AI 工作台; navy theme `cppu-navy` (`#1c3f70` on warm ivory/grey, plus dark mode); school emblem
+- **University SSO**: organization `cppu-ai` (oidc-llm protocol + campus CAS bridge)
+- **CPPU plugins** (`edition/plugins/`):
+  - `cppu-policy-search` — policy search (`cppu_policy_search` / `cppu_policy_read`)
+  - `cppu-data-query` — data query (`cppu_data_query`, `cppu_my_quota` daily points / usage display)
+- **CPPU skill** (`edition/skills/`): `policy-search`
+- **Academic calendar**: 2026-2027 calendar JSON published at <https://ai.cppu.edu.cn/calendar/> (`academic-calendar` schemaVersion 2); subscribe via Calendar → Calendar sources → Select academic calendar
+- **Public capabilities**: chat, file reading, skills & plugins, knowledge base, scheduled tasks, calendar, Knowledge Studio, artifacts, permission modes, local memory, mail assistant, etc.
+- **Daily quota**: 100 points per person per day, reset at 00:00; see Settings → General or the account menu for today's usage
 
-## Service endpoints (campus domain)
+> Data query and a built-in default calendar are still in progress — see [docs/STATUS.md](docs/STATUS.md).
+
+## Relationship with EduWork
+
+This repository is one of the school editions of [EduWork](https://github.com/ECNU/EduWork), open-sourced by East China Normal University. It follows the public edition mechanism: the core is pinned by `core.lock.json`, and school-specific capabilities are added under `edition/` (plugins, skills, config). To support our own distribution identity (`JDwork`) and branding we made a small set of changes in our fork [liuran1199/EduWork](https://github.com/liuran1199/EduWork): the `jdwork → JDwork` name mapping, the navy theme `cppu-navy`, a CI offline acceptance switch, and a development delta-update switch.
+
+**Acknowledgements**: EduWork (East China Normal University) and DeepSeek Harness (DeepSeek). EduWork is licensed under MulanPSL-2.0; see [LICENSE](LICENSE), [LICENSING.md](LICENSING.md) and the bundled `licenses/`.
+
+## Service endpoints (campus)
 
 | Purpose | URL |
 | --- | --- |
+| Portal (main entry) | `https://ai.cppu.edu.cn` (`https://jdwork.cppu.edu.cn` serves the same site) |
 | Data gateway | `https://jdwork.cppu.edu.cn` |
+| Download · test application | `https://ai.cppu.edu.cn/download` |
+| Academic calendar JSON | `https://ai.cppu.edu.cn/calendar/` (`index.json` plus one file per academic year) |
 | Policy search | `https://jdwork.cppu.edu.cn/policy` |
-| Signed content source | `https://jdwork.cppu.edu.cn/content` (currently rev7) |
-| Software update source | `https://jdwork.cppu.edu.cn/updates/development/latest-windows-amd64.json` (static HTTPS, with `deltas`) |
+| Signed content source | `https://jdwork.cppu.edu.cn/content` (currently rev8) |
+| Software update source | `https://jdwork.cppu.edu.cn/updates/development/latest-windows-amd64.json` |
 | School emblem | `https://jdwork.cppu.edu.cn/brand/logo.png` |
 
-School connection parameters are not embedded in the source: they are delivered on first launch from the **signed content source** (`edition/desktop-020/publisher-bootstrap.json`). The early [cppu-content](https://github.com/liuran1199/cppu-content) repository (rev2) is kept for archive only.
+School connection parameters (organization endpoint, Client ID, model catalogue) are not embedded in the source: they are delivered on first launch from the **signed content source** (`edition/desktop-020/publisher-bootstrap.json`).
+
+## Repository layout
+
+| Path | Description |
+| --- | --- |
+| `edition/distribution.json` | Distribution manifest: brand, plugins, skills, resources |
+| `edition/plugins/tool-cppu-policy-search/` | Policy search plugin |
+| `edition/plugins/tool-cppu-data-query/` | Data query + points/usage display plugin |
+| `edition/skills/cppu-policy-search/` | Policy search skill |
+| `edition/desktop/eduwork.jsonc` | Default config (empty organization list; pulled from the signed source on first launch) |
+| `edition/desktop-examples/` | Config examples + school emblem `logo.png` |
+| `core.lock.json` | Pinned public core commit (our fork) |
+| `.github/workflows/development-windows.yml` | Windows build workflow (`Build CPPU desktop preview`) |
+| `docs/USER_GUIDE.md` | User guide |
+| `docs/BUILD.md` | Build and release |
+| `docs/STATUS.md` | Current status, known limitations and roadmap |
+
+> Note: `edition/` still contains other plugins, skills and repo-level docs inherited from EduWork-ECNU that are **not** listed in `distribution.json` and are not assembled; only the CPPU plugins and skills listed above are active in this edition.
 
 ## Build and updates
 
-- Build: see [docs/BUILD.md](docs/BUILD.md). Trigger `Build CPPU desktop preview` in GitHub Actions with a dev version `X.Y.Z-dev.YYYYMMDD.N`; providing `delta_from` + `delta_run_id` produces a delta package.
-- Updates: the client's “Settings → About → Check for updates” checks both software and configuration-content updates. Configuration changes ship via the content source (no rebuild); client-code changes require a rebuild and an update-feed release.
+- Build: see [docs/BUILD.md](docs/BUILD.md). Run `Build CPPU desktop preview` in GitHub Actions with a `X.Y.Z-dev.YYYYMMDD.N` version; providing `delta_from` + `delta_run_id` produces a delta package.
+- Updates: “Settings → About → Check for updates” checks both software and configuration-content updates. Configuration changes ship via the content source (no rebuild); client-code changes require a rebuild and an update-feed release.
 
-## Install and use
+## Contributing and feedback
 
-Windows preview is distributed as a portable ZIP: extract to a **short path**, run `EduWork-Electron.exe` (window title “JDwork AI 工作台”). On first launch the app downloads the institution configuration from the signed content source; sign in with “统一认证登录”.
+- Issues and Pull Requests are welcome: feature ideas, bug fixes, documentation, new plugins and skills. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+- When reporting a problem, include: staff/student ID, OS, what you did, a screenshot; do **not** post passwords, tokens, keys or real personal data in issues or PRs.
+- Contact: <itservice@cppu.edu.cn> (the University)
+- Features may change during the test period and test data may be reset; refer to the portal announcements and page notes.
 
 ## Licence
 
-Original contributions in this repository are licensed under [MulanPSL-2.0](LICENSE); EduWork core and third-party components keep their own licences, see [LICENSING.md](LICENSING.md).
+Original contributions in this repository are licensed under [MulanPSL-2.0](LICENSE); EduWork core and third-party components keep their own licences — see [LICENSING.md](LICENSING.md).
