@@ -27,9 +27,9 @@ export async function apply(ctx, config = {}) {
   ctx.tools.register(defineTool({
     name: 'cppu_data_query',
     description:
-      '查询校内数据（带当前登录身份，经数据网关鉴权）。只能查当前用户本人或授权范围内的数据，越权会被拒绝。涉及“我的…/查我的…/学校有多少学生/某学院多少学生”等问题时使用，不要凭记忆或公开网页编造校内数字。',
+      '查询校内数据（带当前登录身份，经数据网关鉴权）。测试期：返回的是演示数据（mock），仅供功能验证，不是真实校内数据。只能查当前用户本人或授权范围内的数据，越权会被拒绝。涉及“我的…/查我的…/学校有多少学生/某学院多少学生”等问题时使用，不要凭记忆或公开网页编造校内数字。',
     parameters: {
-      domain: { type: 'string', required: true, description: '数据域：library 图书馆 / dept 学工(学生数据)' },
+      domain: { type: 'string', required: true, description: '数据域：library 图书馆 / dept 学工(学生数据)（测试期均为演示数据）' },
       tool: { type: 'string', required: true, description: '业务工具名。library: my_loans/my_fines/my_holds/my_profile/check_seats/search_books/library_stats/count_books；dept: whoami/college_overview/student_list/warning_list/dorm_stats' },
       q: { type: 'string', description: '可选查询词；search_books 等工具用，如书名、作者、关键词' },
     },

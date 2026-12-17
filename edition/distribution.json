@@ -33,6 +33,18 @@
         "oidcProfileId": "cppu-ai",
         "gatewayUrl": "https://jdwork.cppu.edu.cn"
       }
+    },
+    {
+      "root": "edition",
+      "source": "edition/plugins/calendar-cppu-default",
+      "id": "cppu-default-calendar",
+      "name": "@cppu/dsh-plugin-default-calendar",
+      "config": {
+        "label": "2026-2027 校历",
+        "url": "https://jdwork.cppu.edu.cn/calendar/2026-2027.json",
+        "format": "academic-calendar",
+        "intervalHours": 24
+      }
     }
   ],
   "skills": [
