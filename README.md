@@ -30,11 +30,11 @@
   - `cppu-data-query` — 数据查询（`cppu_data_query`、`cppu_my_quota` 每日积分 / 用量显示）
   - `cppu-default-calendar` — 默认校历：首次启动自动订阅 2026-2027 校历（`/calendar/2026-2027.json`）
 - **CPPU 技能**（`edition/skills/`）：`policy-search`
-- **校历**：2026-2027 学年校历 JSON 已发布（<https://ai.cppu.edu.cn/calendar/>，`academic-calendar` schemaVersion 2），可在「日历 → 日历来源 → 选择校历」订阅
+- **校历**：2026-2027 学年校历 JSON 已发布（<https://ai.cppu.edu.cn/calendar/>，`academic-calendar` schemaVersion 2），可在「日历 → 日历来源 → 选择校历」订阅（`.12` 起新装默认自动订阅）
 - **公版通用能力**：对话、文件阅读、技能与插件、知识库、自动化任务、日历、Knowledge Studio、文件 / 产物、权限模式、本地记忆、邮件助手等
 - **每日积分**：每人每天 100 积分，每天 0:00 重置；设置 → 通用设置 / 账号菜单可看今日用量
 
-> 数据查询、校历默认内置等仍在推进中，进度见 [docs/STATUS.md](docs/STATUS.md)。
+> 数据查询（测试期演示数据）、真实数据接入等进展见 [docs/STATUS.md](docs/STATUS.md)。
 
 ## 与 EduWork 的关系（引用说明）
 
@@ -68,6 +68,7 @@
 | `edition/distribution.json` | 发行清单：品牌、插件、技能、资源 |
 | `edition/plugins/tool-cppu-policy-search/` | 制度检索插件 |
 | `edition/plugins/tool-cppu-data-query/` | 数据查询 + 积分/用量显示插件 |
+| `edition/plugins/calendar-cppu-default/` | 默认校历插件（首次启动自动订阅） |
 | `edition/skills/cppu-policy-search/` | 制度检索技能 |
 | `edition/desktop/eduwork.jsonc` | 默认配置（机构目录为空；首启从签名源下载） |
 | `edition/desktop-examples/` | 配置示例 + 校徽 `logo.png` |
