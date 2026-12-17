@@ -1,5 +1,7 @@
 # cppu-default-calendar
 
+[English](README_EN.md)
+
 CPPU 客户端「默认校历」插件：启动时如果还没有订阅这份校历，就自动添加一次，之后交给日历订阅服务定时刷新。
 
 - 订阅地址：`https://jdwork.cppu.edu.cn/calendar/2026-2027.json`
