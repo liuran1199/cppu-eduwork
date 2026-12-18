@@ -10,13 +10,23 @@
 
 | 输入 | 说明 |
 | --- | --- |
-| `version` | 必填。开发版必须形如 `X.Y.Z-dev.YYYYMMDD.N`，例如 `0.1.0-dev.20261217.1` |
-| `development` | 默认 `true`（开发版） |
+| `version` | 必填。测试版必须形如 `X.Y.Z-dev.YYYYMMDD.N`，例如 `0.1.0-dev.20261217.1` |
+| `development` | 默认 `true`（测试版） |
 | `platform` | 默认 `windows`；可选 `both` / `windows` / `macos` / `macos-arm64` / `macos-x64` |
 | `delta_from` | 可选。上一版本号（如 `0.1.0-dev.20261216.10`），用于生成增量包 |
 | `delta_run_id` | 可选。上一版构建的 GitHub Actions run id（其产物作为 delta 的基线） |
 
 构建流程会按 `core.lock.json` 检出对应 commit 的核心，叠加 `edition/` 配置与插件，产出 Windows 绿色版 zip 与回执；填写 `delta_from` + `delta_run_id` 时额外产出增量包。
+
+## 版本命名规则
+
+- **测试版**：`X.Y.Z-dev.YYYYMMDD.N`。`X.Y.Z` 是版本基线（测试阶段从 `0.1.0` 起），`dev` 是测试版构建标记，`YYYYMMDD` 是构建日期（北京时间），`N` 是当天第 N 次构建（从 1 起，跨天重新计数）。
+- 版本号**不带 `v` 前缀**：公告、下载页和文档统一写 `0.1.0-dev.…`。
+- 修 bug / 小改：基线不变，只变日期 + 序号；大功能 / 里程碑：升 minor（如 `0.2.0-dev.YYYYMMDD.N`）。
+- **RC（候选版）**：正式版前可选 `X.Y.0-rc.1` → `X.Y.0-rc.2` → `X.Y.0`；前提是 CI / 发布流程先支持 `-rc.N`（当前校验只接受 `-dev.YYYYMMDD.N`）。
+- **正式版**：`1.0.0` 或 `X.Y.0`，不带 `-dev` / `-rc`，更新源切到 `stable` 通道（届时另开）。
+- **Beta**：中文「测试版」的英文就是 Beta；当前不单独设 `-beta.N` 版本线，将来确有需要再引入（需先改 CI 与通道）。
+- 对外只说「测试版」「测试阶段」；不用 Alpha、开发版、试用。`dev` / `development` / `preview` 只作内部技术标识。
 
 ## 发布到更新源
 
@@ -45,5 +55,5 @@
 ## 相关文档
 
 - [使用指南](USER_GUIDE.md)
-- [开发状态与路线图](STATUS.md)
+- [状态与路线图](STATUS.md)
 - 公版构建文档：<https://github.com/ECNU/EduWork/blob/main/docs/BUILD.md>

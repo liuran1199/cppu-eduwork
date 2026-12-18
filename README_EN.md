@@ -4,7 +4,7 @@
 
 **CPPU edition of the DSH educational distribution** — a campus AI workbench developed by the University, built on the open-source [EduWork](https://github.com/ECNU/EduWork) educational distribution and [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness). It signs in with the university's unified identity authentication and calls models through the campus gateway.
 
-> **Currently in Alpha**: open only to teachers and students whose test application has been approved and who are on the test list; 100 points per person per day.
+> **Currently in Beta**: open only to teachers and students whose test application has been approved and who are on the test list; 100 points per person per day.
 > The test build uses the **official DeepSeek models** (deepseek-flash, deepseek-v4-pro) and is **for functional testing only**. Keep your data safe: do not upload classified information, sensitive files, or other people's personal information, and do not enter passwords or other credentials.
 
 ## Try it

@@ -4,7 +4,7 @@
 
 **CPPU 的 DSH 教育发行版** —— 由学校自主开发的校内 AI 工作台。基于 [EduWork](https://github.com/ECNU/EduWork) 教育发行版与 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek-harness) 构建，接入学校统一身份认证，模型调用经校内网关。
 
-> **当前为测试版（Alpha）**：仅面向申请通过并列入名单的师生开放，每人每天 100 积分。
+> **当前为测试版**：仅面向申请通过并列入名单的师生开放，每人每天 100 积分。
 > 测试版使用的是 **DeepSeek 官网模型**（deepseek-flash、deepseek-v4-pro），**仅供功能测试**。请注意数据安全：请勿上传涉密信息、敏感文件或他人个人信息，也不要输入账号密码等敏感凭据。
 
 ## 立即体验
@@ -43,7 +43,7 @@
 
 - 核心代码来自 EduWork 公版，由 `core.lock.json` 精确锁定；
 - 学校专属能力通过 `edition/` 下的插件、技能与配置追加；
-- 为支持学校自己的发行身份（`JDwork`）与品牌体验，我们在 fork [liuran1199/EduWork](https://github.com/liuran1199/EduWork) 上做了少量改动：`jdwork → JDwork` 名称映射、藏蓝主题 `cppu-navy`、CI 离线验收开关、开发版 delta 增量包开关等；`core.lock.json` 指向该 fork 的提交。
+- 为支持学校自己的发行身份（`JDwork`）与品牌体验，我们在 fork [liuran1199/EduWork](https://github.com/liuran1199/EduWork) 上做了少量改动：`jdwork → JDwork` 名称映射、藏蓝主题 `cppu-navy`、CI 离线验收开关、测试版 delta 增量包开关等；`core.lock.json` 指向该 fork 的提交。
 
 **致谢**：EduWork（华东师范大学）与 DeepSeek Harness（DeepSeek）。EduWork 采用木兰宽松许可证第 2 版（MulanPSL-2.0），许可证与第三方声明见 [LICENSE](LICENSE)、[LICENSING.md](LICENSING.md) 与随包 `licenses/`。
 

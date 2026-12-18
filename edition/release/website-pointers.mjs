@@ -44,7 +44,7 @@ export function websiteManifest(release,platform,origin=websiteOrigin,channel='s
  assert.match(asset.digest??'',/^sha256:[a-f0-9]{64}$/,'Installer must carry a GitHub SHA-256 digest')
  assert.ok(Number.isSafeInteger(asset.size)&&asset.size>0)
  const url=origin+websiteRoot+channel+'/'+version+'/'+name
- const releaseInfo={tag:'v'+version,notes:'开发预览版的功能与测试范围见本版发布说明。',schoolReleaseUrl:releaseURL}
+ const releaseInfo={tag:'v'+version,notes:'测试版的功能与测试范围见本版发布说明。',schoolReleaseUrl:releaseURL}
  if(channel==='stable'){
   releaseInfo.notes='当前稳定版汇总了工作台、Knowledge Studio、学校服务与桌面体验更新，完整内容请查看发行说明。'
   releaseInfo.publicReleaseUrl=`https://github.com/ECNU/EduWork/releases/tag/v${version}`
