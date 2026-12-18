@@ -1,4 +1,4 @@
-# JDwork AI 工作台
+# JDwork-警大AI工作台
 
 **简体中文** | [English](README_EN.md)
 
@@ -23,12 +23,13 @@
 
 ## 这个发行版包含什么
 
-- **品牌**：JDwork AI 工作台；藏蓝主题 `cppu-navy`（`#1c3f70` 主色 + 米白暖灰底色，另含深色模式）；校徽 Logo
+- **品牌**：JDwork-警大AI工作台；藏蓝主题 `cppu-navy`（`#1c3f70` 主色 + 米白暖灰底色，另含深色模式）；校徽 Logo
 - **学校统一身份认证**：`cppu-ai`（oidc-llm 协议 + 校内 CAS 桥接；登录后使用学校模型）
 - **CPPU 插件**（`edition/plugins/`）：
   - `cppu-policy-search` — 制度检索（`cppu_policy_search` / `cppu_policy_read`）
   - `cppu-data-query` — 数据查询（`cppu_data_query`、`cppu_my_quota` 每日积分 / 用量显示）
   - `cppu-default-calendar` — 默认校历：首次启动自动订阅 2026-2027 校历（`/calendar/2026-2027.json`）
+  - `cppu-desktop-pet` — 桌面宠物：4 款 CPPU 概念形象（小盾 默认 / 小鸮 / 小星火 / 小警熊），默认关闭
 - **CPPU 技能**（`edition/skills/`）：`policy-search`
 - **校历**：2026-2027 学年校历 JSON 已发布（<https://ai.cppu.edu.cn/calendar/>，`academic-calendar` schemaVersion 2），可在「日历 → 日历来源 → 选择校历」订阅（`.12` 起新装默认自动订阅）
 - **公版通用能力**：对话、文件阅读、技能与插件、知识库、自动化任务、日历、Knowledge Studio、文件 / 产物、权限模式、本地记忆、邮件助手等
@@ -69,6 +70,7 @@
 | `edition/plugins/tool-cppu-policy-search/` | 制度检索插件 |
 | `edition/plugins/tool-cppu-data-query/` | 数据查询 + 积分/用量显示插件 |
 | `edition/plugins/calendar-cppu-default/` | 默认校历插件（首次启动自动订阅） |
+| `edition/plugins/desktop-pet-cppu/` | 桌面宠物插件（CPPU 版，4 款概念皮肤） |
 | `edition/skills/cppu-policy-search/` | 制度检索技能 |
 | `edition/desktop/eduwork.jsonc` | 默认配置（机构目录为空；首启从签名源下载） |
 | `edition/desktop-examples/` | 配置示例 + 校徽 `logo.png` |

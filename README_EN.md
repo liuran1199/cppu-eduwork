@@ -23,12 +23,13 @@
 
 ## What this edition contains
 
-- **Brand**: JDwork AI 工作台; navy theme `cppu-navy` (`#1c3f70` on warm ivory/grey, plus dark mode); school emblem
+- **Brand**: JDwork-警大AI工作台; navy theme `cppu-navy` (`#1c3f70` on warm ivory/grey, plus dark mode); school emblem
 - **University SSO**: organization `cppu-ai` (oidc-llm protocol + campus CAS bridge)
 - **CPPU plugins** (`edition/plugins/`):
   - `cppu-policy-search` — policy search (`cppu_policy_search` / `cppu_policy_read`)
   - `cppu-data-query` — data query (`cppu_data_query`, `cppu_my_quota` daily points / usage display)
   - `cppu-default-calendar` — default academic-calendar feed: auto-subscribes the 2026-2027 calendar on first launch
+  - `cppu-desktop-pet` — desktop pets: four CPPU concept characters (小盾 default / 小鸮 / 小星火 / 小警熊); off by default
 - **CPPU skill** (`edition/skills/`): `policy-search`
 - **Academic calendar**: 2026-2027 calendar JSON published at <https://ai.cppu.edu.cn/calendar/> (`academic-calendar` schemaVersion 2); subscribe via Calendar → Calendar sources → Select academic calendar (auto-subscribed by default from .12)
 - **Public capabilities**: chat, file reading, skills & plugins, knowledge base, scheduled tasks, calendar, Knowledge Studio, artifacts, permission modes, local memory, mail assistant, etc.
@@ -65,6 +66,7 @@ School connection parameters (organization endpoint, Client ID, model catalogue)
 | `edition/plugins/tool-cppu-policy-search/` | Policy search plugin |
 | `edition/plugins/tool-cppu-data-query/` | Data query + points/usage display plugin |
 | `edition/plugins/calendar-cppu-default/` | Default academic-calendar plugin (auto-subscribe on first launch) |
+| `edition/plugins/desktop-pet-cppu/` | Desktop-pet plugin (CPPU edition, four concept skins) |
 | `edition/skills/cppu-policy-search/` | Policy search skill |
 | `edition/desktop/eduwork.jsonc` | Default config (empty organization list; pulled from the signed source on first launch) |
 | `edition/desktop-examples/` | Config examples + school emblem `logo.png` |
