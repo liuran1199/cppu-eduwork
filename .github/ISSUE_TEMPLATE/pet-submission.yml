@@ -1,0 +1,56 @@
+name: 桌宠形象征集投稿
+description: 给 JDwork 画一只桌宠：投稿你的桌宠形象创意（文字或图片都欢迎）
+title: "[桌宠征集] 我的桌宠创意"
+labels: ["pet-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢你参加 **JDwork 桌面宠物形象征集**！
+
+        这里是公开的 GitHub Issue，**请不要填写真实姓名、学工号、手机号、邮箱等个人信息**，图片里也请避开个人信息。
+        请确认作品为原创，没有照搬已有的动画、游戏角色或别人的作品。
+
+        **不会画画也可以投稿**：只写文字创意同样欢迎。也可以先看看[征集页](https://ai.cppu.edu.cn/pets)里的示例和灵感提示。
+
+        标题请保留 `[桌宠征集]` 前缀。
+  - type: input
+    id: pet-name
+    attributes:
+      label: 桌宠名字
+      description: 它叫什么名字？
+      placeholder: 例如：小盾
+    validations:
+      required: true
+  - type: textarea
+    id: what-is-it
+    attributes:
+      label: 它是什么
+      description: 一句话：它是什么、长什么样
+      placeholder: 例如：一只从盾牌里蹦出来的小护卫，藏蓝盾身，胸前有一颗金星。
+    validations:
+      required: true
+  - type: input
+    id: personality
+    attributes:
+      label: 性格 / 口头禅
+      placeholder: 例如：可靠又爱帮忙；口头禅是「交给我吧！」
+  - type: textarea
+    id: design-notes
+    attributes:
+      label: 设定说明
+      description: 可以直接写文字创意；欢迎补充小故事、配色、3–5 个状态等
+      placeholder: 它最擅长什么？工作、完成、需要你、打瞌睡时分别是什么样子？
+  - type: textarea
+    id: images
+    attributes:
+      label: 图片
+      description: 把图片直接拖到这里；没有图也可以，文字创意同样欢迎
+      placeholder: 手绘拍照、手机画、平板画都可以。也请确认图片里没有个人信息。
+  - type: checkboxes
+    id: reminder
+    attributes:
+      label: 投稿前确认
+      options:
+        - label: Issue 是公开的：我没有写真实姓名、学工号、手机号、邮箱等个人信息，图片里也没有；作品为原创，没有照搬已有的动画、游戏角色或别人的作品。
+          required: true
