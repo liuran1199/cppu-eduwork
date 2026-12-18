@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "cppu-spark",
+  "name": {
+    "zh-CN": "小星火",
+    "en": "Spark"
+  },
+  "description": {
+    "zh-CN": "会发光的小小提醒员，一闪一闪把你叫回来。",
+    "en": "A bright little spark who lights up to remind you."
+  },
+  "author": "CPPU · JDwork contributors",
+  "license": "CC-BY-4.0",
+  "frame": {
+    "width": 192,
+    "height": 208
+  },
+  "anchors": {
+    "badge": [
+      150,
+      34
+    ]
+  },
+  "animations": {
+    "idle": {
+      "image": "idle.svg",
+      "motion": "breathe"
+    },
+    "think": {
+      "image": "think.svg"
+    },
+    "attention": {
+      "image": "attention.svg"
+    },
+    "done": {
+      "image": "done.svg",
+      "motion": "hop"
+    },
+    "failed": {
+      "image": "failed.svg"
+    },
+    "sleep": {
+      "image": "sleep.svg"
+    },
+    "drag": {
+      "image": "drag.svg",
+      "motion": "dangle"
+    },
+    "react": {
+      "image": "react.svg"
+    },
+    "peek": {
+      "image": "peek.svg"
+    },
+    "greet": {
+      "image": "greet.svg",
+      "motion": "sway"
+    }
+  },
+  "states": {
+    "idle": [
+      "idle"
+    ],
+    "working": [
+      "think"
+    ]
+  },
+  "lines": {
+    "done": {
+      "zh-CN": [
+        "做完啦，点我看看！"
+      ],
+      "en": [
+        "All done! Click me."
+      ]
+    },
+    "attention": {
+      "zh-CN": [
+        "需要你来看一下～"
+      ],
+      "en": [
+        "I need your input."
+      ]
+    },
+    "failed": {
+      "zh-CN": [
+        "遇到一点问题…"
+      ],
+      "en": [
+        "Something went wrong."
+      ]
+    },
+    "working": {
+      "zh-CN": [
+        "让我想一想…"
+      ],
+      "en": [
+        "Let me think…"
+      ]
+    },
+    "react": {
+      "zh-CN": [
+        "嘿！"
+      ],
+      "en": [
+        "Hey!"
+      ]
+    },
+    "greet": {
+      "zh-CN": [
+        "你好呀！"
+      ],
+      "en": [
+        "Hello!"
+      ]
+    }
+  }
+}

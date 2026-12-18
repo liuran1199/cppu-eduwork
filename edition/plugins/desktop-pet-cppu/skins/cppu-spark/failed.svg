@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 208" width="192" height="208"><defs>
+  <radialGradient id="spGold" cx=".38" cy=".28" r=".85">
+    <stop offset="0" stop-color="#FFF1A8"/><stop offset=".48" stop-color="#FFD35C"/><stop offset="1" stop-color="#E5A327"/>
+  </radialGradient>
+  <linearGradient id="spArm" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFD35C"/><stop offset="1" stop-color="#D99924"/>
+  </linearGradient>
+</defs>
+<ellipse cx="96" cy="198" rx="45" ry="6" fill="#5B3D0C" opacity=".14"/>
+<ellipse cx="80" cy="184" rx="14" ry="6.5" fill="#D89828" stroke="#9B6818" stroke-width="2"/>
+<ellipse cx="112" cy="184" rx="14" ry="6.5" fill="#D89828" stroke="#9B6818" stroke-width="2"/>
+<circle cx="25" cy="119" r="10" fill="url(#spArm)" stroke="#A56C18" stroke-width="2.8"/><circle cx="167" cy="119" r="10" fill="url(#spArm)" stroke="#A56C18" stroke-width="2.8"/>
+<polygon points="96.0,41.0 116.6,79.7 159.7,87.3 129.3,118.8 135.4,162.2 96.0,143.0 56.6,162.2 62.7,118.8 32.3,87.3 75.4,79.7" fill="url(#spGold)" stroke="#B5781A" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="56" cy="131" rx="7" ry="4.5" fill="#E88872" opacity=".55"/>
+<ellipse cx="136" cy="131" rx="7" ry="4.5" fill="#E88872" opacity=".55"/>
+<path d="M66 98 L88 103" stroke="#6C4314" stroke-width="3" stroke-linecap="round"/><path d="M126 98 L104 103" stroke="#6C4314" stroke-width="3" stroke-linecap="round"/><ellipse cx="78" cy="114" rx="12.5" ry="14.5" fill="#2A1B0A" opacity=".92"/><circle cx="74" cy="112.5" r="3.4" fill="#FFFFFF"/><circle cx="82" cy="121" r="1.5" fill="#FFFFFF" opacity=".8"/><ellipse cx="114" cy="114" rx="12.5" ry="14.5" fill="#2A1B0A" opacity=".92"/><circle cx="110" cy="112.5" r="3.4" fill="#FFFFFF"/><circle cx="118" cy="121" r="1.5" fill="#FFFFFF" opacity=".8"/><path d="M88 136 Q92 132 96 136 Q100 140 104 136" fill="none" stroke="#3B2608" stroke-width="3" stroke-linecap="round"/><path d="M147 104 q-6 12 0 18 q6 -6 0 -18 z" fill="#9FD8FF"/>
+
+</svg>

@@ -4,7 +4,7 @@
   "coreBase": "config/distributions/generic.json",
   "brand": {
     "product": {
-      "name": "JDwork AI 工作台"
+      "name": "JDwork-警大AI工作台"
     },
     "visualStyle": "cppu-navy",
     "manageOptionalPresets": true,
@@ -44,6 +44,19 @@
         "url": "https://jdwork.cppu.edu.cn/calendar/2026-2027.json",
         "format": "academic-calendar",
         "intervalHours": 24
+      }
+    },
+    {
+      "root": "edition",
+      "source": "edition/plugins/desktop-pet-cppu",
+      "id": "cppu-desktop-pet",
+      "name": "@cppu/dsh-desktop-pet",
+      "config": {
+        "enabled": false,
+        "skin": "cppu-shield",
+        "size": 100,
+        "bubbles": true,
+        "sleep": true
       }
     }
   ],
@@ -88,6 +101,6 @@
     }
   ],
   "patches": [],
-  "retiredPluginIds": [],
+  "retiredPluginIds": ["eduwork-desktop-pet"],
   "extensionDefaults": {}
 }
