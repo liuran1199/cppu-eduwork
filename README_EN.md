@@ -23,13 +23,13 @@
 
 ## What this edition contains
 
-- **Brand**: JDwork-警大AI工作台; navy theme `cppu-navy` (`#1c3f70` on warm ivory/grey, plus dark mode); school emblem
+- **Brand**: JDwork-警大AI工作台; five theme palettes: navy `cppu-navy` (default, `#1c3f70` on a brightened moon-white base), pine `cppu-pine`, osmanthus gold `cppu-osmanthus`, wisteria `cppu-wisteria`, maple `cppu-maple`, plus dark mode; school emblem
 - **University SSO**: organization `cppu-ai` (oidc-llm protocol + campus CAS bridge)
 - **CPPU plugins** (`edition/plugins/`):
   - `cppu-policy-search` — policy search (`cppu_policy_search` / `cppu_policy_read`)
   - `cppu-data-query` — data query (`cppu_data_query`, `cppu_my_quota` daily points / usage display)
   - `cppu-default-calendar` — default academic-calendar feed: auto-subscribes the 2026-2027 calendar on first launch
-  - `cppu-desktop-pet` — desktop pets: four CPPU concept characters (小盾 default / 小鸮 / 小星火 / 小警熊); off by default
+  - `cppu-desktop-pet` — desktop pets: four CPPU concept characters (小盾 default / 小鸮 / 小星火 / 小警熊) plus the restored original 大肥鱼 (`dafeiyu`); off by default
 - **CPPU skill** (`edition/skills/`): `policy-search`
 - **Academic calendar**: 2026-2027 calendar JSON published at <https://ai.cppu.edu.cn/calendar/> (`academic-calendar` schemaVersion 2); subscribe via Calendar → Calendar sources → Select academic calendar (auto-subscribed by default from .12)
 - **Public capabilities**: chat, file reading, skills & plugins, knowledge base, scheduled tasks, calendar, Knowledge Studio, artifacts, permission modes, local memory, mail assistant, etc.
@@ -39,7 +39,7 @@
 
 ## Relationship with EduWork
 
-This repository is one of the school editions of [EduWork](https://github.com/ECNU/EduWork), open-sourced by East China Normal University. It follows the public edition mechanism: the core is pinned by `core.lock.json`, and school-specific capabilities are added under `edition/` (plugins, skills, config). To support our own distribution identity (`JDwork`) and branding we made a small set of changes in our fork [liuran1199/EduWork](https://github.com/liuran1199/EduWork): the `jdwork → JDwork` name mapping, the navy theme `cppu-navy`, a CI offline acceptance switch, and a development delta-update switch.
+This repository is one of the school editions of [EduWork](https://github.com/ECNU/EduWork), open-sourced by East China Normal University. It follows the public edition mechanism: the core is pinned by `core.lock.json`, and school-specific capabilities are added under `edition/` (plugins, skills, config). To support our own distribution identity (`JDwork`) and branding we made a small set of changes in our fork [liuran1199/EduWork](https://github.com/liuran1199/EduWork): the `jdwork → JDwork` name mapping, five theme palettes `cppu-navy` / `cppu-pine` / `cppu-osmanthus` / `cppu-wisteria` / `cppu-maple`, a CI offline acceptance switch, and a development delta-update switch.
 
 **Acknowledgements**: EduWork (East China Normal University) and DeepSeek Harness (DeepSeek). EduWork is licensed under MulanPSL-2.0; see [LICENSE](LICENSE), [LICENSING.md](LICENSING.md) and the bundled `licenses/`.
 
@@ -52,7 +52,7 @@ This repository is one of the school editions of [EduWork](https://github.com/EC
 | Download · test application | `https://ai.cppu.edu.cn/download` |
 | Academic calendar JSON | `https://ai.cppu.edu.cn/calendar/` (`index.json` plus one file per academic year) |
 | Policy search | `https://jdwork.cppu.edu.cn/policy` |
-| Signed content source | `https://jdwork.cppu.edu.cn/content` (currently rev8) |
+| Signed content source | `https://jdwork.cppu.edu.cn/content` (currently rev9) |
 | Software update source | `https://jdwork.cppu.edu.cn/updates/development/latest-windows-amd64.json` |
 | School emblem | `https://jdwork.cppu.edu.cn/brand/logo.png` |
 
@@ -66,7 +66,7 @@ School connection parameters (organization endpoint, Client ID, model catalogue)
 | `edition/plugins/tool-cppu-policy-search/` | Policy search plugin |
 | `edition/plugins/tool-cppu-data-query/` | Data query + points/usage display plugin |
 | `edition/plugins/calendar-cppu-default/` | Default academic-calendar plugin (auto-subscribe on first launch) |
-| `edition/plugins/desktop-pet-cppu/` | Desktop-pet plugin (CPPU edition, four concept skins) |
+| `edition/plugins/desktop-pet-cppu/` | Desktop-pet plugin (CPPU edition, four concept skins plus the original Dafeiyu) |
 | `edition/skills/cppu-policy-search/` | Policy search skill |
 | `edition/desktop/eduwork.jsonc` | Default config (empty organization list; pulled from the signed source on first launch) |
 | `edition/desktop-examples/` | Config examples + school emblem `logo.png` |

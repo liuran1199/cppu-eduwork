@@ -8,7 +8,7 @@
 
 新增原创贡献按木兰许可提交；投稿者应确认自己有权授予其贡献中涉及的版权和专利许可。引入的第三方代码继续保留原许可证、版权及来源，不适用此默认规则。
 
-内置形象按 [skins/LICENSE](skins/LICENSE) 中的独立素材许可分发。其中花狮娘的作者及版权归属为 Emily，采用 CC BY-SA 4.0；精灵图改编保留署名并沿用相同许可。
+内置形象按 [skins/LICENSE](skins/LICENSE) 中的独立素材许可分发。4 款 CPPU 原创形象采用 CC BY 4.0；原版大肥鱼的美术来自 ZipZipPipe 与 whale-girl（vlln），采用 MIT，完整署名和许可原文见该文件。
 
 The primary license for this directory is Mulan Permissive Software License v2 (`MulanPSL-2.0`); see [LICENSE](LICENSE). This policy applies to new original project contributions after the commit introducing this notice. More specific file, directory, and third-party notices retain their own terms.
 
@@ -18,4 +18,4 @@ Distributions combining new Mulan-licensed contributions and historical MIT code
 
 New original contributions are submitted under MulanPSL-2.0 by contributors entitled to grant the relevant copyright and patent rights. Third-party code retains its existing license and provenance. No trademark or artwork permission is inferred from this code-license policy.
 
-Built-in artwork is distributed under the separate terms in [skins/LICENSE](skins/LICENSE). Huashi Girl is by and copyright Emily, licensed under CC BY-SA 4.0; adapted sprite sheets retain the attribution and the same license.
+Built-in artwork is distributed under the separate terms in [skins/LICENSE](skins/LICENSE). The four CPPU concept skins are CC BY 4.0; the restored Dafeiyu artwork is by ZipZipPipe and whale-girl (vlln), distributed under the MIT License, with the full attribution and notice in that file.

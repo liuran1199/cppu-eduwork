@@ -23,13 +23,13 @@
 
 ## 这个发行版包含什么
 
-- **品牌**：JDwork-警大AI工作台；藏蓝主题 `cppu-navy`（`#1c3f70` 主色 + 米白暖灰底色，另含深色模式）；校徽 Logo
+- **品牌**：JDwork-警大AI工作台；主题配色 5 套：藏蓝·月白 `cppu-navy`（默认，`#1c3f70` 主色 + 月白提亮底）、松青 `cppu-pine`、桂金 `cppu-osmanthus`、紫藤 `cppu-wisteria`、丹枫 `cppu-maple`，另含深色模式；校徽 Logo
 - **学校统一身份认证**：`cppu-ai`（oidc-llm 协议 + 校内 CAS 桥接；登录后使用学校模型）
 - **CPPU 插件**（`edition/plugins/`）：
   - `cppu-policy-search` — 制度检索（`cppu_policy_search` / `cppu_policy_read`）
   - `cppu-data-query` — 数据查询（`cppu_data_query`、`cppu_my_quota` 每日积分 / 用量显示）
   - `cppu-default-calendar` — 默认校历：首次启动自动订阅 2026-2027 校历（`/calendar/2026-2027.json`）
-  - `cppu-desktop-pet` — 桌面宠物：4 款 CPPU 概念形象（小盾 默认 / 小鸮 / 小星火 / 小警熊），默认关闭
+  - `cppu-desktop-pet` — 桌面宠物：4 款 CPPU 概念形象（小盾 默认 / 小鸮 / 小星火 / 小警熊）+ 原版「大肥鱼」`dafeiyu`，默认关闭
 - **CPPU 技能**（`edition/skills/`）：`policy-search`
 - **校历**：2026-2027 学年校历 JSON 已发布（<https://ai.cppu.edu.cn/calendar/>，`academic-calendar` schemaVersion 2），可在「日历 → 日历来源 → 选择校历」订阅（`.12` 起新装默认自动订阅）
 - **公版通用能力**：对话、文件阅读、技能与插件、知识库、自动化任务、日历、Knowledge Studio、文件 / 产物、权限模式、本地记忆、邮件助手等
@@ -43,7 +43,7 @@
 
 - 核心代码来自 EduWork 公版，由 `core.lock.json` 精确锁定；
 - 学校专属能力通过 `edition/` 下的插件、技能与配置追加；
-- 为支持学校自己的发行身份（`JDwork`）与品牌体验，我们在 fork [liuran1199/EduWork](https://github.com/liuran1199/EduWork) 上做了少量改动：`jdwork → JDwork` 名称映射、藏蓝主题 `cppu-navy`、CI 离线验收开关、测试版 delta 增量包开关等；`core.lock.json` 指向该 fork 的提交。
+- 为支持学校自己的发行身份（`JDwork`）与品牌体验，我们在 fork [liuran1199/EduWork](https://github.com/liuran1199/EduWork) 上做了少量改动：`jdwork → JDwork` 名称映射、5 套主题配色 `cppu-navy` / `cppu-pine` / `cppu-osmanthus` / `cppu-wisteria` / `cppu-maple`、CI 离线验收开关、测试版 delta 增量包开关等；`core.lock.json` 指向该 fork 的提交。
 
 **致谢**：EduWork（华东师范大学）与 DeepSeek Harness（DeepSeek）。EduWork 采用木兰宽松许可证第 2 版（MulanPSL-2.0），许可证与第三方声明见 [LICENSE](LICENSE)、[LICENSING.md](LICENSING.md) 与随包 `licenses/`。
 
@@ -56,7 +56,7 @@
 | 下载页 / 申请测试 | `https://ai.cppu.edu.cn/download` |
 | 校历 JSON | `https://ai.cppu.edu.cn/calendar/`（`index.json` + 各学年） |
 | 制度检索 | `https://jdwork.cppu.edu.cn/policy` |
-| 签名配置内容源 | `https://jdwork.cppu.edu.cn/content`（当前 rev8） |
+| 签名配置内容源 | `https://jdwork.cppu.edu.cn/content`（当前 rev9） |
 | 软件更新源 | `https://jdwork.cppu.edu.cn/updates/development/latest-windows-amd64.json` |
 | 校徽 Logo | `https://jdwork.cppu.edu.cn/brand/logo.png` |
 
@@ -70,7 +70,7 @@
 | `edition/plugins/tool-cppu-policy-search/` | 制度检索插件 |
 | `edition/plugins/tool-cppu-data-query/` | 数据查询 + 积分/用量显示插件 |
 | `edition/plugins/calendar-cppu-default/` | 默认校历插件（首次启动自动订阅） |
-| `edition/plugins/desktop-pet-cppu/` | 桌面宠物插件（CPPU 版，4 款概念皮肤） |
+| `edition/plugins/desktop-pet-cppu/` | 桌面宠物插件（CPPU 版，4 款概念皮肤 + 原版大肥鱼） |
 | `edition/skills/cppu-policy-search/` | 制度检索技能 |
 | `edition/desktop/eduwork.jsonc` | 默认配置（机构目录为空；首启从签名源下载） |
 | `edition/desktop-examples/` | 配置示例 + 校徽 `logo.png` |

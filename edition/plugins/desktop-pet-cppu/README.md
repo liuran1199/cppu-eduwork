@@ -4,7 +4,7 @@
 
 `@cppu/dsh-desktop-pet` 是 JDwork 桌面宠物插件（CPPU edition），基于 EduWork 的 `@eduwork/dsh-desktop-pet` 0.1.7 改写，随 cppu-eduwork 的 edition 一起分发。
 
-内置 4 款原创概念形象：
+内置 5 款形象：4 款 CPPU 原创概念形象，加上恢复的原版「大肥鱼」：
 
 | 形象 | ID | 一句话 |
 |---|---|---|
@@ -12,6 +12,7 @@
 | 小鸮 | `cppu-owl` | 戴大檐帽的夜班小学者 |
 | 小星火 | `cppu-spark` | 会发光的提醒员 |
 | 小警熊 | `cppu-bear` | 穿藏蓝制服的值班小熊 |
+| 大肥鱼 | `dafeiyu` | 原版内置的鲸鱼娘（14 个动画，原样恢复） |
 
 在“设置 → 桌面宠物”里开启并更换形象；默认关闭，默认形象为小盾。待机、思考、需要你、完成、出错、打盹等状态行为沿用原版。
 
@@ -24,7 +25,7 @@
 
 ## 形象包
 
-4 款素材全部为本发行版原创 SVG 概念稿（无第三方美术素材），画布 192×208：
-`skins/<id>/skin.json` + 10 个状态 SVG：`idle`、`think`、`attention`、`done`、`failed`、`sleep`、`drag`、`react`、`peek`、`greet`。
+- 4 款 CPPU 原创形象：SVG 概念稿（无第三方美术素材），画布 192×208；`skins/<id>/skin.json` + 10 个状态 SVG：`idle`、`think`、`attention`、`done`、`failed`、`sleep`、`drag`、`react`、`peek`、`greet`。作者：CPPU · JDwork contributors；许可：CC-BY-4.0。
+- 原版「大肥鱼」：`skins/dafeiyu/`，原样恢复自 EduWork `@eduwork/dsh-desktop-pet` 0.1.7（`skin.json` + 14 张 PNG 精灵图）。角色 ZipZipPipe；精灵图来自 whale-girl（vlln，commit `2eca153`）；MIT。
 
-作者：CPPU · JDwork contributors；许可：CC-BY-4.0（见 [`skins/LICENSE`](skins/LICENSE)）。等学生征集完成后会换成学生设计的形象。
+完整署名和两份许可原文见 [`skins/LICENSE`](skins/LICENSE)。等学生征集完成后会换成学生设计的形象。
