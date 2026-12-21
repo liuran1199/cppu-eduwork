@@ -26,7 +26,7 @@
 - **Brand**: JDwork-警大AI工作台; five theme palettes: navy `cppu-navy` (default, `#1c3f70` on a brightened moon-white base), pine `cppu-pine`, osmanthus gold `cppu-osmanthus`, wisteria `cppu-wisteria`, maple `cppu-maple`, plus dark mode; school emblem
 - **University SSO**: organization `cppu-ai` (oidc-llm protocol + campus CAS bridge)
 - **CPPU plugins** (`edition/plugins/`):
-  - `cppu-knowledge-search` — knowledge-center search (`cppu_knowledge_search` / `cppu_knowledge_read`)
+  - Knowledge-center search — official policies, notices and campus news (`cppu_knowledge_search` / `cppu_knowledge_read`; legacy plugin id `cppu-policy-search` retained for existing config)
   - `cppu-data-query` — data query (`cppu_data_query`, `cppu_my_quota` daily points / usage display)
   - `cppu-default-calendar` — default academic-calendar feed: auto-subscribes the 2026-2027 calendar on first launch
   - `cppu-desktop-pet` — desktop pets: four CPPU concept characters (小盾 default / 小鸮 / 小星火 / 小警熊) plus the restored original 大肥鱼 (`dafeiyu`); off by default

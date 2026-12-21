@@ -124,6 +124,25 @@ export function normalizeBaseURL(value) {
   return text(value).replace(/\/+$/, '')
 }
 
+/**
+ * Existing installations keep the old plugin config key and its /policy
+ * baseURL after an upgrade. Treat that legacy baseURL as the knowledge root
+ * so the renamed tool still uses the new API without requiring manual config
+ * edits. A path ending in /knowledge is returned unchanged.
+ */
+export function resolveKnowledgeBaseURL(value) {
+  const base = normalizeBaseURL(value)
+  if (base === '') return ''
+  try {
+    const url = new URL(base)
+    if (url.pathname === '/policy') {
+      url.pathname = '/knowledge'
+      return normalizeBaseURL(url.href)
+    }
+  } catch { /* leave validation/error reporting to the caller */ }
+  return base
+}
+
 export function normalizeSearchArgs(raw = {}) {
   const input = record(raw)
   const query = typeof input.query === 'string' ? input.query.trim() : ''

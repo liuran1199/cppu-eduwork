@@ -18,7 +18,7 @@
     {
       "root": "edition",
       "source": "edition/plugins/tool-cppu-knowledge-search",
-      "id": "cppu-knowledge-search",
+      "id": "cppu-policy-search",
       "name": "@cppu/dsh-tool-knowledge-search",
       "config": {
         "baseURL": "https://jdwork.cppu.edu.cn/knowledge"

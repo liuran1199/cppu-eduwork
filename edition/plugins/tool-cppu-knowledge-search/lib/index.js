@@ -1,6 +1,6 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import {
-  createKnowledgeService, DEFAULT_LIMIT, MAX_LIMIT, READ_DEFAULT_LIMIT, READ_MAX_LIMIT,
+  createKnowledgeService, DEFAULT_LIMIT, MAX_LIMIT, READ_DEFAULT_LIMIT, READ_MAX_LIMIT, resolveKnowledgeBaseURL,
 } from './knowledge.js'
 
 export const name = 'tool-cppu-knowledge-search'
@@ -48,7 +48,9 @@ function readResultTitle(meta = {}) {
 }
 
 export function apply(ctx, config = {}) {
-  const baseURL = config.baseURL || process.env.CPPU_KNOWLEDGE_SEARCH_URL || ''
+  const baseURL = resolveKnowledgeBaseURL(
+    config.baseURL || process.env.CPPU_KNOWLEDGE_SEARCH_URL || process.env.CPPU_POLICY_SEARCH_URL || '',
+  )
   const service = createKnowledgeService({ baseURL })
 
   const output = {

@@ -26,7 +26,7 @@
 - **品牌**：JDwork-警大AI工作台；主题配色 5 套：藏蓝·月白 `cppu-navy`（默认，`#1c3f70` 主色 + 月白提亮底）、松青 `cppu-pine`、桂金 `cppu-osmanthus`、紫藤 `cppu-wisteria`、丹枫 `cppu-maple`，另含深色模式；校徽 Logo
 - **学校统一身份认证**：`cppu-ai`（oidc-llm 协议 + 校内 CAS 桥接；登录后使用学校模型）
 - **CPPU 插件**（`edition/plugins/`）：
-  - `cppu-knowledge-search` — 知识中心检索（`cppu_knowledge_search` / `cppu_knowledge_read`）
+  - 知识中心检索 — 正式制度、通知公告、官网新闻（`cppu_knowledge_search` / `cppu_knowledge_read`；为兼容旧配置，插件 id 仍为 `cppu-policy-search`）
   - `cppu-data-query` — 数据查询（`cppu_data_query`、`cppu_my_quota` 每日积分 / 用量显示）
   - `cppu-default-calendar` — 默认校历：首次启动自动订阅 2026-2027 校历（`/calendar/2026-2027.json`）
   - `cppu-desktop-pet` — 桌面宠物：4 款 CPPU 概念形象（小盾 默认 / 小鸮 / 小星火 / 小警熊）+ 原版「大肥鱼」`dafeiyu`，默认关闭

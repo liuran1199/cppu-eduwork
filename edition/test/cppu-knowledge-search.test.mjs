@@ -4,7 +4,7 @@ import test from 'node:test'
 
 import {
   buildSearchURL, createKnowledgeService, formatDocumentResult, formatSearchResult,
-  locateDocumentChunks, normalizeSearchArgs,
+  locateDocumentChunks, normalizeSearchArgs, resolveKnowledgeBaseURL,
 } from '../plugins/tool-cppu-knowledge-search/lib/knowledge.js'
 
 const policyURL = 'https://wx.cppu.edu.cn/wxcls/#/clslist?module=guide&clscode=gdecls&clsid=guide&appid=3201'
@@ -77,6 +77,15 @@ test('buildSearchURL maps tool args to the verified knowledge-center contract', 
   assert.equal(plain.searchParams.has('content_type'), false)
   assert.equal(plain.searchParams.has('sort'), false)
   assert.equal(plain.searchParams.get('q'), 'x')
+})
+
+test('legacy /policy baseURL from persisted .17 config is narrowly remapped to /knowledge', () => {
+  assert.equal(resolveKnowledgeBaseURL('https://jdwork.cppu.edu.cn/policy'), 'https://jdwork.cppu.edu.cn/knowledge')
+  assert.equal(resolveKnowledgeBaseURL('https://ai.cppu.edu.cn/policy/'), 'https://ai.cppu.edu.cn/knowledge')
+  assert.equal(resolveKnowledgeBaseURL('https://jdwork.cppu.edu.cn/knowledge'), 'https://jdwork.cppu.edu.cn/knowledge')
+  assert.equal(resolveKnowledgeBaseURL('https://example.test/custom-policy'), 'https://example.test/custom-policy')
+  assert.equal(resolveKnowledgeBaseURL('https://example.test/policy/v2'), 'https://example.test/policy/v2')
+  assert.equal(resolveKnowledgeBaseURL(''), '')
 })
 
 test('search result text separates policy, notice and news and keeps citation fields', () => {
@@ -242,16 +251,19 @@ test('service validates empty query before calling fetch and propagates 404 as n
   assert.equal(used, 1)
 })
 
-test('edition distribution exposes only the new knowledge tools and new skill name', async () => {
+test('edition distribution keeps the legacy plugin id for existing config while loading only new tools', async () => {
   const distribution = JSON.parse(await readFile(new URL('../distribution.json', import.meta.url), 'utf8'))
-  const plugin = distribution.plugins.find(item => item.id === 'cppu-knowledge-search')
+  const plugin = distribution.plugins.find(item => item.id === 'cppu-policy-search')
   assert.ok(plugin)
   assert.equal(plugin.source, 'edition/plugins/tool-cppu-knowledge-search')
   assert.equal(plugin.name, '@cppu/dsh-tool-knowledge-search')
   assert.equal(plugin.config.baseURL, 'https://jdwork.cppu.edu.cn/knowledge')
-  assert.equal(distribution.plugins.some(item => item.id === 'cppu-policy-search'), false)
+  assert.equal(distribution.plugins.some(item => item.id === 'cppu-knowledge-search'), false)
   const skill = distribution.skills.find(item => item.name === 'cppu-knowledge-search')
   assert.ok(skill)
   assert.equal(skill.source, 'edition/skills/cppu-knowledge-search')
   assert.equal(distribution.skills.some(item => item.name === 'policy-search'), false)
+  const desktopConfig = await readFile(new URL('../desktop/eduwork.jsonc', import.meta.url), 'utf8')
+  assert.match(desktopConfig, /"cppu-policy-search": \{\s*"baseURL": "https:\/\/jdwork\.cppu\.edu\.cn\/knowledge"/)
+  assert.equal(desktopConfig.includes('"cppu-knowledge-search": {'), false)
 })
