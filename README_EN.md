@@ -26,11 +26,11 @@
 - **Brand**: JDwork-警大AI工作台; five theme palettes: navy `cppu-navy` (default, `#1c3f70` on a brightened moon-white base), pine `cppu-pine`, osmanthus gold `cppu-osmanthus`, wisteria `cppu-wisteria`, maple `cppu-maple`, plus dark mode; school emblem
 - **University SSO**: organization `cppu-ai` (oidc-llm protocol + campus CAS bridge)
 - **CPPU plugins** (`edition/plugins/`):
-  - `cppu-policy-search` — policy search (`cppu_policy_search` / `cppu_policy_read`)
+  - `cppu-knowledge-search` — knowledge-center search (`cppu_knowledge_search` / `cppu_knowledge_read`)
   - `cppu-data-query` — data query (`cppu_data_query`, `cppu_my_quota` daily points / usage display)
   - `cppu-default-calendar` — default academic-calendar feed: auto-subscribes the 2026-2027 calendar on first launch
   - `cppu-desktop-pet` — desktop pets: four CPPU concept characters (小盾 default / 小鸮 / 小星火 / 小警熊) plus the restored original 大肥鱼 (`dafeiyu`); off by default
-- **CPPU skill** (`edition/skills/`): `policy-search`
+- **CPPU skill** (`edition/skills/`): `cppu-knowledge-search`
 - **Academic calendar**: 2026-2027 calendar JSON published at <https://ai.cppu.edu.cn/calendar/> (`academic-calendar` schemaVersion 2); subscribe via Calendar → Calendar sources → Select academic calendar (auto-subscribed by default from .12)
 - **Public capabilities**: chat, file reading, skills & plugins, knowledge base, scheduled tasks, calendar, Knowledge Studio, artifacts, permission modes, local memory, mail assistant, etc.
 - **Daily quota**: 100 points per person per day, reset at 00:00; see Settings → General or the account menu for today's usage
@@ -51,8 +51,8 @@ This repository is one of the school editions of [EduWork](https://github.com/EC
 | Data gateway | `https://jdwork.cppu.edu.cn` |
 | Download · test application | `https://ai.cppu.edu.cn/download` |
 | Academic calendar JSON | `https://ai.cppu.edu.cn/calendar/` (`index.json` plus one file per academic year) |
-| Policy search | `https://jdwork.cppu.edu.cn/policy` |
-| Signed content source | `https://jdwork.cppu.edu.cn/content` (currently rev9) |
+| Knowledge center | `https://jdwork.cppu.edu.cn/knowledge/` |
+| Signed content source | `https://jdwork.cppu.edu.cn/content` (currently rev10) |
 | Software update source | `https://jdwork.cppu.edu.cn/updates/development/latest-windows-amd64.json` |
 | School emblem | `https://jdwork.cppu.edu.cn/brand/logo.png` |
 
@@ -63,11 +63,11 @@ School connection parameters (organization endpoint, Client ID, model catalogue)
 | Path | Description |
 | --- | --- |
 | `edition/distribution.json` | Distribution manifest: brand, plugins, skills, resources |
-| `edition/plugins/tool-cppu-policy-search/` | Policy search plugin |
+| `edition/plugins/tool-cppu-knowledge-search/` | Knowledge-center search/read plugin (policies, notices, campus news) |
 | `edition/plugins/tool-cppu-data-query/` | Data query + points/usage display plugin |
 | `edition/plugins/calendar-cppu-default/` | Default academic-calendar plugin (auto-subscribe on first launch) |
 | `edition/plugins/desktop-pet-cppu/` | Desktop-pet plugin (CPPU edition, four concept skins plus the original Dafeiyu) |
-| `edition/skills/cppu-policy-search/` | Policy search skill |
+| `edition/skills/cppu-knowledge-search/` | Knowledge-center search/citation skill |
 | `edition/desktop/eduwork.jsonc` | Default config (empty organization list; pulled from the signed source on first launch) |
 | `edition/desktop-examples/` | Config examples + school emblem `logo.png` |
 | `core.lock.json` | Pinned public core commit (our fork) |

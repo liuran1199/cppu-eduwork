@@ -1,0 +1,20 @@
+{
+  "name": "@cppu/dsh-tool-knowledge-search",
+  "version": "0.1.0-dev",
+  "description": "CPPU 知识中心检索与原文核对工具",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js"
+  },
+  "files": [
+    "lib/**/*.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.2",
+    "@deepseek-ai/dsh-tools": "0.1.2-rc.1"
+  },
+  "license": "UNLICENSED"
+}

@@ -26,11 +26,11 @@
 - **品牌**：JDwork-警大AI工作台；主题配色 5 套：藏蓝·月白 `cppu-navy`（默认，`#1c3f70` 主色 + 月白提亮底）、松青 `cppu-pine`、桂金 `cppu-osmanthus`、紫藤 `cppu-wisteria`、丹枫 `cppu-maple`，另含深色模式；校徽 Logo
 - **学校统一身份认证**：`cppu-ai`（oidc-llm 协议 + 校内 CAS 桥接；登录后使用学校模型）
 - **CPPU 插件**（`edition/plugins/`）：
-  - `cppu-policy-search` — 制度检索（`cppu_policy_search` / `cppu_policy_read`）
+  - `cppu-knowledge-search` — 知识中心检索（`cppu_knowledge_search` / `cppu_knowledge_read`）
   - `cppu-data-query` — 数据查询（`cppu_data_query`、`cppu_my_quota` 每日积分 / 用量显示）
   - `cppu-default-calendar` — 默认校历：首次启动自动订阅 2026-2027 校历（`/calendar/2026-2027.json`）
   - `cppu-desktop-pet` — 桌面宠物：4 款 CPPU 概念形象（小盾 默认 / 小鸮 / 小星火 / 小警熊）+ 原版「大肥鱼」`dafeiyu`，默认关闭
-- **CPPU 技能**（`edition/skills/`）：`policy-search`
+- **CPPU 技能**（`edition/skills/`）：`cppu-knowledge-search`
 - **校历**：2026-2027 学年校历 JSON 已发布（<https://ai.cppu.edu.cn/calendar/>，`academic-calendar` schemaVersion 2），可在「日历 → 日历来源 → 选择校历」订阅（`.12` 起新装默认自动订阅）
 - **公版通用能力**：对话、文件阅读、技能与插件、知识库、自动化任务、日历、Knowledge Studio、文件 / 产物、权限模式、本地记忆、邮件助手等
 - **每日积分**：每人每天 100 积分，每天 0:00 重置；设置 → 通用设置 / 账号菜单可看今日用量
@@ -55,8 +55,8 @@
 | 数据网关 | `https://jdwork.cppu.edu.cn` |
 | 下载页 / 申请测试 | `https://ai.cppu.edu.cn/download` |
 | 校历 JSON | `https://ai.cppu.edu.cn/calendar/`（`index.json` + 各学年） |
-| 制度检索 | `https://jdwork.cppu.edu.cn/policy` |
-| 签名配置内容源 | `https://jdwork.cppu.edu.cn/content`（当前 rev9） |
+| 知识中心 | `https://jdwork.cppu.edu.cn/knowledge/` |
+| 签名配置内容源 | `https://jdwork.cppu.edu.cn/content`（当前 rev10） |
 | 软件更新源 | `https://jdwork.cppu.edu.cn/updates/development/latest-windows-amd64.json` |
 | 校徽 Logo | `https://jdwork.cppu.edu.cn/brand/logo.png` |
 
@@ -67,11 +67,11 @@
 | 路径 | 说明 |
 | --- | --- |
 | `edition/distribution.json` | 发行清单：品牌、插件、技能、资源 |
-| `edition/plugins/tool-cppu-policy-search/` | 制度检索插件 |
+| `edition/plugins/tool-cppu-knowledge-search/` | 知识中心检索 / 原文核对插件（正式制度、通知公告、官网新闻） |
 | `edition/plugins/tool-cppu-data-query/` | 数据查询 + 积分/用量显示插件 |
 | `edition/plugins/calendar-cppu-default/` | 默认校历插件（首次启动自动订阅） |
 | `edition/plugins/desktop-pet-cppu/` | 桌面宠物插件（CPPU 版，4 款概念皮肤 + 原版大肥鱼） |
-| `edition/skills/cppu-policy-search/` | 制度检索技能 |
+| `edition/skills/cppu-knowledge-search/` | 知识中心检索与引用技能 |
 | `edition/desktop/eduwork.jsonc` | 默认配置（机构目录为空；首启从签名源下载） |
 | `edition/desktop-examples/` | 配置示例 + 校徽 `logo.png` |
 | `core.lock.json` | 锁定的公版核心提交（我们的 fork） |

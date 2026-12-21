@@ -25,7 +25,7 @@
     }
   ],
   "plugins": {
-    "cppu-policy-search": { "baseURL": "https://jdwork.cppu.edu.cn/policy" },
+    "cppu-knowledge-search": { "baseURL": "https://jdwork.cppu.edu.cn/knowledge" },
     "cppu-data-query": { "oidcProfileId": "cppu-ai", "gatewayUrl": "https://jdwork.cppu.edu.cn" },
     "cppu-default-calendar": { "label": "2026-2027 校历", "url": "https://jdwork.cppu.edu.cn/calendar/2026-2027.json", "format": "academic-calendar", "intervalHours": 24 }
   }

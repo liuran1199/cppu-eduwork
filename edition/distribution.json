@@ -17,11 +17,11 @@
   "plugins": [
     {
       "root": "edition",
-      "source": "edition/plugins/tool-cppu-policy-search",
-      "id": "cppu-policy-search",
-      "name": "@cppu/dsh-tool-policy-search",
+      "source": "edition/plugins/tool-cppu-knowledge-search",
+      "id": "cppu-knowledge-search",
+      "name": "@cppu/dsh-tool-knowledge-search",
       "config": {
-        "baseURL": "https://jdwork.cppu.edu.cn/policy"
+        "baseURL": "https://jdwork.cppu.edu.cn/knowledge"
       }
     },
     {
@@ -63,8 +63,8 @@
   "skills": [
     {
       "root": "edition",
-      "name": "policy-search",
-      "source": "edition/skills/cppu-policy-search",
+      "name": "cppu-knowledge-search",
+      "source": "edition/skills/cppu-knowledge-search",
       "defaultEnabled": true
     }
   ],

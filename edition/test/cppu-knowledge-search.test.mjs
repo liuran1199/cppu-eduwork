@@ -1,0 +1,257 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import test from 'node:test'
+
+import {
+  buildSearchURL, createKnowledgeService, formatDocumentResult, formatSearchResult,
+  locateDocumentChunks, normalizeSearchArgs,
+} from '../plugins/tool-cppu-knowledge-search/lib/knowledge.js'
+
+const policyURL = 'https://wx.cppu.edu.cn/wxcls/#/clslist?module=guide&clscode=gdecls&clsid=guide&appid=3201'
+
+const policy = {
+  chunk_id: 'chunk-policy-14', doc_id: 'policy:10-12', title: '请销假管理办法（试行）',
+  article_no: '第十四条', section: '', text: '第十四条 学生因病需要住院的，应当办理请假手续。',
+  doc_no: '警大〔2020〕71号', published_at: '2020-06-01', url: policyURL,
+  source_id: 'policy-legacy', category: '10', content_type: 'policy', validity: 'current',
+  metadata: { source_pdf: '10 干部及师资队伍建设相关管理规定.pdf', source_page: 56 },
+  rerank_score: 0.991234, score: 0.99,
+}
+const notice = {
+  chunk_id: 'chunk-notice', doc_id: 'web:info-1044-7161-htm',
+  title: '关于接收2027年春季学期来校进修教师报名申请的通知',
+  article_no: '', section: '前言', text: '现就接收2027年春季学期来校进修教师报名申请有关事项通知如下：',
+  doc_no: '', published_at: '2026-12-02', url: 'https://www.cppu.edu.cn/info/1044/7161.htm',
+  source_id: 'cppu-www', category: '通知公告', content_type: 'notice', validity: '',
+  metadata: { column: '通知公告', unit: '教务处' },
+}
+const news = {
+  chunk_id: 'chunk-news', doc_id: 'web:info-1041-7224-htm',
+  title: '警察大学召开首批青年英才培育工作动员部署会', article_no: '', section: '前言',
+  text: '12月18日，警察大学召开首批青年英才培育工作动员部署会。', doc_no: '',
+  published_at: '2026-12-18', url: 'https://www.cppu.edu.cn/info/1041/7224.htm',
+  source_id: 'cppu-www', category: '警大要闻', content_type: 'news', validity: '',
+  metadata: { column: '警大要闻', unit: '科研处' },
+}
+const dataAsOf = {
+  website_latest_published_at: '2026-12-18', policy_validity_confirmed_at: '2026-12-21',
+  policy_count: 186,
+  note: '官网内容为截至 2026-12-18 的静态快照；制度 186 篇于 2026-12-21 确认为现行有效。',
+}
+const searchArgs = { query: '住院 请假', scope: 'policy', sort: 'relevance', after: null, before: null, limit: 6 }
+const searchData = (results, extra = {}) => ({
+  query: searchArgs.query, mode: 'hybrid', rerank: true, dedupe: true, sort: 'relevance',
+  source: null, content_type: 'policy', after: null, before: null, data_as_of: dataAsOf,
+  degraded: false, count: results.length, results, ...extra,
+})
+
+test('normalizeSearchArgs validates scope, sort and dates; recent may list without a query', () => {
+  assert.deepEqual(normalizeSearchArgs({ query: '  本科生 请假  ' }), {
+    value: { query: '本科生 请假', scope: 'all', sort: 'relevance', after: null, before: null, limit: 6 },
+  })
+  assert.equal(normalizeSearchArgs({ query: 'x', limit: 99 }).value.limit, 10)
+  assert.equal(normalizeSearchArgs({ query: 'x', limit: 0 }).value.limit, 1)
+  assert.ok(normalizeSearchArgs({ query: '', sort: 'relevance' }).error)
+  assert.ok(normalizeSearchArgs({ query: '', sort: 'recent' }).value)
+  assert.ok(normalizeSearchArgs({ query: 'x', scope: 'source_type' }).error)
+  assert.ok(normalizeSearchArgs({ query: 'x', sort: 'newest' }).error)
+  assert.ok(normalizeSearchArgs({ query: 'x', after: '2026-02-30' }).error)
+  assert.ok(normalizeSearchArgs({ query: 'x', after: '2026-12-02', before: '2026-12-01' }).error)
+})
+
+test('buildSearchURL maps tool args to the verified knowledge-center contract', () => {
+  const url = new URL(buildSearchURL('https://jdwork.cppu.edu.cn/knowledge/', {
+    ...searchArgs, query: '本科生 请假', scope: 'policy', sort: 'recent',
+    after: '2026-12-01', before: '2026-12-31', limit: 3,
+  }))
+  assert.equal(url.pathname, '/knowledge/search')
+  assert.equal(url.searchParams.get('q'), '本科生 请假')
+  assert.equal(url.searchParams.get('k'), '3')
+  assert.equal(url.searchParams.get('dedupe'), '1')
+  assert.equal(url.searchParams.get('content_type'), 'policy')
+  assert.equal(url.searchParams.get('sort'), 'recent')
+  assert.equal(url.searchParams.get('after'), '2026-12-01')
+  assert.equal(url.searchParams.get('before'), '2026-12-31')
+
+  const plain = new URL(buildSearchURL('https://a.test/knowledge', { ...searchArgs, scope: 'all', query: 'x' }))
+  assert.equal(plain.searchParams.has('content_type'), false)
+  assert.equal(plain.searchParams.has('sort'), false)
+  assert.equal(plain.searchParams.get('q'), 'x')
+})
+
+test('search result text separates policy, notice and news and keeps citation fields', () => {
+  const out = formatSearchResult(searchData([policy, notice, news], { content_type: 'all' }), searchArgs)
+  assert.equal(out.status, 'ok')
+  assert.equal(out.count, 3)
+  assert.match(out.resultText, /类型：正式制度（现行有效）/)
+  assert.match(out.resultText, /发布日期：2020-06-01/)
+  assert.match(out.resultText, /文号：警大〔2020〕71号/)
+  assert.match(out.resultText, /命中位置：第十四条/)
+  assert.match(out.resultText, /来源：学校规章制度原文入口/)
+  assert.match(out.resultText, /需微信或企业微信授权；栏目入口，不是单篇原文链接/)
+  assert.match(out.resultText, /出处：.*\.pdf，第56页/)
+  assert.match(out.resultText, /类型：通知公告（非现行制度，不能作为制度依据）/)
+  assert.match(out.resultText, /发布单位：教务处/)
+  assert.match(out.resultText, /原文链接：https:\/\/www\.cppu\.edu\.cn\/info\/1044\/7161\.htm/)
+  assert.match(out.resultText, /类型：官网新闻（非现行制度，不能作为制度依据）/)
+  assert.match(out.resultText, /发布单位：科研处/)
+  assert.match(out.resultText, /数据说明：官网内容为截至 2026-12-18 的静态快照/)
+  assert.doesNotMatch(out.resultText, /0\.991234|rerank_score|\brrf\b/)
+})
+
+test('search dedupes by doc_id, keeps order and reports degraded separately', () => {
+  const duplicate = { ...policy, chunk_id: 'chunk-policy-15', article_no: '第十五条', text: '第二条重复片段' }
+  const deduped = formatSearchResult(searchData([policy, duplicate, notice]), { ...searchArgs, limit: 10 })
+  assert.equal(deduped.count, 2)
+  assert.equal(deduped.resultText.includes('第二条重复片段'), false)
+  assert.equal(deduped.resultText.includes('请销假管理办法（试行）'), true)
+
+  const degraded = formatSearchResult(searchData([policy], { degraded: true, mode: 'lexical', rerank: false }), searchArgs)
+  assert.equal(degraded.status, 'degraded')
+  assert.equal(degraded.degraded, true)
+  assert.match(degraded.resultText, /本次检索降级（仅关键词检索，未重排），结果可能不完整/)
+  assert.equal(degraded.resultText.includes('正常检索'), false)
+})
+
+test('empty results and recency-only searches get honest, bounded wording', () => {
+  const empty = formatSearchResult(searchData([], { count: 0 }), searchArgs)
+  assert.equal(empty.status, 'empty')
+  assert.equal(empty.count, 0)
+  assert.match(empty.resultText, /未检索到匹配内容。没有可用证据/)
+
+  const recent = { ...searchArgs, query: '', sort: 'recent' }
+  const recentOut = formatSearchResult(searchData([news], {
+    query: '', sort: 'recent', mode: 'recent', rerank: false, content_type: 'news',
+    count: 1, results: [news],
+  }), recent)
+  assert.equal(recentOut.status, 'ok')
+  assert.equal(recentOut.degraded, false)
+  assert.match(recentOut.resultText, /查询：（未提供，按过滤范围内的发布日期列出最近内容）/)
+  assert.match(recentOut.resultText, /按发布日期新→旧/)
+  assert.doesNotMatch(recentOut.resultText, /本次检索降级/)
+
+  const recentQuery = formatSearchResult(searchData([news], {
+    sort: 'recent', mode: 'hybrid', rerank: true, content_type: 'news', query: '学校新闻',
+  }), { ...searchArgs, query: '学校新闻', sort: 'recent', scope: 'news' })
+  assert.match(recentQuery.resultText, /有查询词时只在检索候选内按发布日期排序，不代表全库最新/)
+})
+
+test('document chunk lookup handles Chinese/Arabic article numbers, paging and missing articles', () => {
+  const chunks = Array.from({ length: 8 }, (_, i) => ({
+    chunk_id: `chunk-${i + 1}`, ordinal: i + 1, article_no: `第${['一', '二', '三', '四', '五', '六', '七', '八'][i]}条`,
+    section: '', text: `这是第${i + 1}条正文`,
+  }))
+  const found = locateDocumentChunks(chunks, { article_no: '第6条', offset: 0, limit: 2 })
+  assert.equal(found.ok, true)
+  assert.equal(found.start, 5)
+  assert.equal(found.chunks[0].article_no, '第六条')
+  assert.equal(found.chunks[1].article_no, '第七条')
+  assert.equal(found.next_offset, 7)
+  const missing = locateDocumentChunks(chunks, { article_no: '第九条', offset: 0, limit: 2 })
+  assert.equal(missing.ok, false)
+  assert.equal(missing.reason, 'article_not_found')
+  assert.match(missing.available.join(','), /第一条/)
+  const paged = locateDocumentChunks(chunks, { article_no: '', offset: 2, limit: 2 })
+  assert.equal(paged.start, 2)
+  assert.equal(paged.next_offset, 4)
+  assert.equal(locateDocumentChunks(chunks, { article_no: '', offset: 99, limit: 2 }).reason, 'offset_out_of_range')
+})
+
+test('read result carries type, date, doc metadata and continues with next_offset', () => {
+  const chunks = Array.from({ length: 8 }, (_, i) => ({
+    chunk_id: `chunk-${i + 1}`, ordinal: i + 1, article_no: `第${['一', '二', '三', '四', '五', '六', '七', '八'][i]}条`,
+    section: '', text: `这是第${i + 1}条正文`,
+  }))
+  const document = { ...policy, doc_id: 'policy:10-12', metadata: policy.metadata }
+  const out = formatDocumentResult({ document, chunks }, { article_no: '第六条', offset: 0, limit: 2 })
+  assert.equal(out.status, 'ok')
+  assert.equal(out.title, '请销假管理办法（试行）')
+  assert.match(out.resultText, /类型：正式制度（现行有效）/)
+  assert.match(out.resultText, /发布日期：2020-06-01/)
+  assert.match(out.resultText, /来源：学校规章制度原文入口/)
+  assert.match(out.resultText, /第六条/)
+  assert.match(out.resultText, /第七条/)
+  assert.match(out.resultText, /offset=7, limit=2/)
+  assert.equal(out.resultText.includes('这是第1条正文'), false)
+  const missing = formatDocumentResult({ document, chunks }, { article_no: '第九条', offset: 0, limit: 2 })
+  assert.equal(missing.status, 'not_found')
+  assert.match(missing.resultText, /本文可用条号：第一条、第二条/)
+})
+
+const response = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {
+  status, headers: { 'content-type': 'application/json', ...headers },
+})
+
+test('service retries a 503 once within budget and returns results on success', async () => {
+  let calls = 0
+  const sleeps = []
+  const urls = []
+  const service = createKnowledgeService({
+    baseURL: 'https://jdwork.cppu.edu.cn/knowledge',
+    sleep: async ms => { sleeps.push(ms) },
+    fetchImpl: async (url, init) => {
+      calls += 1
+      urls.push(String(url))
+      assert.equal(init.method, 'GET')
+      return calls === 1
+        ? response({ error: 'server_busy' }, 503, { 'retry-after': '1' })
+        : response(searchData([policy]))
+    },
+  })
+  const result = await service.search({ query: '住院 请假', scope: 'policy' })
+  assert.equal(result.status, 'ok')
+  assert.equal(calls, 2)
+  assert.deepEqual(sleeps, [1000])
+  assert.match(urls[0], /dedupe=1/)
+  assert.match(urls[0], /content_type=policy/)
+})
+
+test('service gives honest busy/timeout/unavailable outcomes and does not hang', async () => {
+  let calls = 0
+  const service = createKnowledgeService({
+    baseURL: 'https://jdwork.cppu.edu.cn/knowledge', sleep: async () => {},
+    fetchImpl: async () => { calls += 1; return response({ error: 'server_busy' }, 503, { 'retry-after': '1' }) },
+  })
+  const busy = await service.search({ query: 'x' })
+  assert.equal(calls, 2)
+  assert.equal(busy.status, 'busy')
+  assert.match(busy.resultText, /当前繁忙（503）/)
+  assert.equal(busy.resultText.includes('没有检索结果'), true)
+
+  const timeout = await createKnowledgeService({
+    baseURL: 'https://jdwork.cppu.edu.cn/knowledge', searchTimeoutMs: 25,
+    fetchImpl: (_url, init) => new Promise((_resolve, reject) => {
+      init.signal.addEventListener('abort', () => reject(Object.assign(new Error('aborted'), { name: 'AbortError' })))
+    }),
+  }).search({ query: 'x' })
+  assert.equal(timeout.status, 'timeout')
+  assert.match(timeout.resultText, /超时/)
+})
+
+test('service validates empty query before calling fetch and propagates 404 as not_found for read', async () => {
+  let used = 0
+  const service = createKnowledgeService({
+    baseURL: 'https://jdwork.cppu.edu.cn/knowledge',
+    fetchImpl: async () => { used += 1; return response({ error: 'not_found' }, 404) },
+  })
+  const invalid = await service.search({ query: '', sort: 'relevance' })
+  assert.equal(invalid.status, 'invalid')
+  assert.equal(used, 0)
+  const missing = await service.read({ doc_id: 'policy:nope' })
+  assert.equal(missing.status, 'not_found')
+  assert.equal(used, 1)
+})
+
+test('edition distribution exposes only the new knowledge tools and new skill name', async () => {
+  const distribution = JSON.parse(await readFile(new URL('../distribution.json', import.meta.url), 'utf8'))
+  const plugin = distribution.plugins.find(item => item.id === 'cppu-knowledge-search')
+  assert.ok(plugin)
+  assert.equal(plugin.source, 'edition/plugins/tool-cppu-knowledge-search')
+  assert.equal(plugin.name, '@cppu/dsh-tool-knowledge-search')
+  assert.equal(plugin.config.baseURL, 'https://jdwork.cppu.edu.cn/knowledge')
+  assert.equal(distribution.plugins.some(item => item.id === 'cppu-policy-search'), false)
+  const skill = distribution.skills.find(item => item.name === 'cppu-knowledge-search')
+  assert.ok(skill)
+  assert.equal(skill.source, 'edition/skills/cppu-knowledge-search')
+  assert.equal(distribution.skills.some(item => item.name === 'policy-search'), false)
+})

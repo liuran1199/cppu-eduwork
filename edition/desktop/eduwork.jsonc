@@ -110,8 +110,8 @@
       "min_rollout_idle_hours": 6,
       "max_records": 400
     },
-    "cppu-policy-search": {
-      "baseURL": "https://jdwork.cppu.edu.cn/policy"
+    "cppu-knowledge-search": {
+      "baseURL": "https://jdwork.cppu.edu.cn/knowledge"
     },
     "cppu-data-query": {
       "oidcProfileId": "cppu-ai",
