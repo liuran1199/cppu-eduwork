@@ -269,4 +269,5 @@ test('edition distribution keeps the legacy plugin id for existing config while 
   const skillText = await readFile(new URL('../skills/cppu-knowledge-search/SKILL.md', import.meta.url), 'utf8')
   assert.match(skillText, /可点击的 Markdown 链接/)
   assert.match(skillText, /火星殖民地招生简章/)
+  assert.match(skillText, /^description:.*招生简章/m)
 })
