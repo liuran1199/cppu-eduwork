@@ -6,7 +6,7 @@ export const MAX_LIMIT = 10
 export const READ_DEFAULT_LIMIT = 4
 export const READ_MAX_LIMIT = 8
 
-const SCOPES = new Set(['all', 'policy', 'notice', 'news'])
+const SCOPES = new Set(['all', 'policy', 'notice', 'news', 'guide', 'info'])
 const SORT_MODES = new Set(['relevance', 'recent'])
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 
@@ -15,6 +15,8 @@ const SCOPE_LABEL = {
   policy: '正式制度',
   notice: '通知公告',
   news: '官网新闻',
+  guide: '一网通办办事指南',
+  info: '官网信息',
 }
 
 const POLICY_SOURCE_NOTE = '学校规章制度原文入口（学校规章制度栏目，需微信或企业微信授权；栏目入口，不是单篇原文链接）'
@@ -61,6 +63,8 @@ function typeLabel(item) {
   }
   if (kind === 'notice') return '通知公告（非现行制度，不能作为制度依据）'
   if (kind === 'news') return '官网新闻（非现行制度，不能作为制度依据）'
+  if (kind === 'guide') return '一网通办办事指南（需登录统一身份认证，不能作为制度条文）'
+  if (kind === 'info') return '官网信息（非制度依据）'
   return '未分类信息（不能作为制度依据）'
 }
 
@@ -83,6 +87,25 @@ function sourceLines(item) {
     const page = meta.source_page === undefined || meta.source_page === null ? '' : String(meta.source_page)
     if (pdf !== '' || page !== '') {
       lines.push(`出处：${[pdf, page === '' ? '' : `第${page}页`].filter(Boolean).join('，')}`)
+    }
+  } else if (kind === 'guide') {
+    const department = text(meta.department)
+    const serviceType = text(meta.service_type)
+    const audience = text(meta.audience)
+    const category = text(item.category) || text(meta.service_category)
+    if (department !== '') lines.push(`办理单位：${department}`)
+    if (serviceType !== '' || audience !== '') {
+      lines.push([serviceType === '' ? '' : `事项类型：${serviceType}`, audience === '' ? '' : `适用对象：${audience}`].filter(Boolean).join(' ｜ '))
+    }
+    if (category !== '') lines.push(`事项分类：${category}`)
+    const exported = text(meta.exported_at)
+    lines.push(`指南来源：一网通办办事指南${exported === '' ? '' : `（${exported} 导出快照）`}`)
+    lines.push('访问提示：需登录学校统一身份认证后访问；知识中心不代登录、不读取登录后页面，服务对象、流程与材料以平台当前页面为准。')
+    if (typeof item.url === 'string' && item.url !== '') lines.push(`官方直达链接（需登录）：${item.url}`)
+    else lines.push('该事项暂无可用的官方直达链接，请到一网通办平台（https://service.cppu.edu.cn）搜索该事项。')
+    const accessNote = text(meta.access_note)
+    if (accessNote !== '' && accessNote !== '需登录学校统一身份认证后访问；服务对象、流程与材料以平台当前页面为准。') {
+      lines.push(`访问说明：${accessNote}`)
     }
   } else {
     const unit = text(meta.unit)
@@ -152,7 +175,7 @@ export function normalizeSearchArgs(raw = {}) {
   const before = text(input.before) === '' ? null : text(input.before)
   const limit = integer(input.limit, DEFAULT_LIMIT, 1, MAX_LIMIT)
 
-  if (!SCOPES.has(scope)) return { error: 'scope 只能是 all、policy、notice 或 news' }
+  if (!SCOPES.has(scope)) return { error: 'scope 只能是 all、policy、notice、news、guide 或 info' }
   if (!SORT_MODES.has(sort)) return { error: 'sort 只能是 relevance 或 recent' }
   if (after !== null && !validDate(after)) return { error: 'after 必须是有效的 YYYY-MM-DD 日期' }
   if (before !== null && !validDate(before)) return { error: 'before 必须是有效的 YYYY-MM-DD 日期' }

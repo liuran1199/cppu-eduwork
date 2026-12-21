@@ -33,6 +33,17 @@ const news = {
   source_id: 'cppu-www', category: '警大要闻', content_type: 'news', validity: '',
   metadata: { column: '警大要闻', unit: '科研处' },
 }
+const guide = {
+  chunk_id: 'guide-chunk', doc_id: 'guide:176', title: '访客进校申请', article_no: '', section: '',
+  text: '访客进校申请流程：由接待单位提交申请并经审批。',
+  doc_no: '', published_at: '', url: 'https://service.cppu.edu.cn/fe/taskCenter/matterApplication?app_id=176&platform_id=23',
+  source_id: 'cppu-service', category: '校园安全', content_type: 'guide', validity: '',
+  metadata: {
+    department: '警令保卫处', service_type: '流程事项', audience: '访客', exported_at: '2026-10-15',
+    requires_login: true, access_note: '需登录学校统一身份认证后访问；服务对象、流程与材料以平台当前页面为准。',
+    original_url: 'https://service.cppu.edu.cn/fe/taskCenter/matterApplication?app_id=176&platform_id=23',
+  },
+}
 const dataAsOf = {
   website_latest_published_at: '2026-12-18', policy_validity_confirmed_at: '2026-12-21',
   policy_count: 186,
@@ -106,6 +117,36 @@ test('search result text separates policy, notice and news and keeps citation fi
   assert.match(out.resultText, /发布单位：科研处/)
   assert.match(out.resultText, /数据说明：官网内容为截至 2026-12-18 的静态快照/)
   assert.doesNotMatch(out.resultText, /0\.991234|rerank_score|\brrf\b/)
+})
+
+test('guide and info scopes are accepted and rendered with login/no-regulation boundaries', () => {
+  assert.equal(normalizeSearchArgs({ query: '访客进校', scope: 'guide' }).value.scope, 'guide')
+  assert.equal(normalizeSearchArgs({ query: '学校简介', scope: 'info' }).value.scope, 'info')
+  const guideUrl = new URL(buildSearchURL('https://jdwork.cppu.edu.cn/knowledge', {
+    ...searchArgs, query: '访客进校', scope: 'guide',
+  }))
+  assert.equal(guideUrl.searchParams.get('content_type'), 'guide')
+  const out = formatSearchResult(searchData([guide], { content_type: 'guide' }), {
+    ...searchArgs, query: '访客进校', scope: 'guide',
+  })
+  assert.match(out.resultText, /类型：一网通办办事指南（需登录统一身份认证，不能作为制度条文）/)
+  assert.match(out.resultText, /办理单位：警令保卫处/)
+  assert.match(out.resultText, /事项类型：流程事项/)
+  assert.match(out.resultText, /适用对象：访客/)
+  assert.match(out.resultText, /指南来源：一网通办办事指南（2026-10-15 导出快照）/)
+  assert.match(out.resultText, /知识中心不代登录、不读取登录后页面/)
+  assert.match(out.resultText, /官方直达链接（需登录）：https:\/\/service\.cppu\.edu\.cn/)
+
+  const noLink = formatSearchResult(searchData([{ ...guide, url: '' }], { content_type: 'guide' }), {
+    ...searchArgs, query: '人像照片采集', scope: 'guide',
+  })
+  assert.match(noLink.resultText, /该事项暂无可用的官方直达链接/)
+  assert.equal(noLink.resultText.includes('matterApplication'), false)
+
+  const infoOut = formatSearchResult(searchData([{ ...guide, doc_id: 'web:info-intro', content_type: 'info', title: '学校简介' }], { content_type: 'info' }), {
+    ...searchArgs, query: '学校简介', scope: 'info',
+  })
+  assert.match(infoOut.resultText, /类型：官网信息（非制度依据）/)
 })
 
 test('search dedupes by doc_id, keeps order and reports degraded separately', () => {
@@ -270,4 +311,5 @@ test('edition distribution keeps the legacy plugin id for existing config while 
   assert.match(skillText, /可点击的 Markdown 链接/)
   assert.match(skillText, /火星殖民地招生简章/)
   assert.match(skillText, /^description:.*招生简章/m)
+  assert.match(skillText, /一网通办办事指南/)
 })

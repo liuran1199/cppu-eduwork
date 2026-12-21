@@ -6,7 +6,7 @@ import {
 export const name = 'tool-cppu-knowledge-search'
 export const inject = ['tools']
 
-const SCOPE_LABELS = { policy: '正式制度', notice: '通知公告', news: '官网新闻' }
+const SCOPE_LABELS = { policy: '正式制度', notice: '通知公告', news: '官网新闻', guide: '办事指南', info: '官网信息' }
 
 function clip(value, max = 36) {
   const text = typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : ''
@@ -71,7 +71,7 @@ export function apply(ctx, config = {}) {
   ctx.tools.register(defineTool({
     name: 'cppu_knowledge_search',
     description:
-      '检索 CPPU 知识中心：正式制度、通知公告、官网新闻、招生简章、招聘、报名等公开信息。返回原文片段、条款号、文号、发布日期、发文单位及可点来源。回答学校规定、政策、办事流程，或学校通知公告、活动、会议、官网新闻、招生简章、招聘、报名等公开信息时，先调用本工具；不要凭记忆回答校内信息。',
+      '检索 CPPU 知识中心：正式制度、通知公告、官网新闻、学校官网信息、一网通办办事指南、招生简章、招聘、报名等公开信息。返回原文片段、条款号、文号、发布日期、发文单位及可点来源。回答学校规定、政策、办事流程，或学校通知公告、活动、会议、官网新闻、招生简章、招聘、报名，以及“怎么办/要什么材料/到哪办”等办事指南时，先调用本工具；不要凭记忆回答校内信息。',
     parameters: {
       query: {
         type: 'string',
@@ -79,8 +79,8 @@ export function apply(ctx, config = {}) {
       },
       scope: {
         type: 'string',
-        enum: ['all', 'policy', 'notice', 'news'],
-        description: '检索范围：all 全部（默认）、policy 正式制度、notice 通知公告、news 官网新闻。不确定先用 all。',
+        enum: ['all', 'policy', 'notice', 'news', 'guide', 'info'],
+        description: '检索范围：all 全部（默认）、policy 正式制度、notice 通知公告、news 官网新闻、guide 一网通办办事指南（办事流程/材料）、info 官网信息。不确定先用 all。',
       },
       sort: {
         type: 'string',
