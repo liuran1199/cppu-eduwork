@@ -266,4 +266,7 @@ test('edition distribution keeps the legacy plugin id for existing config while 
   const desktopConfig = await readFile(new URL('../desktop/eduwork.jsonc', import.meta.url), 'utf8')
   assert.match(desktopConfig, /"cppu-policy-search": \{\s*"baseURL": "https:\/\/jdwork\.cppu\.edu\.cn\/knowledge"/)
   assert.equal(desktopConfig.includes('"cppu-knowledge-search": {'), false)
+  const skillText = await readFile(new URL('../skills/cppu-knowledge-search/SKILL.md', import.meta.url), 'utf8')
+  assert.match(skillText, /可点击的 Markdown 链接/)
+  assert.match(skillText, /火星殖民地招生简章/)
 })
