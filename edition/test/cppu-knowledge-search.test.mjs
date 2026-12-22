@@ -44,12 +44,22 @@ const guide = {
     original_url: 'https://service.cppu.edu.cn/fe/taskCenter/matterApplication?app_id=176&platform_id=23',
   },
 }
+const wechat = {
+  chunk_id: 'wechat-chunk', doc_id: 'wechat:slug-TestArticle', title: '警大官微推文',
+  article_no: '', section: '', text: '学校官方微信公众号发布的校园活动报道。',
+  doc_no: '', published_at: '2026-12-20', url: 'https://mp.weixin.qq.com/s/TestArticle',
+  source_id: 'cppu-wechat', category: '官方微信公众号', content_type: 'news', validity: '',
+  metadata: {
+    account: '中国人民警察大学',
+    access_note: '公开的学校官方微信公众号文章；内容属官方宣传信息，不是制度、通知或办事依据，以微信原文为准。',
+  },
+}
 const dataAsOf = {
   website_latest_published_at: '2026-12-18', policy_validity_confirmed_at: '2026-12-21',
   policy_count: 186,
   note: '官网内容为截至 2026-12-18 的静态快照；制度 186 篇于 2026-12-21 确认为现行有效。',
 }
-const searchArgs = { query: '住院 请假', scope: 'policy', sort: 'relevance', after: null, before: null, limit: 6 }
+const searchArgs = { query: '住院 请假', scope: 'policy', sort: 'relevance', after: null, before: null, limit: 6, source: null }
 const searchData = (results, extra = {}) => ({
   query: searchArgs.query, mode: 'hybrid', rerank: true, dedupe: true, sort: 'relevance',
   source: null, content_type: 'policy', after: null, before: null, data_as_of: dataAsOf,
@@ -58,7 +68,7 @@ const searchData = (results, extra = {}) => ({
 
 test('normalizeSearchArgs validates scope, sort and dates; recent may list without a query', () => {
   assert.deepEqual(normalizeSearchArgs({ query: '  本科生 请假  ' }), {
-    value: { query: '本科生 请假', scope: 'all', sort: 'relevance', after: null, before: null, limit: 6 },
+    value: { query: '本科生 请假', scope: 'all', sort: 'relevance', after: null, before: null, limit: 6, source: null },
   })
   assert.equal(normalizeSearchArgs({ query: 'x', limit: 99 }).value.limit, 10)
   assert.equal(normalizeSearchArgs({ query: 'x', limit: 0 }).value.limit, 1)
@@ -68,6 +78,7 @@ test('normalizeSearchArgs validates scope, sort and dates; recent may list witho
   assert.ok(normalizeSearchArgs({ query: 'x', sort: 'newest' }).error)
   assert.ok(normalizeSearchArgs({ query: 'x', after: '2026-02-30' }).error)
   assert.ok(normalizeSearchArgs({ query: 'x', after: '2026-12-02', before: '2026-12-01' }).error)
+  assert.ok(normalizeSearchArgs({ query: 'x', source: 'not-a-source' }).error)
 })
 
 test('buildSearchURL maps tool args to the verified knowledge-center contract', () => {
@@ -147,6 +158,26 @@ test('guide and info scopes are accepted and rendered with login/no-regulation b
     ...searchArgs, query: '学校简介', scope: 'info',
   })
   assert.match(infoOut.resultText, /类型：官网信息（非制度依据）/)
+})
+
+test('official WeChat news is labeled as official publicity, not website news or regulation, and source filter is passed', () => {
+  const normalized = normalizeSearchArgs({ query: '', scope: 'news', sort: 'recent', source: 'cppu-wechat' })
+  assert.equal(normalized.value.source, 'cppu-wechat')
+  const url = new URL(buildSearchURL('https://jdwork.cppu.edu.cn/knowledge', normalized.value))
+  assert.equal(url.searchParams.get('content_type'), 'news')
+  assert.equal(url.searchParams.get('source'), 'cppu-wechat')
+  const out = formatSearchResult(searchData([wechat], { content_type: 'news' }), normalized.value)
+  assert.match(out.resultText, /类型：学校官微（官方宣传信息，非现行制度，不能作为制度依据）/)
+  assert.match(out.resultText, /来源：官方微信公众号「中国人民警察大学」/)
+  assert.match(out.resultText, /微信原文链接：https:\/\/mp\.weixin\.qq\.com\/s\/TestArticle/)
+  assert.match(out.resultText, /官方宣传信息，不是制度、通知或办事依据/)
+  assert.match(out.resultText, /来源筛选：学校官方微信公众号/)
+  assert.doesNotMatch(out.resultText, /类型：官网新闻/)
+  const website = formatSearchResult(searchData([news], { content_type: 'news' }), {
+    ...searchArgs, query: '', scope: 'news', sort: 'recent', source: 'cppu-www',
+  })
+  assert.match(website.resultText, /来源筛选：学校官网/)
+  assert.match(website.resultText, /类型：官网新闻/)
 })
 
 test('search dedupes by doc_id, keeps order and reports degraded separately', () => {
@@ -312,4 +343,5 @@ test('edition distribution keeps the legacy plugin id for existing config while 
   assert.match(skillText, /火星殖民地招生简章/)
   assert.match(skillText, /^description:.*招生简章/m)
   assert.match(skillText, /一网通办办事指南/)
+  assert.match(skillText, /学校官方微信公众号文章/)
 })

@@ -7,6 +7,7 @@ export const READ_DEFAULT_LIMIT = 4
 export const READ_MAX_LIMIT = 8
 
 const SCOPES = new Set(['all', 'policy', 'notice', 'news', 'guide', 'info'])
+const SOURCES = new Set(['cppu-www', 'cppu-wechat', 'cppu-service', 'policy-legacy'])
 const SORT_MODES = new Set(['relevance', 'recent'])
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 
@@ -14,9 +15,16 @@ const SCOPE_LABEL = {
   all: '全部来源',
   policy: '正式制度',
   notice: '通知公告',
-  news: '官网新闻',
+  news: '官网新闻与学校官微',
   guide: '一网通办办事指南',
   info: '官网信息',
+}
+
+const SOURCE_LABEL = {
+  'cppu-www': '学校官网',
+  'cppu-wechat': '学校官方微信公众号',
+  'cppu-service': '一网通办',
+  'policy-legacy': '正式制度库',
 }
 
 const POLICY_SOURCE_NOTE = '学校规章制度原文入口（学校规章制度栏目，需微信或企业微信授权；栏目入口，不是单篇原文链接）'
@@ -62,6 +70,9 @@ function typeLabel(item) {
     return `正式制度${text(item.validity) === 'current' ? '（现行有效）' : ''}`
   }
   if (kind === 'notice') return '通知公告（非现行制度，不能作为制度依据）'
+  if (kind === 'news' && text(item.source_id) === 'cppu-wechat') {
+    return '学校官微（官方宣传信息，非现行制度，不能作为制度依据）'
+  }
   if (kind === 'news') return '官网新闻（非现行制度，不能作为制度依据）'
   if (kind === 'guide') return '一网通办办事指南（需登录统一身份认证，不能作为制度条文）'
   if (kind === 'info') return '官网信息（非制度依据）'
@@ -107,6 +118,14 @@ function sourceLines(item) {
     if (accessNote !== '' && accessNote !== '需登录学校统一身份认证后访问；服务对象、流程与材料以平台当前页面为准。') {
       lines.push(`访问说明：${accessNote}`)
     }
+  } else if (kind === 'news' && text(item.source_id) === 'cppu-wechat') {
+    const account = text(meta.account) || '学校官方微信公众号'
+    lines.push(`来源：官方微信公众号「${account}」`)
+    const category = text(item.category) || text(meta.column)
+    if (category !== '') lines.push(`栏目：${category}`)
+    if (typeof item.url === 'string' && item.url !== '') lines.push(`微信原文链接：${item.url}`)
+    const accessNote = text(meta.access_note)
+    if (accessNote !== '') lines.push(`说明：${accessNote}`)
   } else {
     const unit = text(meta.unit)
     const category = text(item.category) || text(meta.column)
@@ -174,8 +193,10 @@ export function normalizeSearchArgs(raw = {}) {
   const after = text(input.after) === '' ? null : text(input.after)
   const before = text(input.before) === '' ? null : text(input.before)
   const limit = integer(input.limit, DEFAULT_LIMIT, 1, MAX_LIMIT)
+  const source = text(input.source) === '' ? null : text(input.source)
 
   if (!SCOPES.has(scope)) return { error: 'scope 只能是 all、policy、notice、news、guide 或 info' }
+  if (source !== null && !SOURCES.has(source)) return { error: 'source 只能是 cppu-www、cppu-wechat、cppu-service 或 policy-legacy' }
   if (!SORT_MODES.has(sort)) return { error: 'sort 只能是 relevance 或 recent' }
   if (after !== null && !validDate(after)) return { error: 'after 必须是有效的 YYYY-MM-DD 日期' }
   if (before !== null && !validDate(before)) return { error: 'before 必须是有效的 YYYY-MM-DD 日期' }
@@ -183,7 +204,7 @@ export function normalizeSearchArgs(raw = {}) {
   if (query === '' && sort !== 'recent') {
     return { error: 'query 不能为空；只有 sort=recent 时可以不填 query，按日期列出最近内容' }
   }
-  return { value: { query, scope, sort, after, before, limit } }
+  return { value: { query, scope, sort, after, before, limit, source } }
 }
 
 export function buildSearchURL(baseURL, input) {
@@ -195,6 +216,7 @@ export function buildSearchURL(baseURL, input) {
   if (input.sort === 'recent') url.searchParams.set('sort', 'recent')
   if (input.after !== null) url.searchParams.set('after', input.after)
   if (input.before !== null) url.searchParams.set('before', input.before)
+  if (input.source) url.searchParams.set('source', input.source)
   return url.href
 }
 
@@ -237,6 +259,7 @@ export function formatSearchResult(data, args) {
   const scope = text(source.content_type) || args.scope
   const sort = text(source.sort) || args.sort
   lines.push(`范围：${SCOPE_LABEL[scope] ?? SCOPE_LABEL.all} ｜ 排序：${sort === 'recent' ? '按发布日期新→旧' : '相关度'}`)
+  if (args.source) lines.push(`来源筛选：${SOURCE_LABEL[args.source] ?? args.source}`)
   if (args.query !== '') lines.push(`查询：${args.query}`)
   else if (sort === 'recent') lines.push('查询：（未提供，按过滤范围内的发布日期列出最近内容）')
   if (degraded) lines.push(`注意：本次检索降级（${degradedDescription(source)}），结果可能不完整。`)
