@@ -4,12 +4,16 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-17T00:07:55.268Z",
-  "fileSetSHA256": "4bc920bd5f1a2402cd5481c0c2d131faa9115e1211f8cb50a72d4ab5580b5d25",
+  "createdAt": "2026-12-24T01:01:20.089Z",
+  "fileSetSHA256": "6c7107237d284d17038e471696a85f47d2f5bf15f4c3bf4f2354ace5469b684c",
   "files": [
     {
       "path": ".gitattributes",
       "sha256": "d6a4cdab5a97ba3f0e301a3e3ea69588ad572544f9c435ad86ac8fe2cfa80953"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/pet-submission.yml",
+      "sha256": "765b1fa492b915e3ee736005fe98f3ad0ab8c45b331c3a274058eb2fb4994a48"
     },
     {
       "path": ".github/scripts/__pycache__/extract-delta-base.cpython-312.pyc",
@@ -37,223 +41,19 @@
     },
     {
       "path": "core.lock.json",
-      "sha256": "b9252e254fcdfddbd05eb639e7a63df5749de12b3b2338240f260697bd5bfeb5"
+      "sha256": "e6b86cc9cb6610b08df1621755df28f66ef4dfea5231a0a10ae6386c6ebfe8b4"
     },
     {
       "path": "docs/BUILD.md",
-      "sha256": "93622751bd82bffd1623274b5fd395d921637342ff1d9d246ff893a5502109f5"
+      "sha256": "1708f2037fef6afb6bb1b95f3a900af43df17a1de54e143f13354d36c76bfb86"
     },
     {
-      "path": "docs/DECISION_EN.md",
-      "sha256": "666caac1b3ea52138ac8b848fd2d987a576bc48dd55662661f942f29dd90f864"
-    },
-    {
-      "path": "docs/DECISION.md",
-      "sha256": "413492385b7224a392a76a09da6c0e1af2b9154783e9a87ad6d7e24039d9bafb"
-    },
-    {
-      "path": "docs/images/quiz.png",
-      "sha256": "59a31359e01331b881b4d173b0ddac8ebf6d1672e2eeadb302e1e54150bd2b0e"
-    },
-    {
-      "path": "docs/images/README_EN.md",
-      "sha256": "97b1ba1fb0b95c48cfa012bbe57c66fde977f8cf20fbb2592ea15a39d8f107d1"
-    },
-    {
-      "path": "docs/images/readme-hero-en.svg",
-      "sha256": "d7566258c5c148f08c2b5245e117b58ccab2f62bb34e990c5efc078c7c4364bf"
-    },
-    {
-      "path": "docs/images/readme-hero.svg",
-      "sha256": "21e963685f809b87c7a638aafd0e0666c781d703d23df8a3eca7b31dcdd12264"
-    },
-    {
-      "path": "docs/images/README.md",
-      "sha256": "9f4bce4078a7d24b01e5671b2c49c2d391807a93ece465352798f824d6fd4ffe"
-    },
-    {
-      "path": "docs/images/school-model.png",
-      "sha256": "33aa50fdbcefbacb689d05283901d980065426cff0492a1ba8076539c5b06545"
-    },
-    {
-      "path": "docs/images/school-services.png",
-      "sha256": "e592be04b20ffb34d1e14a051886dd3d6e513853fb68cbecd8342cda7b2a4607"
-    },
-    {
-      "path": "docs/images/studio.png",
-      "sha256": "38b1c906ca3e9f3eb36f880b1456e2bf70dc418b34debc02dfb7a5ddd526a3f5"
-    },
-    {
-      "path": "docs/images/workspace.png",
-      "sha256": "294783088c45fdce11ed6125557b9291e019b39d9e1977c4de4296cb95229866"
-    },
-    {
-      "path": "docs/MACOS-SIGNING.md",
-      "sha256": "b50893f681ae4c5b668b4f9c630010ccf6079301942ec0d583470341ea997f43"
-    },
-    {
-      "path": "docs/MUSIC.md",
-      "sha256": "1510716df3ed032ba6d62dd329355b382cc165abe040c1e2f2382c371898b1a5"
-    },
-    {
-      "path": "docs/OSS_UPDATES.md",
-      "sha256": "9c2cce8dfec01642ae23221ec1601a6bdb851ba1abc17a0e25677804896dd6d8"
-    },
-    {
-      "path": "docs/releases/0.3.5.md",
-      "sha256": "9406f215b0a0e58dbde1eac4ff3703ad67ce24300f4b542e73b285e9ff66cff4"
-    },
-    {
-      "path": "docs/releases/0.3.6-dev.20260917.1.md",
-      "sha256": "443a20dbd4288d1d6eb8110572054a6de0345df9ea29881a5c55629eb7581d3a"
-    },
-    {
-      "path": "docs/releases/0.3.6-dev.20260917.2.md",
-      "sha256": "d1ab5c451b37d69253c4ad05e9ee454cd2287907541f576cc11c8f6254281a27"
-    },
-    {
-      "path": "docs/releases/0.3.6-dev.20260920.1.md",
-      "sha256": "f9b76cc916b6443f71a93fda4ca77980e0203ec3b7e73a112e116fe40a98d6f8"
-    },
-    {
-      "path": "docs/releases/0.3.6-dev.20260920.2.md",
-      "sha256": "f9b76cc916b6443f71a93fda4ca77980e0203ec3b7e73a112e116fe40a98d6f8"
-    },
-    {
-      "path": "docs/releases/0.3.6-dev.20260921.1.md",
-      "sha256": "68ea37afc557d8607b50fcfaaff6fc93bcc753834f25cf537d94d96fc961a84e"
-    },
-    {
-      "path": "docs/releases/0.3.6-dev.20260921.2.md",
-      "sha256": "3988b639ecb3fcea7498c29b7f69112a959e2c23bb8e7c1d44a5e7132817d866"
-    },
-    {
-      "path": "docs/releases/0.3.6-dev.20260927.1.md",
-      "sha256": "01820a26b27633735af130561dc26288c4bb1f340e7e475bd963679ae71f009f"
-    },
-    {
-      "path": "docs/releases/0.3.6-dev.20260928.2.md",
-      "sha256": "4ecb2b5eebd3ce5bfaa64cbc2406f59670db378de094a7c16d637789d2fe557a"
-    },
-    {
-      "path": "docs/releases/0.4.0-alpha.1.md",
-      "sha256": "b7654a94fb1ae6d6a3d84640abe972559f6bcc109abd80e38dfb00e1f7b3ce76"
-    },
-    {
-      "path": "docs/releases/0.4.0-alpha.2.md",
-      "sha256": "cb314a0e44127bdee58ec4958cde8cbaf5b12268e1beb2876bdbcb74e4239eaa"
-    },
-    {
-      "path": "docs/releases/0.4.0-alpha.4.md",
-      "sha256": "57d73da87161e8dd2db4d8662c4c4763e49cbde525f2a150aa69541abbfd5ba3"
-    },
-    {
-      "path": "docs/releases/0.4.1.md",
-      "sha256": "dd2aab86b2e01218122fe1918ff8a77c5490a33f4c711f86ece3db5bc9e44b59"
-    },
-    {
-      "path": "docs/releases/0.4.10.md",
-      "sha256": "dee9dadc91ff5945248aea5df76a7e4abc01e5f47c10025a28d21401cc3af24e"
-    },
-    {
-      "path": "docs/releases/0.4.11.md",
-      "sha256": "910e11cb80cef558611e41d13e884c75e6d972c7525090c035968762ca89cfff"
-    },
-    {
-      "path": "docs/releases/0.4.12.md",
-      "sha256": "181d6b0e436b1b0f4ddfa0235635708f2be64a66f03b704bb97596a7f6be96b0"
-    },
-    {
-      "path": "docs/releases/0.4.13.md",
-      "sha256": "738393b47522da15f83907b742f794bcb21e1af5a6d5c6a7d26e0d136e7e7d0f"
-    },
-    {
-      "path": "docs/releases/0.4.14-dev.20261115.1.md",
-      "sha256": "44371ab73d057a4ce83461f8b455fe06abc6630ececd38e0c9cbb6a2feda7531"
-    },
-    {
-      "path": "docs/releases/0.4.14-dev.20261116.1.md",
-      "sha256": "4817b8dbdc8d882afa49ad57d55370f82975bb7462e768fcb1b157b474476f38"
-    },
-    {
-      "path": "docs/releases/0.4.14-dev.20261116.2.md",
-      "sha256": "c0fa679292e59e7cc40bdf7d3d220730241c37a727057a39ee74ee1c84aae1ea"
-    },
-    {
-      "path": "docs/releases/0.4.14.md",
-      "sha256": "9af68cf069f2375b3298a8f23b25850e46582541d35a9c46cfa3becc12290b8a"
-    },
-    {
-      "path": "docs/releases/0.4.15-dev.20261130.1.md",
-      "sha256": "6f345f2dc86be17e0a54165db1668930fbe60910f60fc132cc3d990ffc9bb7cf"
-    },
-    {
-      "path": "docs/releases/0.4.15-dev.20261202.1.md",
-      "sha256": "3c2c283751509c915a096d6598d6ac6fe25f2ab05976919ac547f15656c924d7"
-    },
-    {
-      "path": "docs/releases/0.4.15.md",
-      "sha256": "36a05ee4b071c6a84e61487e502032310affb5918a3f48b3bc2f10802427e961"
-    },
-    {
-      "path": "docs/releases/0.4.16-dev.20261213.1.md",
-      "sha256": "253bae399d87cdeee5ac3a3ebd02ca9807a76bf385db5d55e12fdd8e66ba2cb4"
-    },
-    {
-      "path": "docs/releases/0.4.16-dev.20261213.2.md",
-      "sha256": "910f7f0bd2080d7f75152068b427eebd700e289008e5955cdda5f22fe37a754a"
-    },
-    {
-      "path": "docs/releases/0.4.2.md",
-      "sha256": "acce4644954f121500052c9a531dcf26e8c34dc9bdcbbe1409df5aee4d8a5ec5"
-    },
-    {
-      "path": "docs/releases/0.4.3.md",
-      "sha256": "336e0f1e2e3fd93dcecb8db0253d0e8e21e74216cfd7556c59e1597a175aed8a"
-    },
-    {
-      "path": "docs/releases/0.4.4-dev.20261016.1.md",
-      "sha256": "cdd13e6c417afd6d880024b4952882453f0f94a1e1c0875226fa182a5f32c3f4"
-    },
-    {
-      "path": "docs/releases/0.4.5-dev.20261016.1.md",
-      "sha256": "da786184f87986dba94d262c8762202a45f19100103869084f798633730c88a0"
-    },
-    {
-      "path": "docs/releases/0.4.6-dev.20261017.1.md",
-      "sha256": "abecdea9e8093b2e96f4e02bb0567719a2dbbac51bffdaea695aa9228578a1b7"
-    },
-    {
-      "path": "docs/releases/0.4.6.md",
-      "sha256": "cc6f391472fa32ee130e0f0434877f59d9e60450f13378c049deb7757a97f987"
-    },
-    {
-      "path": "docs/releases/0.4.7.md",
-      "sha256": "0fde27f6e06d14796abec776ff56612a302345b1f1b064d57239d8ac6b945b32"
-    },
-    {
-      "path": "docs/releases/0.4.8.md",
-      "sha256": "6ad5a960539a0d97c0b6f1507d065595406b689acefc4c64e8acb6c807474aea"
-    },
-    {
-      "path": "docs/releases/0.4.9.md",
-      "sha256": "64e9f24dbfd25cc5962e3d58c3c2153c0dad746530aa31f92699c9e1c29daf1f"
-    },
-    {
-      "path": "docs/REMOTE_ACCESS_EN.md",
-      "sha256": "186dac39bef1f8fd2e76bf41a342d85f291ebcb4439308c64f04252742b3097a"
-    },
-    {
-      "path": "docs/REMOTE_ACCESS.md",
-      "sha256": "ac98dda63b057f6c79dfa43203430692830f98ea3554933f4514d021f65e4045"
+      "path": "docs/STATUS.md",
+      "sha256": "e0d1cd0a4a5779193e1529380c7440a60a58aec57bc96307a964eab50ea395c6"
     },
     {
       "path": "docs/USER_GUIDE.md",
-      "sha256": "eacfec64e45071b0c3cd0e29f74e1aa57c5c9a0f66ad647a19bbc2d41f87117b"
-    },
-    {
-      "path": "docs/WINDOWS-SIGNING.md",
-      "sha256": "2f1e53dd073b2c039fb93325347c049d7b75cc97e755ab7fee7cb520607b4ba0"
+      "sha256": "64210e46f547628ca57ecb152abe29ff95f8e999cf8463da02dc23b8470198a2"
     },
     {
       "path": "edition/adapters/browser/build.mjs",
@@ -373,7 +173,7 @@
     },
     {
       "path": "edition/desktop-examples/cppu.jsonc",
-      "sha256": "470decf753d761fa883241fcd3539a03d5e81738c305ae60c2573f4530c26a9b"
+      "sha256": "2d75309785afabe7fd9f5ebaaedbbf1ac661de6c0b2ac12e50e32ce2c43ba6ed"
     },
     {
       "path": "edition/desktop-examples/logo.png",
@@ -381,11 +181,11 @@
     },
     {
       "path": "edition/desktop-examples/README_EN.md",
-      "sha256": "aa849420fcfb8c1ad7285af8bde2fb1ac139572e768060949331191a609ad213"
+      "sha256": "58d22b402c72af723af572d695027a807cead4679c19f51290767eb49dde290b"
     },
     {
       "path": "edition/desktop-examples/README.md",
-      "sha256": "11b45b7f5e70e36fc9a60c9941f0455d2d8c67add735cbc8296ee70846603dc2"
+      "sha256": "6d0515a2a39313dc2c6d4dfd2f3c7b37d776918f63f91186219dd8bcf586817a"
     },
     {
       "path": "edition/desktop/configuration-options.json",
@@ -401,7 +201,7 @@
     },
     {
       "path": "edition/desktop/eduwork.jsonc",
-      "sha256": "6d3e4aaf94124ba28ce0be3113e599c7be44623f264063d91b55b8b3fe85b02a"
+      "sha256": "2e22d3f4c77ae9fdec93cc62275d6e649c85b8353788de6ba3e8763c00f5a0ef"
     },
     {
       "path": "edition/desktop/mac-updates.json",
@@ -421,11 +221,31 @@
     },
     {
       "path": "edition/distribution.json",
-      "sha256": "67ae1f762ab6e5793f0ab4294caaa1da56c8b8ac17350080121c4efe8a6413a3"
+      "sha256": "0fc24e473b1e3f35ca41e8b64b5dedb65e89bce40fe19dd7c9e8bb3ce5a79d63"
     },
     {
       "path": "edition/macos-signing.json",
       "sha256": "3f8922a6f6836dc02742fc9ae46006ec354dd8a4d6bd8a5a80cd5365ce2ac4a5"
+    },
+    {
+      "path": "edition/plugins/calendar-cppu-default/lib/index.js",
+      "sha256": "d9247955923628519fbbf0a4daea78bfc0e247f338fd579f71d5831140b4954d"
+    },
+    {
+      "path": "edition/plugins/calendar-cppu-default/LICENSE",
+      "sha256": "9a5e914d96fb0b993c0bc499477e2123e3030d28635c7c6a74f734c038f04b0b"
+    },
+    {
+      "path": "edition/plugins/calendar-cppu-default/package.json",
+      "sha256": "f31bd2734246e353d98c5c99bd0d4da77b4d916719e122d7a81b144a11093984"
+    },
+    {
+      "path": "edition/plugins/calendar-cppu-default/README_EN.md",
+      "sha256": "d132809f1282ff41ad9ed4e91eda1c6edf1ec0d532556205d5b2c58c9abe3f02"
+    },
+    {
+      "path": "edition/plugins/calendar-cppu-default/README.md",
+      "sha256": "86128c279e1302c75586340e508104a5893b950554a589676254d4898cd255da"
     },
     {
       "path": "edition/plugins/chatecnu-active-heartbeat/lib/client.js",
@@ -490,6 +310,334 @@
     {
       "path": "edition/plugins/chatecnu-active-heartbeat/test/web-backend.test.mjs",
       "sha256": "685be14a7fb8fba0149e52ea640451e7ad353da79670a18107af578f0f7f71bc"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/cordis.patch.yml",
+      "sha256": "2152bca0353b28bf5b8b09ac55d7b0f2dfc3571a60a9cf26b73d779f3a4af668"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/lib/client.js",
+      "sha256": "008d89385e5322f41e30c2f5ee56e281e1c6dcf5540f947109a0e179b9a4d6c2"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/lib/index.js",
+      "sha256": "651e99776bdcd5a4a7a42cb97b312202eb8b640ab964981c6dd89b5f332bda07"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/lib/page/pet-painter.js",
+      "sha256": "f55c35e3a943011ace6c66948d775112f36e2df364645659ac29126c5705cc62"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/lib/page/pet.css",
+      "sha256": "d300f8c38f4cb3657f98c52e6622a69b5a0154a7d8cb0f2d6c5cc54df1ce70d4"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/lib/page/pet.html",
+      "sha256": "923babefba8546425262554febf07996f253d5d7afab418e0db26d2e45e7bebc"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/lib/page/pet.js",
+      "sha256": "b5ac60b2ce48cb83b72ae8912cf358961e36015a540b236abd8c18c43c91e0c2"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/lib/pet-state.js",
+      "sha256": "79a5fd49e710d7221291714a811954fee72963f8325b156464c42cfb8ebd04b3"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/lib/skin-files.js",
+      "sha256": "3803be0984446bc4730b37e5459da5dff941dfedfdf9d4528429fee28db0d3d6"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/lib/skin.js",
+      "sha256": "b4dfca7f228b296ff3afb5ee2b363e3a71a40755b8b695c5d35eb42b7bf945bb"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/lib/typert-schemas.js",
+      "sha256": "7b470afe187c189289f20e976ded1b2f9f4e3765d2c24d195fc758171ef52592"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/lib/typert.host.js",
+      "sha256": "db01718a86334b7f1be357feb15ea8a3326ce0b7077fdffcd0529b061d48a7e8"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/lib/typert.remote-client.js",
+      "sha256": "e20d334aa0a3fa2d8535b578c354f9a291c75ba10d32dfcc6c51a40cf06c428d"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/LICENSE",
+      "sha256": "eb7a1d713eb919b146787629e22e4c975cb701f529a65d4d7e0fcd417558bf1c"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/LICENSE-MIT",
+      "sha256": "dc719b536b8f7a51cd0ffaf928d37146894a3996119cb07d4fb7b67e551882dc"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/LICENSING.md",
+      "sha256": "8809fed3bf592757c079e4365207379331702bf8458a5b125edad562da9c54c7"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/package.json",
+      "sha256": "8e1b864c226de71647e4e8f123ddec84b59173adbdc544ce867ad16017925e3b"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/README_EN.md",
+      "sha256": "d1f8883250224839026755d0ab10d0c7cc3c91a0490660c2155d69965bfb4028"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/README.md",
+      "sha256": "9eb46106c79938f8219e60612f1850de5f58932562a367b2c14592b8e003e0d1"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-bear/attention.svg",
+      "sha256": "84ace8ed14e7d881574287d319e9704add1087802e3deed9ffa62990b35c66af"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-bear/done.svg",
+      "sha256": "e11056a724868bcec61d6fb2f02bb1c75649a08662bbfd8ffa60e5aa59208ee3"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-bear/drag.svg",
+      "sha256": "b35675ad293ff5cd84caa74538c98e328e1b0796ce0a3f0d9e5a01ba0f63cbf2"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-bear/failed.svg",
+      "sha256": "96e5df0df34f2c16359b8eb9006c3010b0bd59e45d3a28c7569d9e845a682fe9"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-bear/greet.svg",
+      "sha256": "3befb0caf4324341ed48b45ab23adacea53fc7d3fbfd763fa4dcbc0e77a7be60"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-bear/idle.svg",
+      "sha256": "203b5467a290e62709ead95bcb35e0cc1c77a7767483bd2d0f198a57df90b8eb"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-bear/peek.svg",
+      "sha256": "d0a2a09a120aa386557ae6b386b4f2c26d996cdc25ddeb4c0b98db9a6b29ea46"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-bear/react.svg",
+      "sha256": "96ece5da0780e2ddf292886b148255e5312f675e4e3c7fce0a724d8665977a90"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-bear/skin.json",
+      "sha256": "7e6fc0b15d709fb8c4cf7621899b01beef0bcf41114cea9413f6ff2340bf8434"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-bear/sleep.svg",
+      "sha256": "6086416aa778ba64b1f7dc208224a0f94257efbbe8e9f7043b1edaa2d0c200ff"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-bear/think.svg",
+      "sha256": "b2d40c0c2a28a5ed862d24d05c1f71c107d8ebc780b750d0632ce35fe113de48"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-owl/attention.svg",
+      "sha256": "da9cc060d882768e90b5abf56c5b642faad382e3237d9b6cb8adcf45fc99bd22"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-owl/done.svg",
+      "sha256": "ec87dcb9eb3f0c0eea3b2f096ebb28fe254df23a4b318efc140fa1990aae71d5"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-owl/drag.svg",
+      "sha256": "11de204e0956bbd067dc04d8ef5c6211a888c88ce48bdf36e6946cfbb2694050"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-owl/failed.svg",
+      "sha256": "9de2560158a21d99ca9fe86fac8cb85abb3fa791c6497fdaccd946d0f1ac1681"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-owl/greet.svg",
+      "sha256": "ca5846cb566efa2de10c0ef1b74165c7d8e0e18e01a9ecdc00636069525f6091"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-owl/idle.svg",
+      "sha256": "a93819aad5ec7135ac96576b1dfc4a95d3d176d4583d0257724f8cd058547bc8"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-owl/peek.svg",
+      "sha256": "203155e217943cbd38a09f785ef7a6f4c2531f2280b0a7ad4a3f75b03bb053a8"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-owl/react.svg",
+      "sha256": "d7ca87b4f1e9c281f7b5905e13c8c6275c3f1ca741b41a23d351e699ce1ccc55"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-owl/skin.json",
+      "sha256": "36c9f0700c666ba4d2c22a5e8f5ad0783ee7130fd8b8b05eac673bc9a979c3ca"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-owl/sleep.svg",
+      "sha256": "1521f3b6c3056d30d00527be2f16e74b11f7e08f68fd782366f57c6f8228f32c"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-owl/think.svg",
+      "sha256": "9c207e461379ca587be5d626121c2217162285ff73998f0e95f08d6699913e1c"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-shield/attention.svg",
+      "sha256": "835580649cc0201df5caaec5b8a86fd2cf4b94debdfa988ee28a7ebc87ccf533"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-shield/done.svg",
+      "sha256": "097f22786e48da42f2f79a2b8c5c3dca0f0a420ec583aba937846470756c2c45"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-shield/drag.svg",
+      "sha256": "0436ac79a7477242cf3835643b05d37666bdc17b20fa7bfc49a9f11e88abb291"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-shield/failed.svg",
+      "sha256": "1da4b9d282fbdc0a86c9400bd13ea241662254cdc6772da78be60a0981264fae"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-shield/greet.svg",
+      "sha256": "1587b50cf5ff31afd7911217e1242ddedaa67454bb1f9b263e781d26c8de45c6"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-shield/idle.svg",
+      "sha256": "638ab7d3a0e7a99709b7d2cbaad2046af12b79d55c97aed902472252f54592b5"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-shield/peek.svg",
+      "sha256": "b2d37fb281990781ac037a26b6b09ca0eebd2bc8ca14b1470c0d42a1afd98f3d"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-shield/react.svg",
+      "sha256": "8a38a788f6cefa821b94f4134727f54513b2a51f5a38c8342b9a402e633834c2"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-shield/skin.json",
+      "sha256": "df349162f5c50a6f9b3c3dd7358d6eeac5ec7b0933805c1de726689ce1968967"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-shield/sleep.svg",
+      "sha256": "f9fd0c884f98958d56e92a8efecf70def635235263d3a0ecb88c3f2e5a428e64"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-shield/think.svg",
+      "sha256": "307bf1501abb461b2b691ee295d47a3cdcbdc76e542975a7f7a8c2eec14648f7"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-spark/attention.svg",
+      "sha256": "8c9b8bf6bb7f90376bd6010632724928b7af721afcc90a61773fc99eb0d44cfa"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-spark/done.svg",
+      "sha256": "8b2cf84527784e6b3cf5d491528de27cc8f749c2556194e3363eeb63b08081b7"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-spark/drag.svg",
+      "sha256": "53e71c2cebc35b0119769d6a64201e2c871ebd8cc7340764eeb7bbc53bddb922"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-spark/failed.svg",
+      "sha256": "e25eb5e39711f65276a624a3e53e965103db1afc35dd40c89e7f11278ff99729"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-spark/greet.svg",
+      "sha256": "3f8e78476ea8b894621695e1fac819fa8adf6358e5fc4e48b57c6e9f84d333cd"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-spark/idle.svg",
+      "sha256": "f1169d690850dd0a356ff614540e0dcc2f5d56ccd66eaa9597bad8bb8d714e3e"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-spark/peek.svg",
+      "sha256": "0dce9bb58054b2542f133087236de4f9d967e45ff7910dbc4a1370fe43c75045"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-spark/react.svg",
+      "sha256": "5bfe11d6d1c10baa79fcf2b78dc295a8d0688702f1caeb8526ab026d5c4ca9a3"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-spark/skin.json",
+      "sha256": "dd66f0b788dddd1c8a245fd40f2854177f6001963f3072b196369f399cac0fd6"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-spark/sleep.svg",
+      "sha256": "57ef7a26046385dd201c54fccc3cc792437399a855b0840429bb9b51bdfb6a03"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/cppu-spark/think.svg",
+      "sha256": "5c92e3ad279d617b9d72c3a442bb9a817935f2bdd6813510f38f846c7044abc8"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/celebrate.png",
+      "sha256": "19409dac7980956fdb592225e881bc52e25bba6ee25b89ae5c98a4f794e2f002"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/drag.png",
+      "sha256": "f59176d72411c448433228619a473898c56bcc4de4f6dd7be88897bb67f09211"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/eat.png",
+      "sha256": "7d107c43a51243444835c821690dc3a54b35d373fed0f904ad7de09d537da463"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/failed.png",
+      "sha256": "c2903294dbbc03f8a35f31487edc4231d28abdcd8757f7a31f71aa194c44e36a"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/idle.png",
+      "sha256": "167c517559b67414a2ca63b7ca15e0fbb2f6f9b9f49881ba9f8872e18374831d"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/joy.png",
+      "sha256": "b30a1faf223a8eb5c816ef18a48498e7195524742427ad9399c031a4012d7a2d"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/peek.png",
+      "sha256": "d23e33924afe953b4d8281291eccd569a32370a4e3b145eb5000213ed6fe6949"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/play.png",
+      "sha256": "bb40c8fd15ae3bfcad401dff190a6700877d23c1a005636976d068ab70cfe7d5"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/skin.json",
+      "sha256": "12beaf9e524dbad906e0b56f49a52091033c1bda69ebc32bbcefbcbf4aca49d8"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/sleep.png",
+      "sha256": "0eaef41f9ab268c0f939d7b4a6c56d468cc0ea1bc70134e25fb927e08dbba96c"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/think.png",
+      "sha256": "a891b570b2f6e18e0b6d187eaee3deb4cfa816904753904685a5244821f27c9e"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/wait.png",
+      "sha256": "37236c6d38f07e6a1800aec6fcefd48c873f7a8662c235e59b202a7a02b33156"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/wake.png",
+      "sha256": "6a30558a92244f166c1bcdfabb759fbaa63e44a592ccfa6c498b1746eca6312e"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/welcome.png",
+      "sha256": "f968d7cdd771410c3276864995983523e5eeea6a7bfd2bb66d1134329979672e"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/dafeiyu/working.png",
+      "sha256": "4e88a4017012894b488d367fb3db4ec27012d41e32b512fd0b0581340e53edae"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/skins/LICENSE",
+      "sha256": "f4d72f0eaa4bff24b1555d2a96b5c85c95896fd54ef2fe7c13eeeabc3440b0b3"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/src/client.js",
+      "sha256": "5c60305d0d47ec0acf4e645b75ca6b0e243fe8f8238d8a31023b577290ba3edb"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/src/pet-selector.css",
+      "sha256": "8dfc12de4e61aaa11d3d5c162dbd21be2dbbeab65813f8ec92f4a9c7a4ef4e7d"
+    },
+    {
+      "path": "edition/plugins/desktop-pet-cppu/src/pet-selector.js",
+      "sha256": "2b5832c2fb500656e897c3954409497562afb5a10ef3b8786a5d7b646d7c219a"
     },
     {
       "path": "edition/plugins/ecnu-account-resources/.gitignore",
@@ -1181,11 +1329,11 @@
     },
     {
       "path": "edition/plugins/tool-cppu-data-query/lib/index.js",
-      "sha256": "87b350609140bb1993c2a6143d141ad439f0853f073dd13aaf21d1639fd834f0"
+      "sha256": "e3449cd8c79a0db40de9c5149289e5495e34987a60963f13d88a610416b80bdd"
     },
     {
       "path": "edition/plugins/tool-cppu-data-query/LICENSE",
-      "sha256": "6b562b11d982c9a961b35a81e04c95215384c603538d16059f3dcd206e8c397d"
+      "sha256": "9a5e914d96fb0b993c0bc499477e2123e3030d28635c7c6a74f734c038f04b0b"
     },
     {
       "path": "edition/plugins/tool-cppu-data-query/package.json",
@@ -1197,15 +1345,39 @@
     },
     {
       "path": "edition/plugins/tool-cppu-data-query/README.md",
-      "sha256": "30ddc2b3afb32b3d077b6c34e6d97e4686dc357b3fb1656ec3703705d2897f0f"
+      "sha256": "de3d8aa9e708c420a37b865b5c2664558463f10e9df16c9ac9956cddf640d37f"
+    },
+    {
+      "path": "edition/plugins/tool-cppu-knowledge-search/lib/index.js",
+      "sha256": "8dada70a3adcbe37706116ffa572166e3b0bee6737babcde78cdc28b0ceb3b15"
+    },
+    {
+      "path": "edition/plugins/tool-cppu-knowledge-search/lib/knowledge.js",
+      "sha256": "a8f00000dd00ebbd16136c1413d77623ea88f7c00fd7cce156e1123689d7287f"
+    },
+    {
+      "path": "edition/plugins/tool-cppu-knowledge-search/LICENSE",
+      "sha256": "9a5e914d96fb0b993c0bc499477e2123e3030d28635c7c6a74f734c038f04b0b"
+    },
+    {
+      "path": "edition/plugins/tool-cppu-knowledge-search/package.json",
+      "sha256": "e8b1e0fd23fb324f0e8df883a3b7caa3cc0c6913894840c9d4e2acdb713efbd0"
+    },
+    {
+      "path": "edition/plugins/tool-cppu-knowledge-search/README_EN.md",
+      "sha256": "bffbfd917107fb4d30da1e6f55484ef38bd07e0be13470fdeafcabb690234dea"
+    },
+    {
+      "path": "edition/plugins/tool-cppu-knowledge-search/README.md",
+      "sha256": "313963c09cbb883f4b29cdc77ec9c51f665eedd16f6cc11ef1310c6b28bea6d0"
     },
     {
       "path": "edition/plugins/tool-cppu-policy-search/lib/index.js",
-      "sha256": "dde1bf28d664d6326993f155014987c917763670fed622049e344726e2d2f48c"
+      "sha256": "94ee44552ab2fc71dfabc7c2c74f745d2a11787539372aab08d5db164cc3d5c7"
     },
     {
       "path": "edition/plugins/tool-cppu-policy-search/LICENSE",
-      "sha256": "6b562b11d982c9a961b35a81e04c95215384c603538d16059f3dcd206e8c397d"
+      "sha256": "9a5e914d96fb0b993c0bc499477e2123e3030d28635c7c6a74f734c038f04b0b"
     },
     {
       "path": "edition/plugins/tool-cppu-policy-search/package.json",
@@ -1217,7 +1389,7 @@
     },
     {
       "path": "edition/plugins/tool-cppu-policy-search/README.md",
-      "sha256": "d91d6a25808cf41b16a9e871ab588d0af0e5d09ec835b8f385b8a279a8455d52"
+      "sha256": "252055dee32219e05da3ac9a8d76a7d25c6ad15f9c58ce85278035383a498903"
     },
     {
       "path": "edition/plugins/tool-ecnu-campus-search/lib/core.js",
@@ -1341,11 +1513,11 @@
     },
     {
       "path": "edition/plugins/tool-ecnu-music/README_EN.md",
-      "sha256": "d3021b92b0d25491fa8fc09eee5dcddfce39b2922eb42ac0567bea1e700901c7"
+      "sha256": "ed60142cd2242bb567f98a7897dc0a5efa3d37ca2df5cbc840526c3fc88b1c66"
     },
     {
       "path": "edition/plugins/tool-ecnu-music/README.md",
-      "sha256": "a848e14cbeebd199759dbce0e320748491d7ef7e11c2cd2a960e9a38a91add9f"
+      "sha256": "a9630292fe24cfdf157f23ccd84bf365f33a796a4dacf11be8265747022e2c9f"
     },
     {
       "path": "edition/plugins/tool-ecnu-music/test/audio-fixture.mjs",
@@ -1853,7 +2025,7 @@
     },
     {
       "path": "edition/release/website-pointers.mjs",
-      "sha256": "585db2f530c5892e7471920674d4d3397c8c3301b230331db98acddfbc8a5ec1"
+      "sha256": "ad72d4102ed54f9217ebfd6fd6347ea5440a1918af2ac6f65905466485891485"
     },
     {
       "path": "edition/release/windows-signing/artifact-zip.mjs",
@@ -1976,6 +2148,10 @@
       "sha256": "368f1efbe06b66461029d3fd7330a31102a55ef403d2bd8c698ed90647f6465d"
     },
     {
+      "path": "edition/skills/cppu-knowledge-search/SKILL.md",
+      "sha256": "6a7b433b7b51eb4e2a22053ceb0d62a3153f31bfc4b675c83a1d1e0df13c31ec"
+    },
+    {
       "path": "edition/skills/cppu-policy-search/SKILL.md",
       "sha256": "b2fa20a8c801184095218abf81f14ee72b18aa62261a42e400e28b1e66c8ca7a"
     },
@@ -2054,6 +2230,10 @@
     {
       "path": "edition/test/chat-model-catalog.test.mjs",
       "sha256": "53a04ee55b49b2e77ee629a8d544010bbc86493232724973ab5ee75cfaf063a7"
+    },
+    {
+      "path": "edition/test/cppu-knowledge-search.test.mjs",
+      "sha256": "3cbf7cae713b48268d0a0855a44eabe51f76dc5e9693754ea24eb8799ce8fa6d"
     },
     {
       "path": "edition/test/decision-config.test.mjs",
@@ -2161,11 +2341,11 @@
     },
     {
       "path": "README_EN.md",
-      "sha256": "1f979f4ce8841b0bf29a3672ab56d618f7acf99582e222badb44d676ae8a41f8"
+      "sha256": "d62690ccb49da1de0f55c3025a9edda27482ed34e25bb44ca72ac9256a57c4d5"
     },
     {
       "path": "README.md",
-      "sha256": "b05a8c7e3c396dd80e85d1dd260316f84c872a8e5e58400ba5aafcff8d6656d2"
+      "sha256": "0b00d8f80528bcb4c764b941ef07f24c609648aaec050429417eb9aa16d94c34"
     }
   ],
   "artifacts": [],
