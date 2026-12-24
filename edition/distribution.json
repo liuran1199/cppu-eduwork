@@ -101,6 +101,11 @@
     }
   ],
   "patches": [],
-  "retiredPluginIds": ["eduwork-desktop-pet"],
-  "extensionDefaults": {}
+  "retiredPluginIds": [
+    "eduwork-desktop-pet"
+  ],
+  "extensionDefaults": {
+    "@eduwork/dsh-mail": false,
+    "@eduwork/dsh-literature": false
+  }
 }
