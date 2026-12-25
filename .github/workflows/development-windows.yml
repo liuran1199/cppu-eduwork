@@ -16,7 +16,7 @@ on:
         required: true
         default: windows
         type: choice
-        options: [both, windows, macos, macos-arm64, macos-x64]
+        options: [both, windows, linux, linux-arm64, macos, macos-arm64, macos-x64]
       delta_from:
         description: 'Optional: previous version to generate a delta update from (e.g. 0.1.0-dev.20261216.4)'
         required: false
