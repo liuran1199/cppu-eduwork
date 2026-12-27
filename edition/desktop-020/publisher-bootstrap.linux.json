@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "updates": {
+    "provider": "disabled"
+  },
+  "contentUpdates": {
+    "publisher": "cppu",
+    "baseURL": "https://jdwork.cppu.edu.cn/content",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA6yGTMtJPNGi+MSfOoZFa7Bt8CyZRMIJPbK2E/R3a690=\n-----END PUBLIC KEY-----\n",
+    "configuration": true,
+    "skills": false,
+    "bundled": {
+      "configuration": 0,
+      "skills": 0
+    }
+  },
+  "migrateFrom": [],
+  "configurationOnlySources": []
+}

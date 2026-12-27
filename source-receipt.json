@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-27T09:00:38.123Z",
-  "fileSetSHA256": "65aa7d2d92d525e0f7a914d85f513aef0acf47b83b5c5a2243d8661c5cec526c",
+  "createdAt": "2026-12-27T10:00:02.096Z",
+  "fileSetSHA256": "c089340721db655eb982aa0b0a8602c8b1f616d88cf52152f7ec976c2ea36cdc",
   "files": [
     {
       "path": ".gitattributes",
@@ -22,6 +22,10 @@
     {
       "path": ".github/scripts/extract-delta-base.py",
       "sha256": "12a82507abfcb4fa56df5b9a8344949d21d1475c9745ba418e8f491636578cec"
+    },
+    {
+      "path": ".github/workflows/development-linux.yml",
+      "sha256": "866a99142ba36026689ec9b06cec0a8f0daad41bbe75e99274aaaa1b35f49629"
     },
     {
       "path": ".github/workflows/development-windows.yml",
@@ -41,7 +45,7 @@
     },
     {
       "path": "core.lock.json",
-      "sha256": "00d5c5b860213eb393b1fe9212ce2d6a8cd986e17675b349f37744b4320bd90b"
+      "sha256": "7569269563a1b93a0906926a42d87d5185a059fd846e9d918b9f44c8fbef9957"
     },
     {
       "path": "docs/BUILD.md",
@@ -158,6 +162,10 @@
     {
       "path": "edition/desktop-020/publisher-bootstrap.json",
       "sha256": "914ba8bcf23b5d54ffd3e67d70aa4a5ad87532405dcb5002519a8440516cc13d"
+    },
+    {
+      "path": "edition/desktop-020/publisher-bootstrap.linux.json",
+      "sha256": "84c3876d9dbd2f47e32ef335beb342b7a626686b9de0de8513b3f42c66ff7750"
     },
     {
       "path": "edition/desktop-alpha/publisher-bootstrap.darwin.json",
@@ -2250,6 +2258,10 @@
     {
       "path": "edition/test/interaction-assembly.test.mjs",
       "sha256": "ac362d3da5571a70128c5d870af63e245f17a33253e7002e3046d0cf3457bbb4"
+    },
+    {
+      "path": "edition/test/linux-bootstrap.test.mjs",
+      "sha256": "9f85cf22e69606bc4d9a00de610fa829a28ad701d498ddb6a3baeec5e9ebd270"
     },
     {
       "path": "edition/test/macos-architecture.test.mjs",
