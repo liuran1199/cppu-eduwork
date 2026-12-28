@@ -107,6 +107,7 @@ jobs:
           RELEASE_VERSION: ${{ needs.policy.outputs.version }}
           TARGET_ARCH: ${{ matrix.arch }}
           TARGET_ARTIFACT: ${{ matrix.artifact }}
+          JDWORK_CI_OFFLINE_CONTENT: '1'
         run: |
           set -euo pipefail
           runner=()

@@ -29,6 +29,7 @@ test('the Linux workflow is separate from Windows and passes an explicit archite
   assert.match(workflow, /ubuntu-24\.04-arm/)
   assert.match(workflow, /aa-exec -p "\$EDUWORK_LINUX_CI_PROFILE" --/)
   assert.match(workflow, /acceptance-failure/)
+  assert.match(workflow, /JDWORK_CI_OFFLINE_CONTENT: '1'/)
   assert.match(workflow, /jdwork-\$\{\{ matrix\.artifact \}\}-unsigned/)
   assert.doesNotMatch(workflow, /latest-windows-amd64|windows-unsigned/)
   assert.match(windows, /Build CPPU desktop preview/)
