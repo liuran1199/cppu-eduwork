@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-28T00:17:15.607Z",
-  "fileSetSHA256": "27d5c01bc12b67996e529eb5f7f65534d50648bcf65c370645247605f0068a3d",
+  "createdAt": "2026-12-28T00:26:26.074Z",
+  "fileSetSHA256": "81eb8eebf8eaf14355efd2bf9ad7e2d3843e3b2ed48fe4c5d6541ca98810580c",
   "files": [
     {
       "path": ".gitattributes",
@@ -45,7 +45,7 @@
     },
     {
       "path": "core.lock.json",
-      "sha256": "7569269563a1b93a0906926a42d87d5185a059fd846e9d918b9f44c8fbef9957"
+      "sha256": "7dcfaf99958e1dc9629059be8ea582d237d9ca64f995b3eaaca7b252a2b5d1f1"
     },
     {
       "path": "docs/BUILD.md",
