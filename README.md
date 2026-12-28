@@ -1,4 +1,4 @@
-# JDwork-警大AI工作台
+# JDwork-CPPU AI工作台
 
 **简体中文** | [English](README_EN.md)
 
@@ -7,23 +7,9 @@
 > **当前为测试版**：仅面向申请通过并列入名单的师生开放，每人每天 100 积分。
 > 测试版使用的是 **DeepSeek 官网模型**（deepseek-flash、deepseek-v4-pro），**仅供功能测试**。请注意数据安全：请勿上传涉密信息、敏感文件或他人个人信息，也不要输入账号密码等敏感凭据。
 
-## 立即体验
-
-| 入口 | 地址 |
-| --- | --- |
-| 门户首页 | <https://ai.cppu.edu.cn/> |
-| 下载测试版 · 申请测试 | <https://ai.cppu.edu.cn/download> |
-| 使用指南 | <https://ai.cppu.edu.cn/guide> |
-| 常见问题 | <https://ai.cppu.edu.cn/faq> |
-| 积分与用量 | <https://ai.cppu.edu.cn/quota> |
-| 校园数据（即将开放） | <https://ai.cppu.edu.cn/data> |
-| 科研工具与智能体平台 | <https://ai.cppu.edu.cn/tools> |
-
-**申请测试**：在下载页填写姓名、单位（学院 / 部门）和学校邮箱提交申请；管理员审核通过后，用学校统一身份认证登录即可（邮箱前缀即学工号）。
-
 ## 这个发行版包含什么
 
-- **品牌**：JDwork-警大AI工作台；主题配色 5 套：藏蓝·月白 `cppu-navy`（默认，`#1c3f70` 主色 + 月白提亮底）、松青 `cppu-pine`、桂金 `cppu-osmanthus`、紫藤 `cppu-wisteria`、丹枫 `cppu-maple`，另含深色模式；校徽 Logo
+- **品牌**：JDwork-CPPU AI工作台；主题配色 5 套：藏蓝·月白 `cppu-navy`（默认，`#1c3f70` 主色 + 月白提亮底）、松青 `cppu-pine`、桂金 `cppu-osmanthus`、紫藤 `cppu-wisteria`、丹枫 `cppu-maple`，另含深色模式；校徽 Logo
 - **学校统一身份认证**：`cppu-ai`（oidc-llm 协议 + 校内 CAS 桥接；登录后使用学校模型）
 - **CPPU 插件**（`edition/plugins/`）：
   - 知识中心检索 — 正式制度、通知公告、官网新闻（`cppu_knowledge_search` / `cppu_knowledge_read`；为兼容旧配置，插件 id 仍为 `cppu-policy-search`）
@@ -52,13 +38,7 @@
 | 用途 | 地址 |
 | --- | --- |
 | 门户（主入口） | `https://ai.cppu.edu.cn`（`https://jdwork.cppu.edu.cn` 同站） |
-| 数据网关 | `https://jdwork.cppu.edu.cn` |
-| 下载页 / 申请测试 | `https://ai.cppu.edu.cn/download` |
-| 校历 JSON | `https://ai.cppu.edu.cn/calendar/`（`index.json` + 各学年） |
-| 知识中心 | `https://jdwork.cppu.edu.cn/knowledge/` |
-| 签名配置内容源 | `https://jdwork.cppu.edu.cn/content`（当前 rev10） |
-| 软件更新源 | `https://jdwork.cppu.edu.cn/updates/development/latest-windows-amd64.json` |
-| 校徽 Logo | `https://jdwork.cppu.edu.cn/brand/logo.png` |
+
 
 学校接入参数（机构地址、Client ID、模型目录）不打在源码里：首次启动时由**签名内容源**下发（见 `edition/desktop-020/publisher-bootstrap.json`）。
 
