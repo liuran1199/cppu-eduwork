@@ -109,7 +109,9 @@ jobs:
           TARGET_ARTIFACT: ${{ matrix.artifact }}
         run: |
           set -euo pipefail
-          node core/scripts/ci-eduwork-linux-release.mjs \
+          runner=()
+          if [[ -n "${EDUWORK_LINUX_CI_PROFILE:-}" ]]; then runner=(aa-exec -p "$EDUWORK_LINUX_CI_PROFILE" --); fi
+          "${runner[@]}" node core/scripts/ci-eduwork-linux-release.mjs \
             --core-root ./core \
             --edition-root ./institution \
             --distribution-config edition/distribution.json \
@@ -127,6 +129,14 @@ jobs:
           path: ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/evidence-public
           retention-days: 14
           if-no-files-found: warn
+      - name: Retain private Linux acceptance logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: jdwork-${{ matrix.artifact }}-acceptance-failure
+          path: ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/acceptance
+          retention-days: 3
+          if-no-files-found: ignore
       - name: Retain the verified Linux candidate
         uses: actions/upload-artifact@v7
         with:
