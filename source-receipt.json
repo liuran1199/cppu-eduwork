@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-27T09:00:38.123Z",
-  "fileSetSHA256": "65aa7d2d92d525e0f7a914d85f513aef0acf47b83b5c5a2243d8661c5cec526c",
+  "createdAt": "2026-12-28T06:38:54.548Z",
+  "fileSetSHA256": "393857df5322f716bd28b8419fb93fbf08f19dd6005ac75ac4c013e5d2d16601",
   "files": [
     {
       "path": ".gitattributes",
@@ -22,6 +22,10 @@
     {
       "path": ".github/scripts/extract-delta-base.py",
       "sha256": "12a82507abfcb4fa56df5b9a8344949d21d1475c9745ba418e8f491636578cec"
+    },
+    {
+      "path": ".github/workflows/development-linux.yml",
+      "sha256": "09bce4ca344ba591593726a7a269cd9765dbc37336e0b3613fb8ea915dd3f4a8"
     },
     {
       "path": ".github/workflows/development-windows.yml",
@@ -41,7 +45,7 @@
     },
     {
       "path": "core.lock.json",
-      "sha256": "00d5c5b860213eb393b1fe9212ce2d6a8cd986e17675b349f37744b4320bd90b"
+      "sha256": "1f15b5c4a03ff59559920a623ad8935eccf97d68454294ce64d91e402f88a5bb"
     },
     {
       "path": "docs/BUILD.md",
@@ -158,6 +162,10 @@
     {
       "path": "edition/desktop-020/publisher-bootstrap.json",
       "sha256": "914ba8bcf23b5d54ffd3e67d70aa4a5ad87532405dcb5002519a8440516cc13d"
+    },
+    {
+      "path": "edition/desktop-020/publisher-bootstrap.linux.json",
+      "sha256": "84c3876d9dbd2f47e32ef335beb342b7a626686b9de0de8513b3f42c66ff7750"
     },
     {
       "path": "edition/desktop-alpha/publisher-bootstrap.darwin.json",
@@ -2252,6 +2260,10 @@
       "sha256": "ac362d3da5571a70128c5d870af63e245f17a33253e7002e3046d0cf3457bbb4"
     },
     {
+      "path": "edition/test/linux-bootstrap.test.mjs",
+      "sha256": "0ce5985ec7e8ade8da32fc8e71af9edf1c39f5baea20554ca47791ef87bc254b"
+    },
+    {
       "path": "edition/test/macos-architecture.test.mjs",
       "sha256": "9aec79c1735fcfc1858140d7ac3552dc30df9062a0f5930ac174e88622b0dd8b"
     },
@@ -2345,7 +2357,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "0b00d8f80528bcb4c764b941ef07f24c609648aaec050429417eb9aa16d94c34"
+      "sha256": "22cce809e42279e44d476c40c52dbf292e27bef6ef312741a37b1a46053597a5"
     }
   ],
   "artifacts": [],

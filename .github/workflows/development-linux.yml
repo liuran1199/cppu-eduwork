@@ -1,0 +1,166 @@
+name: Build JDwork Linux desktop candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Product version; X.Y.Z-dev.YYYYMMDD.N for this test candidate'
+        required: true
+        type: string
+      architecture:
+        description: 'Linux candidate architecture'
+        required: true
+        default: both
+        type: choice
+        options: [both, x64, arm64]
+  push:
+    branches: [feat/linux-uos-edition-20261227]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: jdwork-linux-${{ github.ref }}-${{ inputs.architecture || 'both' }}
+  cancel-in-progress: false
+
+jobs:
+  policy:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.validate.outputs.version }}
+      targets: ${{ steps.validate.outputs.targets }}
+      core_commit: ${{ steps.core.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: institution
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Read the pinned public core
+        id: core
+        run: |
+          node --input-type=module -e "import fs from 'node:fs';const x=JSON.parse(fs.readFileSync('institution/core.lock.json'));if(!/^[a-f0-9]{40}$/.test(x.commit))throw Error('bad lock');fs.appendFileSync(process.env.GITHUB_OUTPUT,'commit='+x.commit+'\n')"
+      - name: Validate requested candidate
+        id: validate
+        shell: bash
+        env:
+          REQUESTED_VERSION: ${{ inputs.version || '0.1.0-dev.20261228.3' }}
+          REQUESTED_ARCH: ${{ inputs.architecture || 'both' }}
+        run: |
+          set -euo pipefail
+          version="${REQUESTED_VERSION#"${REQUESTED_VERSION%%[![:space:]]*}"}"
+          version="${version%"${version##*[![:space:]]}"}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-dev\.[0-9]{8}\.[1-9][0-9]*$ ]] || { echo '::error::dev version must be X.Y.Z-dev.YYYYMMDD.N'; exit 1; }
+          case "$REQUESTED_ARCH" in
+            both) targets='[{"arch":"x64","runner":"ubuntu-24.04","artifact":"linux-x64"},{"arch":"arm64","runner":"ubuntu-24.04-arm","artifact":"linux-arm64"}]' ;;
+            x64) targets='[{"arch":"x64","runner":"ubuntu-24.04","artifact":"linux-x64"}]' ;;
+            arm64) targets='[{"arch":"arm64","runner":"ubuntu-24.04-arm","artifact":"linux-arm64"}]' ;;
+            *) echo '::error::unknown architecture'; exit 1 ;;
+          esac
+          echo "targets=$targets" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: policy
+    timeout-minutes: 70
+    name: Build (${{ matrix.artifact }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.policy.outputs.targets) }}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Configure cache paths
+        shell: bash
+        run: |
+          echo "EDUWORK_CACHE_ROOT=$RUNNER_TEMP/eduwork-cache" >> "$GITHUB_ENV"
+          echo "npm_config_cache=$RUNNER_TEMP/npm-cache" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7
+        with:
+          path: institution
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: liuran1199/EduWork
+          ref: ${{ needs.policy.outputs.core_commit }}
+          path: core
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26.6'
+          cache: false
+      - name: Prepare Linux AppImage acceptance
+        uses: ./core/.github/actions/linux-acceptance
+      - name: Test Linux packaging helpers
+        shell: bash
+        run: |
+          node --test core/tests/linux-deb.test.mjs core/tests/runtime-file-policy.test.mjs
+      - name: Build and accept Linux AppImage
+        timeout-minutes: 60
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ needs.policy.outputs.version }}
+          TARGET_ARCH: ${{ matrix.arch }}
+          TARGET_ARTIFACT: ${{ matrix.artifact }}
+          JDWORK_CI_OFFLINE_CONTENT: '1'
+        run: |
+          set -euo pipefail
+          runner=()
+          if [[ -n "${EDUWORK_LINUX_CI_PROFILE:-}" ]]; then runner=(aa-exec -p "$EDUWORK_LINUX_CI_PROFILE" --); fi
+          "${runner[@]}" node core/scripts/ci-eduwork-linux-release.mjs \
+            --core-root ./core \
+            --edition-root ./institution \
+            --distribution-config edition/distribution.json \
+            --recipe pinned-source \
+            --version "$RELEASE_VERSION" \
+            --development \
+            --arch "$TARGET_ARCH" \
+            --cache-root "$EDUWORK_CACHE_ROOT" \
+            --output "$RUNNER_TEMP/jdwork-linux-$TARGET_ARCH"
+      - name: Retain redacted Linux validation reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: jdwork-${{ matrix.artifact }}-validation
+          path: ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/evidence-public
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Retain private Linux acceptance logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: jdwork-${{ matrix.artifact }}-acceptance-failure
+          path: ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/acceptance
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Retain the verified Linux candidate
+        uses: actions/upload-artifact@v7
+        with:
+          name: jdwork-${{ matrix.artifact }}-unsigned
+          path: |
+            ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/publish/*.AppImage
+            ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/publish/*.AppImage.sha256
+            ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/publish/release-receipt.json
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Retain the Linux Debian package
+        uses: actions/upload-artifact@v7
+        with:
+          name: jdwork-${{ matrix.artifact }}-deb
+          path: |
+            ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/publish/*.deb
+            ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/publish/*.deb.sha256
+            ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/publish/release-receipt.json
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
