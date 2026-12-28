@@ -49,7 +49,7 @@ jobs:
         id: validate
         shell: bash
         env:
-          REQUESTED_VERSION: ${{ inputs.version || '0.1.0-dev.20261227.8' }}
+          REQUESTED_VERSION: ${{ inputs.version || '0.1.0-dev.20261228.1' }}
           REQUESTED_ARCH: ${{ inputs.architecture || 'both' }}
         run: |
           set -euo pipefail
@@ -100,6 +100,10 @@ jobs:
           cache: false
       - name: Prepare Linux AppImage acceptance
         uses: ./core/.github/actions/linux-acceptance
+      - name: Test Linux packaging helpers
+        shell: bash
+        run: |
+          node --test core/tests/linux-deb.test.mjs core/tests/runtime-file-policy.test.mjs
       - name: Build and accept Linux AppImage
         timeout-minutes: 60
         shell: bash
@@ -142,7 +146,21 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: jdwork-${{ matrix.artifact }}-unsigned
-          path: ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/publish
+          path: |
+            ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/publish/*.AppImage
+            ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/publish/*.AppImage.sha256
+            ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/publish/release-receipt.json
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Retain the Linux Debian package
+        uses: actions/upload-artifact@v7
+        with:
+          name: jdwork-${{ matrix.artifact }}-deb
+          path: |
+            ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/publish/*.deb
+            ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/publish/*.deb.sha256
+            ${{ runner.temp }}/jdwork-linux-${{ matrix.arch }}/publish/release-receipt.json
           compression-level: 0
           retention-days: 14
           if-no-files-found: error
