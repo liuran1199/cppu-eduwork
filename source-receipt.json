@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-28T02:36:47.932Z",
-  "fileSetSHA256": "d72015891d93e8dd0a14c970c835f686ae900b0e075305aaec9d3181eac72496",
+  "createdAt": "2026-12-28T03:20:40.374Z",
+  "fileSetSHA256": "b216c8d4104fd8ec8948676a5e35449cfbc12db7c551b56a4c1dbc3dea2c513a",
   "files": [
     {
       "path": ".gitattributes",
@@ -25,7 +25,7 @@
     },
     {
       "path": ".github/workflows/development-linux.yml",
-      "sha256": "274cc7c47a74a81134ede30e128b047f368dccde56a3464daa7b67b231c693ed"
+      "sha256": "08bf6618927022dbdf8385ccaee1545c2752af63e07bf37047911032e9f975f7"
     },
     {
       "path": ".github/workflows/development-windows.yml",
@@ -2261,7 +2261,7 @@
     },
     {
       "path": "edition/test/linux-bootstrap.test.mjs",
-      "sha256": "eb31c7387ecc61961298296e804a266110216dfedfbe57c404605261c585ed20"
+      "sha256": "9a92e292dfd634a64783c29d7ae8377aac7513c77dd84b1e2893b8f67d08f2fd"
     },
     {
       "path": "edition/test/macos-architecture.test.mjs",
@@ -2357,7 +2357,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "0b00d8f80528bcb4c764b941ef07f24c609648aaec050429417eb9aa16d94c34"
+      "sha256": "22cce809e42279e44d476c40c52dbf292e27bef6ef312741a37b1a46053597a5"
     }
   ],
   "artifacts": [],
