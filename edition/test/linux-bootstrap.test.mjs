@@ -34,7 +34,7 @@ test('the Linux workflow is separate from Windows and passes an explicit archite
   assert.match(workflow, /Test Linux packaging helpers/)
   assert.match(workflow, /jdwork-\$\{\{ matrix\.artifact \}\}-deb/)
   assert.match(workflow, /publish\/\*\.deb/)
-  assert.match(workflow, /0\.1\.0-dev\.20261228\.2/)
+  assert.match(workflow, /0\.1\.0-dev\.20261228\.3/)
   assert.doesNotMatch(workflow, /latest-windows-amd64|windows-unsigned/)
   assert.match(windows, /Build CPPU desktop preview/)
   assert.doesNotMatch(windows, /development-linux|--arch/)
