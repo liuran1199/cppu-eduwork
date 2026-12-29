@@ -4,10 +4,21 @@ export const name = 'cppu-default-calendar'
 export const inject = ['calendarSubscriptions']
 
 const DEFAULTS = {
+  label: '学校校历',
+  url: 'https://jdwork.cppu.edu.cn/calendar/current.json',
+  format: 'academic-calendar',
+  intervalHours: 24,
+}
+
+// The only subscription that may be auto-migrated. Keep this legacy shape
+// exact: if the user changed its label/interval or disabled it, it is their
+// choice and this plugin must not alter or delete it.
+const LEGACY_DEFAULT_FEED = {
   label: '2026-2027 校历',
   url: 'https://jdwork.cppu.edu.cn/calendar/2026-2027.json',
   format: 'academic-calendar',
   intervalHours: 24,
+  enabled: true,
 }
 
 function normalizeUrl(value) {
@@ -18,7 +29,15 @@ function sleep(ms) {
   return new Promise((resolve) => { const t = setTimeout(resolve, ms); t.unref?.() })
 }
 
-async function ensureDefaultFeed(ctx, feed) {
+function isExactLegacyDefault(feed) {
+  return feed.label === LEGACY_DEFAULT_FEED.label &&
+    normalizeUrl(feed.url) === normalizeUrl(LEGACY_DEFAULT_FEED.url) &&
+    feed.format === LEGACY_DEFAULT_FEED.format &&
+    Number(feed.intervalHours) === LEGACY_DEFAULT_FEED.intervalHours &&
+    feed.enabled === true && !feed.authorization
+}
+
+export async function ensureDefaultFeed(ctx, feed) {
   const svc = ctx.calendarSubscriptions
   if (!svc || typeof svc.feeds !== 'function') return
   // 等订阅表加载完再判重，否则会误判为空、把用户改过的订阅配置覆盖回默认值。
@@ -27,7 +46,14 @@ async function ensureDefaultFeed(ctx, feed) {
     try {
       const feeds = svc.feeds() || []
       if (feeds.some((f) => normalizeUrl(f.url) === normalizeUrl(feed.url))) return
+      const legacy = feeds.filter((f) => normalizeUrl(f.url) === normalizeUrl(LEGACY_DEFAULT_FEED.url))
+      // A changed/paused old default belongs to the user. Leave it alone and
+      // do not add another active copy (which would show duplicate events).
+      if (legacy.some((f) => !isExactLegacyDefault(f))) return
       await svc.addFeed(feed)
+      // Add current first; only then pause the untouched legacy feed. Its
+      // config and cached history stay in place (not deleted).
+      for (const old of legacy) await svc.updateFeed(old.id, { enabled: false })
       return
     } catch (err) {
       const message = err && err.message ? err.message : String(err)

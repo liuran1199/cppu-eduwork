@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-28T06:38:54.548Z",
-  "fileSetSHA256": "393857df5322f716bd28b8419fb93fbf08f19dd6005ac75ac4c013e5d2d16601",
+  "createdAt": "2026-12-29T03:46:59.892Z",
+  "fileSetSHA256": "06dc113355cf2bd8df6148882ada2438a192484a7e68d6799aa19991d1d63023",
   "files": [
     {
       "path": ".gitattributes",
@@ -45,7 +45,7 @@
     },
     {
       "path": "core.lock.json",
-      "sha256": "1f15b5c4a03ff59559920a623ad8935eccf97d68454294ce64d91e402f88a5bb"
+      "sha256": "8c15245e055397f640e3d004e3e7e99808e738b2c72fa529fc6fb9dd72b1b65c"
     },
     {
       "path": "docs/BUILD.md",
@@ -53,7 +53,7 @@
     },
     {
       "path": "docs/STATUS.md",
-      "sha256": "bb1bf3ccafa0c6151ce3a47da8c3360c8c98f0a4ffc2ccacd91ea878afbe75ce"
+      "sha256": "463263861a7f32056920616c8d9d737e859a1d89f9c8e9a9cfd157a767c51cf5"
     },
     {
       "path": "docs/USER_GUIDE.md",
@@ -181,7 +181,7 @@
     },
     {
       "path": "edition/desktop-examples/cppu.jsonc",
-      "sha256": "2d75309785afabe7fd9f5ebaaedbbf1ac661de6c0b2ac12e50e32ce2c43ba6ed"
+      "sha256": "73917c1dcf0fa31ec13b1a9641f6a19fb52a9dc4c2cf09f19b557155440a9549"
     },
     {
       "path": "edition/desktop-examples/logo.png",
@@ -209,7 +209,7 @@
     },
     {
       "path": "edition/desktop/eduwork.jsonc",
-      "sha256": "2e22d3f4c77ae9fdec93cc62275d6e649c85b8353788de6ba3e8763c00f5a0ef"
+      "sha256": "251b703a8f712d06f3685bce2017971bd90252c5405af37125c5af4c2026ec9c"
     },
     {
       "path": "edition/desktop/mac-updates.json",
@@ -229,7 +229,7 @@
     },
     {
       "path": "edition/distribution.json",
-      "sha256": "9962411ae2458882c7eca152cb3fc67bad2385d718dd4e84c761994f9e2db3ad"
+      "sha256": "c1b3765305a0d7c73e204152f90999a31d8ff3819654c5903370c2fad3a30673"
     },
     {
       "path": "edition/macos-signing.json",
@@ -237,7 +237,7 @@
     },
     {
       "path": "edition/plugins/calendar-cppu-default/lib/index.js",
-      "sha256": "d9247955923628519fbbf0a4daea78bfc0e247f338fd579f71d5831140b4954d"
+      "sha256": "9ebae50a44e4cf1d2562f824aee311a69728f48f79fb91e6a1e84b52425b07b1"
     },
     {
       "path": "edition/plugins/calendar-cppu-default/LICENSE",
@@ -249,11 +249,11 @@
     },
     {
       "path": "edition/plugins/calendar-cppu-default/README_EN.md",
-      "sha256": "d132809f1282ff41ad9ed4e91eda1c6edf1ec0d532556205d5b2c58c9abe3f02"
+      "sha256": "57540cb3119d7f2ba5352264feba1f306e60517df4d59828795e9e6fe2980674"
     },
     {
       "path": "edition/plugins/calendar-cppu-default/README.md",
-      "sha256": "86128c279e1302c75586340e508104a5893b950554a589676254d4898cd255da"
+      "sha256": "38bb190b3a36e4abb9266c199a86b9999b4391668bc46a767973ca86cb49018a"
     },
     {
       "path": "edition/plugins/chatecnu-active-heartbeat/lib/client.js",
@@ -1337,7 +1337,7 @@
     },
     {
       "path": "edition/plugins/tool-cppu-data-query/lib/index.js",
-      "sha256": "e3449cd8c79a0db40de9c5149289e5495e34987a60963f13d88a610416b80bdd"
+      "sha256": "6d239aa2a95fa7bea37dec7149bfa36b45f3622ea61ef80c20f9a9ca1c1552c2"
     },
     {
       "path": "edition/plugins/tool-cppu-data-query/LICENSE",
@@ -2240,8 +2240,16 @@
       "sha256": "53a04ee55b49b2e77ee629a8d544010bbc86493232724973ab5ee75cfaf063a7"
     },
     {
+      "path": "edition/test/cppu-default-calendar.test.mjs",
+      "sha256": "60a4fc5a40788d6b2d711ee283f0acd7b505ac1c794381459b941a66babfda14"
+    },
+    {
       "path": "edition/test/cppu-knowledge-search.test.mjs",
       "sha256": "3cbf7cae713b48268d0a0855a44eabe51f76dc5e9693754ea24eb8799ce8fa6d"
+    },
+    {
+      "path": "edition/test/cppu-next-release.test.mjs",
+      "sha256": "4745e07b5819aa986669d35c77f47f4b3783f1d8f8d9d3ca5c2199ed529b525e"
     },
     {
       "path": "edition/test/decision-config.test.mjs",
@@ -2357,7 +2365,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "22cce809e42279e44d476c40c52dbf292e27bef6ef312741a37b1a46053597a5"
+      "sha256": "9776f90327d42f0e8ae0cc0f8245b7be70a2af357104693c3ca7426a6b1e78d0"
     }
   ],
   "artifacts": [],

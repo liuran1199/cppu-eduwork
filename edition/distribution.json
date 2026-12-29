@@ -40,8 +40,8 @@
       "id": "cppu-default-calendar",
       "name": "@cppu/dsh-plugin-default-calendar",
       "config": {
-        "label": "2026-2027 校历",
-        "url": "https://jdwork.cppu.edu.cn/calendar/2026-2027.json",
+        "label": "学校校历",
+        "url": "https://jdwork.cppu.edu.cn/calendar/current.json",
         "format": "academic-calendar",
         "intervalHours": 24
       }
@@ -106,6 +106,7 @@
   ],
   "extensionDefaults": {
     "@eduwork/dsh-mail": false,
-    "@eduwork/dsh-literature": false
+    "@eduwork/dsh-literature": false,
+    "@eduwork/dsh-remote-access": false
   }
 }
