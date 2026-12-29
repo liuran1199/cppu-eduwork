@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import test from 'node:test'
+
+const read = async path => readFile(new URL(path, import.meta.url), 'utf8')
+
+test('remote access stays selectable but defaults off; other confirmed defaults stay unchanged', async () => {
+  const distribution = JSON.parse(await read('../distribution.json'))
+  assert.equal(distribution.extensionDefaults['@eduwork/dsh-remote-access'], false)
+  assert.equal(distribution.extensionDefaults['@eduwork/dsh-mail'], false)
+  assert.equal(distribution.extensionDefaults['@eduwork/dsh-literature'], false)
+  assert.ok(!(distribution.excludedOptionalBundles ?? []).includes('@eduwork/dsh-remote-access'))
+  assert.ok(!distribution.retiredPluginIds.includes('eduwork-remote-access'))
+})
+
+test('all calendar presets point at the fixed current URL with a year-free label', async () => {
+  const distribution = JSON.parse(await read('../distribution.json'))
+  const plugin = distribution.plugins.find(row => row.id === 'cppu-default-calendar')
+  assert.deepEqual(plugin.config, {
+    label: '学校校历', url: 'https://jdwork.cppu.edu.cn/calendar/current.json',
+    format: 'academic-calendar', intervalHours: 24,
+  })
+  for (const [file, pattern] of [
+    ['../desktop/eduwork.jsonc', /"label": "学校校历",\s*"url": "https:\/\/jdwork\.cppu\.edu\.cn\/calendar\/current\.json"/],
+    ['../desktop-examples/cppu.jsonc', /"label": "学校校历", "url": "https:\/\/jdwork\.cppu\.edu\.cn\/calendar\/current\.json"/],
+  ]) assert.match(await read(file), pattern, file)
+})
+
+test('data query no longer advertises mock data, stays registered, and clearly says not yet open', async () => {
+  const tool = await read('../plugins/tool-cppu-data-query/lib/index.js')
+  assert.match(tool, /数据查询等待真实数据中心接入，尚未开放/)
+  assert.doesNotMatch(tool, /演示数据|\(mock\)|测试期均为演示数据|mock 数据/)
+  assert.match(tool, /name: 'cppu_data_query'/)
+  assert.match(tool, /name: 'cppu_my_quota'/)
+  for (const file of ['../../README.md', '../../docs/STATUS.md']) {
+    const text = await read(file)
+    assert.match(text, /数据查询等待真实数据中心接入|等待真实数据中心接入，尚未开放|等待学校数据中心接口接入，尚未开放/, file)
+    assert.doesNotMatch(text.replace(/^\| 2026-.*$/gm, ''), /演示数据|测试期.*mock|测试中.*演示/, file)
+  }
+})
