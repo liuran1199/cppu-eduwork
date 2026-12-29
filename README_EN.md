@@ -81,7 +81,8 @@ School connection parameters (organization endpoint, Client ID, model catalogue)
 ## Build and updates
 
 - Build: see [docs/BUILD.md](docs/BUILD.md). Run `Build CPPU desktop preview` in GitHub Actions with a `X.Y.Z-dev.YYYYMMDD.N` version; providing `delta_from` + `delta_run_id` produces a delta package.
-- Updates: “Settings → About → Check for updates” checks both software and configuration-content updates. Configuration changes ship via the content source (no rebuild); client-code changes require a rebuild and an update-feed release.
+- Updates: the Windows client checks both software and configuration-content updates from “Settings → About → Check for updates”. Configuration changes ship via the content source (no rebuild); client-code changes require a rebuild and an update-feed release.
+- **UOS edition (since `0.1.0-dev.20261229.4`)**: software remains **manual-download only**. After startup the app checks the official `latest-uos.json` with a short delay, and “Settings → About → Check for updates” can also check manually. A newer UOS test build only produces a version/date notice that opens the official download page; it **never downloads, installs, restarts or requests elevation**. Install a newer `.deb` from the official page as instructed there. Ubuntu is not a publicly supported platform in this release.
 
 ## Contributing and feedback
 

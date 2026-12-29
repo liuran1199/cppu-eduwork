@@ -14,6 +14,12 @@
     "institution": true,
     "images": true
   },
+  "linuxUpdateNotice": {
+    "manifestURL": "https://jdwork.cppu.edu.cn/updates/development/latest-uos.json",
+    "downloadPageURL": "https://jdwork.cppu.edu.cn/download",
+    "intervalHours": 24,
+    "initialDelaySeconds": 5
+  },
   "plugins": [
     {
       "root": "edition",

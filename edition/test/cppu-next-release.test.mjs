@@ -38,3 +38,16 @@ test('data query no longer advertises mock data, stays registered, and clearly s
     assert.doesNotMatch(text.replace(/^\| 2026-.*$/gm, ''), /演示数据|测试期.*mock|测试中.*演示/, file)
   }
 })
+
+test('Linux test-build reminder reads only the fixed UOS manifest and opens the official download page', async () => {
+  const distribution = JSON.parse(await read('../distribution.json'))
+  assert.deepEqual(distribution.linuxUpdateNotice, {
+    manifestURL: 'https://jdwork.cppu.edu.cn/updates/development/latest-uos.json',
+    downloadPageURL: 'https://jdwork.cppu.edu.cn/download',
+    intervalHours: 24,
+    initialDelaySeconds: 5,
+  })
+  assert.equal(distribution.linuxUpdateNotice.manifestURL.includes('windows'), false)
+  assert.equal('automaticDownload' in distribution.linuxUpdateNotice, false)
+  assert.equal('install' in distribution.linuxUpdateNotice, false)
+})
