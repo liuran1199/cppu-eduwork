@@ -27,11 +27,15 @@ export async function apply(ctx, config = {}) {
   ctx.tools.register(defineTool({
     name: 'cppu_data_query',
     description:
-      '查询校内数据（带当前登录身份，经数据网关鉴权）。数据查询等待真实数据中心接入，尚未开放；当前调用只会得到尚未开放的提示。仅在用户明确询问校内数据时尝试，不要把它当作已接入功能，也不要凭记忆或公开网页编造校内数字。',
+      '查询校内数据（带当前登录身份，经数据网关鉴权）。仅读本人数据（身份取自统一认证登录，不由参数传入），以原系统为准。' +
+      '一网通办 domain="onestop"：tool=my_affairs 我的申请/办件（可用 args: status/q/limit/offset）；my_affair_detail 办件详情+审批轨迹（id 或 q 传办件号，不返回审批人姓名）；my_todos 我的待办。' +
+      '可用工具与参数以 onestop 的工具目录为准（domain="onestop", tool="catalog" 获取）；新增查询无需发版。' +
+      '旧 domain library 图书馆 / dept 学工 已下线。仅在用户明确询问校内数据时使用，不要凭记忆或公开网页编造校内数字。',
     parameters: {
-      domain: { type: 'string', required: true, description: '数据域：library 图书馆 / dept 学工(学生数据)；数据查询尚未开放' },
-      tool: { type: 'string', required: true, description: '业务工具名。library: my_loans/my_fines/my_holds/my_profile/check_seats/search_books/library_stats/count_books；dept: whoami/college_overview/student_list/warning_list/dorm_stats' },
-      q: { type: 'string', description: '可选查询词；search_books 等工具用，如书名、作者、关键词' },
+      domain: { type: 'string', required: true, description: '数据域：onestop 一网通办（我的办件/待办/详情）；library 图书馆 / dept 学工 已下线' },
+      tool: { type: 'string', required: true, description: '业务工具名。onestop: catalog（目录）/ my_affairs（我的办件）/ my_affair_detail（办件详情）/ my_todos（我的待办）；其余以 catalog 为准' },
+      q: { type: 'string', description: '可选查询词（向后兼容）；办件详情可用 q 传办件号；其他工具以 tool="catalog" 为准' },
+      args: { type: 'object', additionalProperties: true, description: '可选查询参数对象（按 tool 透传），如 status/limit/offset/id/q；具体以 tool="catalog" 为准' },
     },
     output: {
       schema: { type: 'object', additionalProperties: false, properties: { resultText: { type: 'string', required: true } } },
@@ -42,13 +46,15 @@ export async function apply(ctx, config = {}) {
       const account = ctx.get('oidcAccounts')
       if (!account) return { resultText: '学校统一认证服务未就绪。' }
       try {
+        const passed = args.args && typeof args.args === 'object' && !Array.isArray(args.args) ? { ...args.args } : {}
+        if (args.q && passed.q === undefined) passed.q = args.q
         const res = await account.authorizedFetch(
           oidcProfileId,
           `${gatewayUrl}/v1/query`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ domain: args.domain, tool: args.tool, args: args.q ? { q: args.q } : {} }),
+            body: JSON.stringify({ domain: args.domain, tool: args.tool, args: passed }),
           },
           { retryUnauthorized: true, issuerServicePath: '/v1/query' },
         )

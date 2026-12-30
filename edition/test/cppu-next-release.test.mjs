@@ -26,15 +26,17 @@ test('all calendar presets point at the fixed current URL with a year-free label
   ]) assert.match(await read(file), pattern, file)
 })
 
-test('data query no longer advertises mock data, stays registered, and clearly says not yet open', async () => {
+test('data query exposes onestop tools with args passthrough and catalog discovery', async () => {
   const tool = await read('../plugins/tool-cppu-data-query/lib/index.js')
-  assert.match(tool, /数据查询等待真实数据中心接入，尚未开放/)
+  assert.doesNotMatch(tool, /尚未开放/)
   assert.doesNotMatch(tool, /演示数据|\(mock\)|测试期均为演示数据|mock 数据/)
   assert.match(tool, /name: 'cppu_data_query'/)
   assert.match(tool, /name: 'cppu_my_quota'/)
+  for (const term of ['onestop', 'my_affairs', 'my_affair_detail', 'my_todos', 'catalog']) assert.match(tool, new RegExp(term))
+  assert.match(tool, /args: \{ type: 'object'/)
   for (const file of ['../../README.md', '../../docs/STATUS.md']) {
     const text = await read(file)
-    assert.match(text, /数据查询等待真实数据中心接入|等待真实数据中心接入，尚未开放|等待学校数据中心接口接入，尚未开放/, file)
+    assert.match(text, /onestop|一网通办/, file)
     assert.doesNotMatch(text.replace(/^\| 2026-.*$/gm, ''), /演示数据|测试期.*mock|测试中.*演示/, file)
   }
 })
