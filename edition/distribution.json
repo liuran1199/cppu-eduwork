@@ -23,6 +23,17 @@
   "plugins": [
     {
       "root": "edition",
+      "source": "edition/plugins/oidc",
+      "id": "enterprise-oidc",
+      "name": "@eduwork/dsh-oidc",
+      "config": {
+        "backend": "desktop",
+        "allowEmptyProfiles": true,
+        "profilePathEnv": "EDUWORK_OIDC_PROFILE"
+      }
+    },
+    {
+      "root": "edition",
       "source": "edition/plugins/tool-cppu-knowledge-search",
       "id": "cppu-policy-search",
       "name": "@cppu/dsh-tool-knowledge-search",

@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-30T00:12:42.870Z",
-  "fileSetSHA256": "d21c13347f744853171c9205ae93957808b69eb1da2947840daafb7bfb3afa48",
+  "createdAt": "2026-12-30T02:54:43.457Z",
+  "fileSetSHA256": "f707e323a9bcc4a5c1b19eb329dcfbc6b460d527de2d079cc68dc6153fb47b77",
   "files": [
     {
       "path": ".gitattributes",
@@ -45,7 +45,7 @@
     },
     {
       "path": "core.lock.json",
-      "sha256": "7470c98c54e072bf5a6f3f551c0ec78224fa9b003839fd51ab8c371ae41a5c63"
+      "sha256": "c6df15d6d0c64fd459b428883f529b9ed77184ca4e5dda12989f20f6d15d1da5"
     },
     {
       "path": "docs/BUILD.md",
@@ -229,7 +229,7 @@
     },
     {
       "path": "edition/distribution.json",
-      "sha256": "a8e19a08dbdf13d394c2001a9c84a86fffbf4057f2b0f158b0ad79d7187f57da"
+      "sha256": "fd278343b4dfe8879669c91f47d4f5fb74a310e0f1d9441e05b83ab5f1208f4c"
     },
     {
       "path": "edition/macos-signing.json",
@@ -1270,6 +1270,514 @@
     {
       "path": "edition/plugins/ecnu-ui-workspace/README.md",
       "sha256": "cabab6e91fd490820b469bf70a4e7bc094fb5f49de5052797b365888c7498dbd"
+    },
+    {
+      "path": "edition/plugins/oidc/cordis.patch.yml",
+      "sha256": "4e16205a5d1165885aca28f3342bd4733170668c018fc1cecd1eeb1cfcd31f42"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/account-extensions.en.md",
+      "sha256": "c314179e3e4af13d747b4b0dcde6325ae0fde51217ef248fff3bf299c8b7504e"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/account-extensions.md",
+      "sha256": "61726b77b0d4c6f0e5d5ee313fc61f08103a8a1dbd7b7ba9bdafaec573ee5ebd"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/architecture.en.md",
+      "sha256": "7866cf4d63b9421716a4fb3c9c3c535e6cfac2cbe6f4ac92d05f32ee2d6e2679"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/architecture.md",
+      "sha256": "1bad826c7c190c0e9b6195053c9164ca4ec0e5085598b0535d496a805eb24c72"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/compatibility.en.md",
+      "sha256": "e3ad759580c63df2799f1e8d47b6c2ec78c9fd3310b9e954f0c8b53bbd5ffece"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/compatibility.md",
+      "sha256": "7511f47d2dddf68e79dfea3ab6d904daf8cb7c011e5021f0d234ab72637ca2bd"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/decisions/0001-one-plugin-composition-boundary.en.md",
+      "sha256": "04643654fea44824a361009c0a5686d057e06f7f09ceeac46047c9de3a9ff990"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/decisions/0001-one-plugin-composition-boundary.md",
+      "sha256": "59f06746f74f25f3c528bc5a39008a8019bac7463e0444f2cd42fab005e0c65b"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/decisions/0002-host-service-reads.en.md",
+      "sha256": "454db707076477f204c5097f64ae4f4212bdf4dff85318c9d9d7d33e87a8d1ea"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/decisions/0002-host-service-reads.md",
+      "sha256": "bfe740b78f7fe897f5c12a453881ccf9e99416b5bea927605b1291688954e2fa"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/desktop-host.en.md",
+      "sha256": "c374f5163287ea86f00cb45e393e17327b9fe79ea5c391b3f1d3129584a32908"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/desktop-host.md",
+      "sha256": "05425623020d8334239b102c58bce85b399ef1b9e9645aba8feb817c422ab6bc"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/development.en.md",
+      "sha256": "573cc3db7b12e3c0cda8415c9d3f8441a9f204d4735f099fe85460b082129c2e"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/development.md",
+      "sha256": "80f31ded8227d7b559bf13eec3ecdc82b71177ac69e72384e8587ddbbfa2a6dd"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/dsh-integration.en.md",
+      "sha256": "e6a1a93247c6b8cdf0ac29eb098209d1f3d2bc466b62efc29996f81f9afce6a0"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/dsh-integration.md",
+      "sha256": "b26b2f5f34e4c271ec4272f486b4a2ef553477e8fc2397791da26ebd03d8486e"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/ecnu-reference.en.md",
+      "sha256": "d73b8680453fe29efc4e31c671a722aba10aed0beb7ea032eb53e9ee1162ebe2"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/ecnu-reference.md",
+      "sha256": "ff4a4c16579c74a31ec40e4e051a49fe4dbcc3c79552ffd55f9b745b69713dec"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/EDUWORK-MIGRATION.en.md",
+      "sha256": "a966effb038a2f9648a86fdf0ffdf7657b9f74fed2c44050f4695112397cd360"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/EDUWORK-MIGRATION.md",
+      "sha256": "181dc3280ae8ae30d71434d8918af3105d9eb4167e7f287a065ce12e060e699d"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/enterprise-profile.en.md",
+      "sha256": "7514c200f23d52c112a99ddd29a64612a9079c016b5ca8bf6674fadf4886cef3"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/enterprise-profile.md",
+      "sha256": "781ebc232d8405fcdb2ec28dffc12cf979647c0f71151a6acef585645f7e3236"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/gateway-auth/experimental-oidc-llm.en.md",
+      "sha256": "1a9ae4fd29ff9fa2a71bb6f13d19d0a9587eee98f5b97bfa61e039f5df4537fa"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/gateway-auth/experimental-oidc-llm.md",
+      "sha256": "050286ea7f4aa15cfeaabeb52c976745c444fdd79a9983ec9f2b8a60b6f6ec90"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/gateway-auth/litellm-setup.en.md",
+      "sha256": "d90134626864471f50e4e3c5d6701d80f1f96f9be500366a704e70b6946d6a06"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/gateway-auth/litellm-setup.md",
+      "sha256": "38027bcbbb0b8bbbfe301a7762804a7f1205fdc16164fc9a3c79a65ac49b697d"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/gateway-auth/oidc-llm-draft.en.md",
+      "sha256": "a3546f100b4dd03afd801e25bdf57b161599e70fe0a97f7d7f20a7b41e728400"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/gateway-auth/oidc-llm-draft.md",
+      "sha256": "6f8ec589207aa17861235c1be5b0ff041a33ed31ecf0888f7de8284cd7fe16ba"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/gateway-auth/README_EN.md",
+      "sha256": "cf38134d8bb44cf7d245e020bad389270f3bb5ad281c239a0394518731f686fb"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/gateway-auth/README.md",
+      "sha256": "b0641b3d8c2e9a72d8f0cf1baf895bf33ccb82669549b88e63f4da938a05b622"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/getting-started.en.md",
+      "sha256": "d6b7be4cf33f1c3fdfa5dfe47c020cef9b09802122b745d624e6c20f3297efe4"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/getting-started.md",
+      "sha256": "61cb3aa67dc32c1d6e0c950d7011fb89224cb6721a47559d34d818b15cc26336"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/key-binding-protocol.en.md",
+      "sha256": "2b7e855f0bb1f9596dfe7e002262b462dc721eec714ca997f5aed885e802319b"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/key-binding-protocol.md",
+      "sha256": "a1a7b76d3895121d97b3feb11b3a25d546153cfece3b06aadb213452cb285602"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/oidc-interoperability.en.md",
+      "sha256": "415850190cc7c92814b94bc7d1aad3755000c87416004d7e60439b1551d6971d"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/oidc-interoperability.md",
+      "sha256": "b309f5267dc16d15cb38962f065d2406ab432e3812d09747b66e3d447cd62d8c"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/open-integration.en.md",
+      "sha256": "6d265ce3ec6553f56b3780e9eeace2b999792f892ed54b41d31ba59f3b60a255"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/open-integration.md",
+      "sha256": "a10ee68e9ed6688ac132e1940e4ecdcd9f0033464dcf9504c6f56f004d7b6a77"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/public-resource-protocol.en.md",
+      "sha256": "a0c4a54781ee88da3177ed66b476e041fa57a5a0e280d1181150eed313a5152c"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/public-resource-protocol.md",
+      "sha256": "76dfb0f5b71c387db27bd1e247e98f66127c7723323534175a50b75840987467"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/reasoning-replay.en.md",
+      "sha256": "c93f4456a9bf1df850fe4491c9e22d30e2db72b79c14e6f0403970b2a31f5bc1"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/reasoning-replay.md",
+      "sha256": "32ab1698fe0b947546ffc8510d44a9f2fa2096efcd90259c8070370dba64b87e"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/release-checklist.en.md",
+      "sha256": "b286e6ce63151d1efb878cc5fe96b970109550e2b9228d53ab815e5b21c40b1c"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/release-checklist.md",
+      "sha256": "657292678397993cd029db6c886b8734de87a8c8a12f7f1b5c516c2d8f06f563"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/security-model.en.md",
+      "sha256": "c0796c1af6fcc2e0fc6d436901671ea80f74ff34d1a8f9f336a6e9137a33dc77"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/security-model.md",
+      "sha256": "7ea9a839284e2bd769f674fb7dce2d2f9eb842052a86fca06345d2bdfc7969c8"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/server-integration-contract.en.md",
+      "sha256": "28ab9ab8c06e86cba55928a73dc58aad00547ca1c0b5b366bc78d5f591e6fac0"
+    },
+    {
+      "path": "edition/plugins/oidc/docs/server-integration-contract.md",
+      "sha256": "d02b2dc5afd062e93ec9954f715a31fd60f3ff54ea9024adea9158c2656be4d2"
+    },
+    {
+      "path": "edition/plugins/oidc/examples/ecnu.enterprise-profile.example.json",
+      "sha256": "2d37dbec02a928f147cefa66dd7bbf6e2b371d2250c60cbfb6539429e571279b"
+    },
+    {
+      "path": "edition/plugins/oidc/examples/enterprise-profile.example.json",
+      "sha256": "c7ac3f20811abe3ccfdd72736f9cdfb05aebb7f068c03549fad28879892dcc84"
+    },
+    {
+      "path": "edition/plugins/oidc/examples/identity-only.example.json",
+      "sha256": "7b278fbfeb438bd9aa17253e14d2b997d62d472990eae5ca9c93ddd0fc04f0c2"
+    },
+    {
+      "path": "edition/plugins/oidc/examples/litellm.enterprise-profile.example.json",
+      "sha256": "0da1ff07ad3e5fa8aa32bfab6c1da8c688fe129a6e70f8bd161fc1701254fdbd"
+    },
+    {
+      "path": "edition/plugins/oidc/examples/oidc-llm.enterprise-profile.example.json",
+      "sha256": "ade2c73c242d8d334f045ac4dc9c8f80ea53a4f6bcacbeae89ee17db7b78b96c"
+    },
+    {
+      "path": "edition/plugins/oidc/examples/resources-discovery.example.json",
+      "sha256": "63810de34ed33d6b96068791eac5b69df3aeb94ced5063b1946dd202b1135e09"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/account-context.js",
+      "sha256": "d162a5bd3b8e216d2fcae174e0428fd208cdbf04a35c9b0fee59803fa36da680"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/callback-page.js",
+      "sha256": "ff3b532a01c751ce5e8d60c8eebcaf587cece7bdeae1842c6fc60cfdca73545d"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/client.js",
+      "sha256": "3e56364de3e8dc07206483b4d8a517ca4042bdb84934ebe23e6c3ddaeef73866"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/client.js.map",
+      "sha256": "c0dab2e403c781b7239fcb79ba95de03dba090ca71ff67b7914cca1aec3ce097"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/desktop-oidc.js",
+      "sha256": "accd183093f600138b79b4b83e7f39ae36903719c6306ba63ba05cae321ab040"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/gateway-backend.js",
+      "sha256": "95f1b5460c1bdd5a56246045df1ea7c98cd10e57c222b659b5b83dff6e70fc19"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/gateway-protocol.js",
+      "sha256": "de4a32dc084b3cee7f3d037c8315b07643d8edb1a9f73e133ea37049ee5f65cb"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/index.js",
+      "sha256": "d6a688ffbd6d71d59d0e5e458d8681db7eaf77c64b67e996dbae519c97f06e10"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/litellm-protocol.js",
+      "sha256": "eecf15134e3dac60c73c2885af1f24c5346d5cf03882b79a0ef397fb49b59641"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/model-resource-transport.js",
+      "sha256": "11e9b8a266c398bbc6012bf0e241c906b77aa602f53141bb2f665d9d10426946"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/model-types.js",
+      "sha256": "738291607310ef989ca1ace3feb7a5ef0864213cf6f0f03d6af49269318e782c"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/oidc-llm-protocol.js",
+      "sha256": "3e2b0b9e5a65e6c6c844e71ebdf5dcae698208a36527fc3ea551d918fbe2330a"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/oidc.js",
+      "sha256": "6f3bca35a21212c37c72a7daf041336f983fe0389ec7405574e98448f3f7c534"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/profile.js",
+      "sha256": "1da6d903dba2bc761ab945fb728b3bb68f76df10967aee119f0e7c619bfc8968"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/provider/authorization-scope.js",
+      "sha256": "ccc34f9aa989683b034e3836a56e775290044bd8d3cf646fa62c9724599d536b"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/provider/core.js",
+      "sha256": "82384936db75d06d8f535614baafadbf3584cee346e24730cdf9cd5bcd1f5b2d"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/provider/index.js",
+      "sha256": "9e536064488689e72fd78d74dc230c7627b4aa94c82a1aba4b06ad8e937c67eb"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/provider/transform-adapter.js",
+      "sha256": "e8e4591a10bc678c7f17648471d8f3d9e448bb0a099fed2e366adb152a9102cd"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/provider/transforms.js",
+      "sha256": "6a566536e43f40ebe92610425b07a028488b99127ced71582c7b2f52acd9ee20"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/resources.js",
+      "sha256": "dad7a6100897e6144fd266ae2a196c6f2f7502ceeadced0bfbfa94c7e286d0f4"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/service-authorization.js",
+      "sha256": "879508a04f58ab09481403c062c746b76a6d0319d493e6b21dd4ed2e5571c0b9"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/token-lifetime.js",
+      "sha256": "d83f81719eb6c0e83de4aeeea34a199afb7c7984ddb865f67fdabf7c9440f11b"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/transport.js",
+      "sha256": "7edbefe6d5e658594c5a98a6ae471f9e7f17a51698e6a4758cdf54dd7ea2fbda"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/typert-schemas.js",
+      "sha256": "d39292971f794ae89c188bf5f2b88ec3bde8344517f770f4027c8ea92d8103bd"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/typert.host.js",
+      "sha256": "ac2a5b6b42873e13f7d98946b6dfc41e9c259be2a836fa93cb6c7e3edaaac1f8"
+    },
+    {
+      "path": "edition/plugins/oidc/lib/typert.remote-client.js",
+      "sha256": "9340f8c97363506915791eb9f1796ce564f2b20fd5d94f9d87a0a3adf672f726"
+    },
+    {
+      "path": "edition/plugins/oidc/LICENSE",
+      "sha256": "eb7a1d713eb919b146787629e22e4c975cb701f529a65d4d7e0fcd417558bf1c"
+    },
+    {
+      "path": "edition/plugins/oidc/LICENSE-MIT",
+      "sha256": "1967fded4b0975d4f786e00ce73d13cdae59823f492144c29b1e6d6450590a67"
+    },
+    {
+      "path": "edition/plugins/oidc/LICENSING.en.md",
+      "sha256": "5c39d1d0bddc485952d484654f9c990b88a34b3f6b1137f760478b97da321c09"
+    },
+    {
+      "path": "edition/plugins/oidc/LICENSING.md",
+      "sha256": "5b10380983fce9e633f09c7c90d40368e5d0bc82aeef56470a0a335dfc229bfd"
+    },
+    {
+      "path": "edition/plugins/oidc/package.json",
+      "sha256": "40fde681fcb95758b7a5fd48386b26081fe816e03c2d4a789154dd3d30b1845c"
+    },
+    {
+      "path": "edition/plugins/oidc/protocol/openapi.yaml",
+      "sha256": "67e8b19d110c4d2d061fedefda81665a0b182162ab8af5ed8f52af7068f36480"
+    },
+    {
+      "path": "edition/plugins/oidc/protocol/resources.openapi.yaml",
+      "sha256": "cb71b1750ab20a5f6c5f89cfc8055e488f14a0a293e7712b330e59a645f1d56a"
+    },
+    {
+      "path": "edition/plugins/oidc/README_EN.md",
+      "sha256": "ff0565c82e144cbb0b88e509e88504681257d15ca61dda243e33b6bf59b9c2b8"
+    },
+    {
+      "path": "edition/plugins/oidc/README.md",
+      "sha256": "7e24c50e414a02400430bdcad71a66fb85b2a1440eb317638ba2958876849e2f"
+    },
+    {
+      "path": "edition/plugins/oidc/schema/enterprise-profile.v1alpha1.schema.json",
+      "sha256": "a3611b4f38aa832fc43d0bd31debb55cc9f8808d4cd3bd8a7a6e0f71be5e5ea3"
+    },
+    {
+      "path": "edition/plugins/oidc/src/client/account-menu.ts",
+      "sha256": "870ae35833f52ea169b4caec224617c1e7b55993ba67e76248ec406d41a6b9ec"
+    },
+    {
+      "path": "edition/plugins/oidc/src/client/account-state.js",
+      "sha256": "9bb3feb9388380e3e82a0cba4231d1658f0e44efaed3e350c3f960f691bed103"
+    },
+    {
+      "path": "edition/plugins/oidc/src/client/index.ts",
+      "sha256": "8bf8c4243c907d56085b3712b8f4490220cd75f2943aea5abb8b71a9cc619b6e"
+    },
+    {
+      "path": "edition/plugins/oidc/src/client/locale.ts",
+      "sha256": "802eec193b0ab99bcb90c01a4d21d249dfee30926990d9f231dd9fd499d22202"
+    },
+    {
+      "path": "edition/plugins/oidc/src/client/login-flow.js",
+      "sha256": "be868e92ac9688a9c748a04b0854629a9cc3c994988c6b84a26317b622f140d6"
+    },
+    {
+      "path": "edition/plugins/oidc/src/client/managed-provider.ts",
+      "sha256": "e55b39511e570be9e9f45886752d1b0b4e2da1ff5bbac498473cc0937a84a213"
+    },
+    {
+      "path": "edition/plugins/oidc/src/client/presentation.js",
+      "sha256": "5a27c9e660d2396721d6753547e0a9c469245ce7a978a2f3938fa8a9ddf5cd9d"
+    },
+    {
+      "path": "edition/plugins/oidc/src/client/remote.ts",
+      "sha256": "e806aeecf05214fe4178a0d91ced002d563c2307fd631c954fbeda97bb18400c"
+    },
+    {
+      "path": "edition/plugins/oidc/src/client/use-account-status.ts",
+      "sha256": "48d613c116af02109431fb32f674c70b5ad1de35d1a2d3a7f84a02ef4f7a4eee"
+    },
+    {
+      "path": "edition/plugins/oidc/src/client/use-sign-in.ts",
+      "sha256": "a828d899e0a9fda1515dbfa4ab41fa85b86654362e99caf28ebc3c9e3cdbd4d7"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/account-context.js",
+      "sha256": "d162a5bd3b8e216d2fcae174e0428fd208cdbf04a35c9b0fee59803fa36da680"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/callback-page.js",
+      "sha256": "ff3b532a01c751ce5e8d60c8eebcaf587cece7bdeae1842c6fc60cfdca73545d"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/desktop-oidc.js",
+      "sha256": "accd183093f600138b79b4b83e7f39ae36903719c6306ba63ba05cae321ab040"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/gateway-backend.js",
+      "sha256": "95f1b5460c1bdd5a56246045df1ea7c98cd10e57c222b659b5b83dff6e70fc19"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/gateway-protocol.js",
+      "sha256": "de4a32dc084b3cee7f3d037c8315b07643d8edb1a9f73e133ea37049ee5f65cb"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/index.js",
+      "sha256": "d6a688ffbd6d71d59d0e5e458d8681db7eaf77c64b67e996dbae519c97f06e10"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/litellm-protocol.js",
+      "sha256": "eecf15134e3dac60c73c2885af1f24c5346d5cf03882b79a0ef397fb49b59641"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/model-resource-transport.js",
+      "sha256": "11e9b8a266c398bbc6012bf0e241c906b77aa602f53141bb2f665d9d10426946"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/model-types.js",
+      "sha256": "738291607310ef989ca1ace3feb7a5ef0864213cf6f0f03d6af49269318e782c"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/oidc-llm-protocol.js",
+      "sha256": "3e2b0b9e5a65e6c6c844e71ebdf5dcae698208a36527fc3ea551d918fbe2330a"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/oidc.js",
+      "sha256": "6f3bca35a21212c37c72a7daf041336f983fe0389ec7405574e98448f3f7c534"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/profile.js",
+      "sha256": "1da6d903dba2bc761ab945fb728b3bb68f76df10967aee119f0e7c619bfc8968"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/provider/authorization-scope.js",
+      "sha256": "ccc34f9aa989683b034e3836a56e775290044bd8d3cf646fa62c9724599d536b"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/provider/core.js",
+      "sha256": "82384936db75d06d8f535614baafadbf3584cee346e24730cdf9cd5bcd1f5b2d"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/provider/index.js",
+      "sha256": "9e536064488689e72fd78d74dc230c7627b4aa94c82a1aba4b06ad8e937c67eb"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/provider/transform-adapter.js",
+      "sha256": "e8e4591a10bc678c7f17648471d8f3d9e448bb0a099fed2e366adb152a9102cd"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/provider/transforms.js",
+      "sha256": "6a566536e43f40ebe92610425b07a028488b99127ced71582c7b2f52acd9ee20"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/resources.js",
+      "sha256": "dad7a6100897e6144fd266ae2a196c6f2f7502ceeadced0bfbfa94c7e286d0f4"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/service-authorization.js",
+      "sha256": "879508a04f58ab09481403c062c746b76a6d0319d493e6b21dd4ed2e5571c0b9"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/token-lifetime.js",
+      "sha256": "d83f81719eb6c0e83de4aeeea34a199afb7c7984ddb865f67fdabf7c9440f11b"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/transport.js",
+      "sha256": "7edbefe6d5e658594c5a98a6ae471f9e7f17a51698e6a4758cdf54dd7ea2fbda"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/typert-schemas.js",
+      "sha256": "d39292971f794ae89c188bf5f2b88ec3bde8344517f770f4027c8ea92d8103bd"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/typert.host.js",
+      "sha256": "ac2a5b6b42873e13f7d98946b6dfc41e9c259be2a836fa93cb6c7e3edaaac1f8"
+    },
+    {
+      "path": "edition/plugins/oidc/src/host/typert.remote-client.js",
+      "sha256": "9340f8c97363506915791eb9f1796ce564f2b20fd5d94f9d87a0a3adf672f726"
+    },
+    {
+      "path": "edition/plugins/oidc/THIRD_PARTY_NOTICES.en.md",
+      "sha256": "ff6cdaaefa570ce3af439f337b74350e943df76a34f38f32fe78e161d1538828"
+    },
+    {
+      "path": "edition/plugins/oidc/THIRD_PARTY_NOTICES.md",
+      "sha256": "c079eb6c9580383bfff69d68e4ec68025e4631918634fd53185b1c05384c865e"
     },
     {
       "path": "edition/plugins/provider-vision-fallback/lib/evidence-store.js",
