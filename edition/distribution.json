@@ -117,7 +117,16 @@
       "target": "licenses/EduWork-ECNU/LICENSING.md"
     }
   ],
-  "patches": [],
+  "patches": [
+    {
+      "id": "plugin-market",
+      "config": {
+        "indexes": [
+          "https://jdwork.cppu.edu.cn/plugins/index.json"
+        ]
+      }
+    }
+  ],
   "retiredPluginIds": [
     "eduwork-desktop-pet"
   ],
