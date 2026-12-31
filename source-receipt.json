@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-31T00:52:16.800Z",
-  "fileSetSHA256": "a1bfad0aa3505ff9e89e253fbc745e35635d1fcf5bc0b9307d14bbf146f4cb97",
+  "createdAt": "2026-12-31T00:58:53.190Z",
+  "fileSetSHA256": "021851023e996ab0c65b64c99ce8f02dd4deec39e87e724148ad75625d07c044",
   "files": [
     {
       "path": ".gitattributes",
@@ -29,7 +29,7 @@
     },
     {
       "path": ".github/workflows/development-windows.yml",
-      "sha256": "19c2ead3b056d059ed0a20ac231203286c5ea13f81de3d7501957e3b6506cea9"
+      "sha256": "8910ebc5d1e7e458f9de4ef1ace25050b8b55d5dd82b7d6d97477dba8ca22086"
     },
     {
       "path": ".gitignore",
@@ -45,7 +45,7 @@
     },
     {
       "path": "core.lock.json",
-      "sha256": "ba4a8f38bc26bc8f6c3c519557cbad25eb3b7bbea2963cc140cb93c41f039ce5"
+      "sha256": "e01784ca9da61bc75f005b01f0963127692f0e87ba5ad9658ca8b7b9d7a342a5"
     },
     {
       "path": "docs/BUILD.md",

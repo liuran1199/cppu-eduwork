@@ -25,6 +25,11 @@ on:
         description: 'Optional: run id whose windows-unsigned-zip artifact is the delta base (e.g. 49709843803)'
         required: false
         type: string
+      windows_installer_candidate:
+        description: 'Also build a per-user NSIS Windows installer candidate (institution edition)'
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -159,5 +164,25 @@ jobs:
           name: ${{ matrix.platform == 'windows' && 'windows-unsigned' || format('{0}-release', matrix.platform) }}
           path: ${{ runner.temp }}/ew-candidate/publish
           compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Install the locked electron-builder
+        if: ${{ matrix.script == 'windows' && inputs.windows_installer_candidate }}
+        shell: bash
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix core/scripts/electron-builder
+      - name: Build the Windows installer candidate
+        if: ${{ matrix.script == 'windows' && inputs.windows_installer_candidate }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node core/scripts/ci-eduwork-windows-installer-candidate.mjs \
+            --workspace "$RUNNER_TEMP/ew-candidate" --output "$RUNNER_TEMP/ew-installer"
+      - name: Retain the Windows installer candidate
+        if: ${{ matrix.script == 'windows' && inputs.windows_installer_candidate }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-installer-candidate
+          path: ${{ runner.temp }}/ew-installer
           retention-days: 14
           if-no-files-found: error
