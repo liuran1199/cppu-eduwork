@@ -39,8 +39,7 @@
       "name": "@cppu/dsh-tool-knowledge-search",
       "config": {
         "baseURL": "https://jdwork.cppu.edu.cn/knowledge"
-      },
-      "profileOwned": true
+      }
     },
     {
       "root": "edition",
@@ -50,8 +49,7 @@
       "config": {
         "oidcProfileId": "cppu-ai",
         "gatewayUrl": "https://jdwork.cppu.edu.cn"
-      },
-      "profileOwned": true
+      }
     },
     {
       "root": "edition",
@@ -63,8 +61,7 @@
         "url": "https://jdwork.cppu.edu.cn/calendar/current.json",
         "format": "academic-calendar",
         "intervalHours": 24
-      },
-      "profileOwned": true
+      }
     },
     {
       "root": "edition",
@@ -77,8 +74,7 @@
         "size": 100,
         "bubbles": true,
         "sleep": true
-      },
-      "profileOwned": true
+      }
     }
   ],
   "skills": [
