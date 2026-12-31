@@ -30,6 +30,11 @@ on:
         required: false
         type: boolean
         default: false
+      installer_update_url:
+        description: 'Optional HTTPS generic electron-updater feed for the installer (e.g. https://jdwork.cppu.edu.cn/updates/installer/dev); empty disables updates'
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: read
   actions: read
@@ -176,8 +181,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node core/scripts/ci-eduwork-windows-installer-candidate.mjs \
-            --workspace "$RUNNER_TEMP/ew-candidate" --output "$RUNNER_TEMP/ew-installer"
+          args=(--workspace "$RUNNER_TEMP/ew-candidate" --output "$RUNNER_TEMP/ew-installer")
+          if [[ -n "${{ inputs.installer_update_url }}" ]]; then
+            args+=(--installed-update-url "${{ inputs.installer_update_url }}" --unsigned-updates)
+          fi
+          node core/scripts/ci-eduwork-windows-installer-candidate.mjs "${args[@]}"
       - name: Retain the Windows installer candidate
         if: ${{ matrix.script == 'windows' && inputs.windows_installer_candidate }}
         uses: actions/upload-artifact@v7
