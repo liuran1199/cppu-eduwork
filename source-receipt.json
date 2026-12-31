@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2026-12-31T13:35:03.369Z",
-  "fileSetSHA256": "09f94dd331596f9021d55fc71e0c0bc989b7c37dba77347c3b28aafc66c6ec06",
+  "createdAt": "2026-12-31T13:43:21.237Z",
+  "fileSetSHA256": "4be7239ebfcbf1195eb933c9c611c99a539f3f61414a87845a720fa9fdb9c019",
   "files": [
     {
       "path": ".gitattributes",
@@ -229,7 +229,7 @@
     },
     {
       "path": "edition/distribution.json",
-      "sha256": "f976975061152a0181cdb64ac8e0d8b5f67b7fa5d4cd1f5d78c50f86f57b403b"
+      "sha256": "6877f78cdbd396b1dd9f3e30907a6948d6fb39782dcfcbcd3f434a6d6f9440d7"
     },
     {
       "path": "edition/macos-signing.json",
