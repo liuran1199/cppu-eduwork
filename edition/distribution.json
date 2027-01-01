@@ -103,6 +103,11 @@
     },
     {
       "root": "edition",
+      "source": "edition/desktop/dsh-market-policy.json",
+      "target": "dsh-market/policy.json"
+    },
+    {
+      "root": "edition",
       "source": "LICENSE",
       "target": "licenses/EduWork-ECNU/LICENSE"
     },

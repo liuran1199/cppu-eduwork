@@ -1,0 +1,8 @@
+{
+  "telemetry": false,
+  "sponsors": false,
+  "comments": false,
+  "selfUpdate": false,
+  "externalImages": true,
+  "deny": []
+}
