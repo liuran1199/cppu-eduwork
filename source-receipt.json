@@ -4,8 +4,8 @@
   "edition": "ecnu",
   "version": "0.4.16",
   "sourceState": "local-development-snapshot",
-  "createdAt": "2027-01-01T09:15:08.435Z",
-  "fileSetSHA256": "519b455d4d4fea73a46d999d9f096c26d7b441eafff9e8a55da3071132b820b7",
+  "createdAt": "2027-01-01T10:43:23.203Z",
+  "fileSetSHA256": "6c25cfaf0d87cbebe43d687afe28b1d2a520dd870b8fa42536db14f1b62549b3",
   "files": [
     {
       "path": ".gitattributes",
@@ -45,7 +45,7 @@
     },
     {
       "path": "core.lock.json",
-      "sha256": "83666025612141099b7a953c5751de2ad3405588e452cc7217cdb070da3d712f"
+      "sha256": "fea62a2470f3ef945b468e7ff3bc59121af1e2f5e90611be7b895eb2d62a8f59"
     },
     {
       "path": "docs/BUILD.md",
@@ -204,6 +204,10 @@
       "sha256": "ffb853531b535ad7541cf9a3cd3e6eeb681b41ec21300d0597b653c14267dbad"
     },
     {
+      "path": "edition/desktop/dsh-market-policy.json",
+      "sha256": "a0b65154d7cfbae44664b8185abe861734b58287e9663e4f60d2fdd76ad667a2"
+    },
+    {
       "path": "edition/desktop/ecnu-model-updates.json",
       "sha256": "1915d98dff1e7663f735b770cdf29fef1872f7518c311ff29ebe008a835a4a51"
     },
@@ -229,7 +233,7 @@
     },
     {
       "path": "edition/distribution.json",
-      "sha256": "6877f78cdbd396b1dd9f3e30907a6948d6fb39782dcfcbcd3f434a6d6f9440d7"
+      "sha256": "812b064c93d4178338aee66b3af6dcebf902478faf4a023f5bbc976803687d36"
     },
     {
       "path": "edition/macos-signing.json",
